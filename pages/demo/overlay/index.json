@@ -3,6 +3,7 @@
   "navigationBarTitleText": "反馈浮层",
   "usingComponents": {
     "x-nav-bar": "/components/nav-bar/index",
+    "x-button": "/components/button/index",
     "x-base-popup": "/components/base-popup/index",
     "x-login-popup": "/components/login-popup/index",
     "x-page-access-guard": "/components/page-access-guard/index",

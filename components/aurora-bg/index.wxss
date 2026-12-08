@@ -3,7 +3,7 @@
   position: relative;
   overflow: hidden;
   background: var(--color-bg-card, #ffffff);
-  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  border: 1rpx solid var(--color-hairline, transparent);
   box-sizing: border-box;
 }
 

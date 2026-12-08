@@ -101,10 +101,10 @@
       />
     </view>
 
-    <view wx:if="{{confirmStatus === 'pending'}}" class="sp-fixed-bottom">
+    <view wx:if="{{confirmStatus === 'pending'}}" class="sp-fixed-bottom sp-fixed-actions">
       <x-button-group connected="{{false}}">
-        <x-button text="拒绝动作" variant="outline" tone="danger" bind:tap="onConfirmReject" />
-        <x-button text="批准线上执行" variant="solid" tone="primary" bind:tap="onConfirmApprove" />
+        <x-button text="拒绝动作" variant="outline" tone="danger" round="{{true}}" bind:tap="onConfirmReject" />
+        <x-button text="批准线上执行" variant="solid" tone="primary" round="{{true}}" bind:tap="onConfirmApprove" />
       </x-button-group>
     </view>
   </block>
@@ -210,11 +210,11 @@
       </block>
     </view>
 
-    <view wx:if="{{wizardStep < 2}}" class="sp-fixed-bottom">
-      <x-button wx:if="{{wizardStep === 0}}" text="下一步：配置方案" variant="solid" tone="primary" block="{{true}}" bind:tap="onWizNext" />
+    <view wx:if="{{wizardStep < 2}}" class="sp-fixed-bottom sp-fixed-actions">
+      <x-button wx:if="{{wizardStep === 0}}" text="下一步：配置方案" variant="solid" tone="primary" round="{{true}}" bind:tap="onWizNext" />
       <x-button-group wx:else connected="{{false}}">
-        <x-button text="上一步" variant="outline" tone="neutral" bind:tap="onWizPrev" />
-        <x-button text="提交申请" variant="solid" tone="primary" bind:tap="onWizNext" />
+        <x-button text="上一步" variant="outline" tone="neutral" round="{{true}}" bind:tap="onWizPrev" />
+        <x-button text="提交申请" variant="solid" tone="primary" round="{{true}}" bind:tap="onWizNext" />
       </x-button-group>
     </view>
   </block>
@@ -231,7 +231,7 @@
         extra="关注"
       />
 
-      <x-card title="零第三方依赖：构建 176 组件级小程序设计系统">
+      <x-card title="零第三方依赖：构建 184 组件级小程序设计系统">
         <view class="sp-meta-row">
           <x-relative-time timestamp="{{articleTime}}" />
           <x-avatar-group items="{{avatarList}}" max="{{4}}" size="sm" />
@@ -334,7 +334,7 @@
     <view class="sp-stack">
       <x-confetti-burst active="{{launchConfetti}}" tapToReplay="{{false}}">
         <x-border-beam duration="{{6}}" radius="lg">
-          <x-aurora-bg variant="primary" radius="lg">
+          <x-aurora-bg variant="primary" radius="none">
             <view class="sp-launch-hero">
               <x-tag text="RELEASE v2.4" tone="primary" variant="solid" size="sm" />
               <view class="mt-md">
@@ -392,7 +392,7 @@
     <view class="sp-fixed-bottom sp-cashier-bar">
       <view>
         <view class="sp-cashier-label">Hulian Weapp v2.4</view>
-        <view class="sp-launch-note">176 组件全量开源可复用</view>
+        <view class="sp-launch-note">184 组件全量开源可复用</view>
       </view>
       <x-button text="预约新品体验" variant="solid" tone="primary" round="{{true}}" bind:tap="onLaunchReserve" />
     </view>
@@ -450,8 +450,8 @@
       </x-drawer>
     </view>
 
-    <view wx:if="{{helpTab === 'tickets'}}" class="sp-fixed-bottom">
-      <x-button text="新建支持工单" variant="solid" tone="primary" block="{{true}}" bind:tap="openHelpDrawer" />
+    <view wx:if="{{helpTab === 'tickets'}}" class="sp-fixed-bottom sp-fixed-actions">
+      <x-button text="新建支持工单" variant="solid" tone="primary" round="{{true}}" bind:tap="openHelpDrawer" />
     </view>
   </block>
 

@@ -2,7 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const { checkComponentSource } = require('../scripts/check-component-health')
 
-test('拦截 root-portal 裸 var(--token) 无 fallback', () => {
+test('拦截直接与间接(嵌套 base-popup) root-portal 裸 var(--token) 无 fallback', () => {
   const v = checkComponentSource({
     name: 'demo-modal',
     wxml: '<root-portal><view class="box"></view></root-portal>',
@@ -10,6 +10,15 @@ test('拦截 root-portal 裸 var(--token) 无 fallback', () => {
   })
   assert.equal(v.length, 1)
   assert.equal(v[0].kind, 'root-portal-bare-var')
+
+  const vTransitive = checkComponentSource({
+    name: 'demo-wrapped-popup',
+    wxml: '<x-base-popup><view class="slot"></view></x-base-popup>',
+    wxss: '.slot { padding: var(--space-md); }',
+    transitiveRootPortal: true,
+  })
+  assert.equal(vTransitive.length, 1)
+  assert.equal(vTransitive[0].kind, 'root-portal-bare-var')
 })
 
 test('拦截 <button> 缺少 width !important 与 <slot> fallback', () => {

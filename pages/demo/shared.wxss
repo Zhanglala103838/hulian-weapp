@@ -115,10 +115,16 @@
 }
 
 .v-box {
+  padding: 28rpx;
   background: var(--color-bg-card);
   border: 1rpx solid var(--color-border);
   border-radius: var(--radius-container, 28rpx);
+  box-sizing: border-box;
   overflow: hidden;
+}
+
+.v-box--flush {
+  padding: 0;
 }
 
 .v-box--overflow {
@@ -158,23 +164,31 @@
   padding: 28rpx 32rpx 32rpx;
 }
 
-/* 统一柔化 demo 页内直接子演示按钮，告别微信默认绿/灰方框按钮，且不穿透自定义组件内部 button */
-.demo-card-body > button {
+/* 统一柔化 demo 页内演示按钮，告别微信默认绿/灰方框按钮，且不穿透自定义组件内部 button */
+.demo-card-body > button,
+.v-box > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: auto !important;
   height: 68rpx;
-  padding: 0 32rpx;
-  border-radius: var(--radius-full);
-  background: var(--color-text);
-  color: var(--color-text-inverse);
-  font-size: 24rpx;
+  margin: 0;
+  padding: 0 32rpx !important;
+  border-radius: var(--radius-full) !important;
+  background: var(--color-text) !important;
+  color: var(--color-text-inverse) !important;
+  font-size: 24rpx !important;
   font-weight: 500;
   line-height: 1;
+  border: none !important;
+}
+.demo-card-body > button::after,
+.v-box > button::after {
   border: none;
 }
-.demo-card-body > button::after {
-  border: none;
+
+.mt-sm {
+  margin-top: 16rpx;
 }
 
 .demo-note {

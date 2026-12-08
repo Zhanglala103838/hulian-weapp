@@ -57,11 +57,11 @@ function collectDemoRegisteredComponents(root) {
   return registered
 }
 
-function checkComponentSource({ name, wxml = '', wxss = '' }) {
+function checkComponentSource({ name, wxml = '', wxss = '', transitiveRootPortal = false }) {
   const violations = []
   if (VENDOR_COMPONENTS.has(name)) return violations
 
-  const hasRootPortal = /<root-portal\b/.test(wxml)
+  const hasRootPortal = Boolean(transitiveRootPortal) || /<root-portal\b/.test(wxml)
   const hasButton = /<button\b/.test(wxml)
 
   // 1. 检查 WXML 中 <slot> fallback 节点
@@ -139,9 +139,51 @@ function checkComponentSource({ name, wxml = '', wxss = '' }) {
   return violations
 }
 
+function buildTransitivePortalSet(root, names) {
+  const directPortal = new Set()
+  const subDeps = new Map()
+
+  for (const name of names) {
+    const dir = path.join(root, 'components', name)
+    const wxmlPath = path.join(dir, 'index.wxml')
+    const jsonPath = path.join(dir, 'index.json')
+    const wxml = fs.existsSync(wxmlPath) ? fs.readFileSync(wxmlPath, 'utf8') : ''
+    if (/<root-portal\b/.test(wxml)) directPortal.add(name)
+
+    const deps = []
+    if (fs.existsSync(jsonPath)) {
+      try {
+        const json = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
+        for (const target of Object.values(json.usingComponents || {})) {
+          const m = String(target).match(/\/components\/([^/]+)\//)
+          if (m) deps.push(m[1])
+        }
+      } catch (e) {}
+    }
+    subDeps.set(name, deps)
+  }
+
+  const portalSet = new Set(directPortal)
+  function checkPortal(name, stack = new Set()) {
+    if (portalSet.has(name)) return true
+    if (stack.has(name)) return false
+    stack.add(name)
+    for (const sub of subDeps.get(name) || []) {
+      if (checkPortal(sub, stack)) {
+        portalSet.add(name)
+        return true
+      }
+    }
+    return false
+  }
+  for (const name of names) checkPortal(name)
+  return portalSet
+}
+
 function scanComponentHealth(root, options = {}) {
   const names = options.components || listComponentDirs(root)
   const registered = options.skipDemoCheck ? null : collectDemoRegisteredComponents(root)
+  const portalSet = buildTransitivePortalSet(root, names)
   const all = []
 
   for (const name of names) {
@@ -151,7 +193,14 @@ function scanComponentHealth(root, options = {}) {
     const wxml = fs.existsSync(wxmlPath) ? fs.readFileSync(wxmlPath, 'utf8') : ''
     const wxss = fs.existsSync(wxssPath) ? fs.readFileSync(wxssPath, 'utf8') : ''
 
-    all.push(...checkComponentSource({ name, wxml, wxss }))
+    all.push(
+      ...checkComponentSource({
+        name,
+        wxml,
+        wxss,
+        transitiveRootPortal: portalSet.has(name),
+      })
+    )
 
     if (registered && !DEMO_EXEMPT.has(name) && !registered.has(name)) {
       all.push({

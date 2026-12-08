@@ -17,7 +17,7 @@
       <view class="v-sec">
         <view class="v-title">底部圆角弹窗</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openPopup">打开半屏弹窗</button>
+          <x-button text="打开半屏弹窗" size="sm" round="{{true}}" bind:click="openPopup" />
         </view>
       </view>
     </view>
@@ -33,7 +33,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openLogin">打开登录弹窗</button>
+          <x-button text="打开登录弹窗" size="sm" round="{{true}}" bind:click="openLogin" />
         </view>
       </view>
     </view>
@@ -83,7 +83,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openPolicy">打开协议弹窗</button>
+          <x-button text="打开协议弹窗" size="sm" round="{{true}}" bind:click="openPolicy" />
         </view>
       </view>
     </view>
@@ -99,7 +99,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openSuccess">打开成功弹窗</button>
+          <x-button text="打开成功弹窗" size="sm" round="{{true}}" bind:click="openSuccess" />
         </view>
       </view>
     </view>
@@ -115,7 +115,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openRule">打开规则弹窗</button>
+          <x-button text="打开规则弹窗" size="sm" round="{{true}}" bind:click="openRule" />
         </view>
       </view>
     </view>
@@ -131,7 +131,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openReg">打开注册弹窗</button>
+          <x-button text="打开注册弹窗" size="sm" round="{{true}}" bind:click="openReg" />
         </view>
       </view>
     </view>
@@ -147,7 +147,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openMv">打开全屏媒体查看器</button>
+          <x-button text="打开全屏媒体查看器" size="sm" round="{{true}}" bind:click="openMv" />
         </view>
       </view>
     </view>
@@ -163,7 +163,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openPopupAd">打开广告弹窗</button>
+          <x-button text="打开广告弹窗" size="sm" round="{{true}}" bind:click="openPopupAd" />
         </view>
       </view>
     </view>
@@ -179,7 +179,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openDragSheet">打开可拖拽半屏</button>
+          <x-button text="打开可拖拽半屏" size="sm" round="{{true}}" bind:click="openDragSheet" />
         </view>
       </view>
     </view>
@@ -195,7 +195,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openActionSheet">打开操作菜单</button>
+          <x-button text="打开操作菜单" size="sm" round="{{true}}" bind:click="openActionSheet" />
         </view>
       </view>
     </view>

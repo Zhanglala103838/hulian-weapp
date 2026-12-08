@@ -3,6 +3,7 @@
   "navigationBarTitleText": "导航",
   "usingComponents": {
     "x-nav-bar": "/components/nav-bar/index",
+    "x-button": "/components/button/index",
     "x-grid-nav": "/components/grid-nav/index",
     "x-sub-tabs": "/components/sub-tabs/index",
     "x-virtual-tab-bar": "/components/virtual-tab-bar/index",

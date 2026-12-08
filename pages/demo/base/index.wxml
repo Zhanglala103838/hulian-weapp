@@ -16,14 +16,14 @@
     <view class="demo-card-body">
       <view class="v-sec">
         <view class="v-title">基础用法</view>
-        <view class="v-box">
+        <view class="v-box v-box--flush">
           <x-base-cell title="单元格" value="内容" />
           <x-base-cell title="带描述信息" value="内容" label="用于补充说明当前条目的状态或规则" />
         </view>
       </view>
       <view class="v-sec">
         <view class="v-title">必填与跳转箭头</view>
-        <view class="v-box">
+        <view class="v-box v-box--flush">
           <x-base-cell title="收货人姓名" value="林知微" required="{{true}}" />
           <x-base-cell title="收货地址" value="杭州市西湖区" is-link="{{true}}" />
           <x-base-cell title="隐私与权限设置" is-link="{{true}}" />

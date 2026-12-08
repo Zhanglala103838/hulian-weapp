@@ -126,15 +126,21 @@ App({
   },
 
   checkUpdate() {
-    const um = wx.getUpdateManager()
-    um.onUpdateReady(() => {
-      wx.showModal({
-        title: '版本更新',
-        content: '新版本已经准备好，是否重启小程序？',
-        success: (res) => {
-          if (res.confirm) um.applyUpdate()
-        },
+    try {
+      const acct = typeof wx.getAccountInfoSync === 'function' ? wx.getAccountInfoSync() : null
+      const appId = acct && acct.miniProgram && acct.miniProgram.appId
+      if (!appId || appId === 'touristappid') return
+      if (typeof wx.getUpdateManager !== 'function') return
+      const um = wx.getUpdateManager()
+      um.onUpdateReady(() => {
+        wx.showModal({
+          title: '版本更新',
+          content: '新版本已经准备好，是否重启小程序？',
+          success: (res) => {
+            if (res.confirm) um.applyUpdate()
+          },
+        })
       })
-    })
+    } catch (e) {}
   },
 })

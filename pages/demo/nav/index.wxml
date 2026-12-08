@@ -71,7 +71,7 @@
       <view class="v-sec">
         <view class="v-title">底部栏开关（当前选中：第 {{vtbCurrent + 1}} 项）</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="toggleVtb">{{showVtb ? '隐藏' : '显示'}}底部导航栏</button>
+          <x-button text="{{showVtb ? '隐藏' : '显示'}}底部导航栏" size="sm" round="{{true}}" bind:click="toggleVtb" />
         </view>
       </view>
     </view>
@@ -87,7 +87,7 @@
       <view class="v-sec">
         <view class="v-title">底部栏开关（当前选中：第 {{stbCurrent + 1}} 项）</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="toggleStb">{{showStb ? '隐藏' : '显示'}}悬浮底栏</button>
+          <x-button text="{{showStb ? '隐藏' : '显示'}}悬浮底栏" size="sm" round="{{true}}" bind:click="toggleStb" />
         </view>
       </view>
     </view>

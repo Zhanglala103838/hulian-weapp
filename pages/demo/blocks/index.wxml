@@ -250,7 +250,7 @@
     <block wx:if="{{activeDomain === 'marketing'}}">
       <x-section-header title="10 极光流光 Hero 横幅" subtitle="aurora-bg + border-beam + gradient-text + typing-text" />
       <x-border-beam duration="{{6}}" radius="lg">
-        <x-aurora-bg variant="primary" radius="lg">
+        <x-aurora-bg variant="primary" radius="none">
           <view class="blk-hero-box">
             <x-tag text="2026 FLAGSHIP" tone="primary" variant="solid" size="sm" />
             <view class="mt-md">

@@ -17,7 +17,7 @@
       <view class="v-sec">
         <view class="v-title">实时绘制预览</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="genPoster">生成海报图片</button>
+          <x-button text="生成海报图片" size="sm" round="{{true}}" bind:click="genPoster" />
           <image wx:if="{{posterImg}}" src="{{posterImg}}" mode="widthFix" class="demo-poster-img" />
         </view>
       </view>
@@ -34,7 +34,7 @@
       <view class="v-sec">
         <view class="v-title">交互体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openSharePoster">打开分享海报弹窗</button>
+          <x-button text="打开分享海报弹窗" size="sm" round="{{true}}" bind:click="openSharePoster" />
         </view>
       </view>
     </view>

@@ -17,7 +17,7 @@
       <view class="v-sec">
         <view class="v-title">底部栏预览</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="toggleBottomBar">{{showBottomBar ? '隐藏' : '显示'}}底部操作栏</button>
+          <x-button text="{{showBottomBar ? '隐藏' : '显示'}}底部操作栏" size="sm" round="{{true}}" bind:click="toggleBottomBar" />
           <view class="demo-note mt-sm">开启后常驻页面底部，支持先勾选协议再点击主按钮。</view>
         </view>
       </view>
@@ -67,7 +67,7 @@
       <view class="v-sec">
         <view class="v-title">脚手架整页体验</view>
         <view class="v-box">
-          <button size="mini" type="primary" bindtap="openScaffold">打开完整页面示例</button>
+          <x-button text="打开完整页面示例" size="sm" round="{{true}}" bind:click="openScaffold" />
         </view>
       </view>
     </view>

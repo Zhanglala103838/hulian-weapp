@@ -2,8 +2,9 @@
 .x-border-beam {
   position: relative;
   overflow: hidden;
-  padding: 3rpx;
-  background: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  padding: 2rpx;
+  background: var(--color-bg-card, #ffffff);
+  box-shadow: var(--shadow-md, 0 10rpx 30rpx rgba(29, 29, 31, 0.06));
   box-sizing: border-box;
 }
 
@@ -44,10 +45,10 @@
 }
 
 .x-border-beam__inner--r-none { border-radius: 0; }
-.x-border-beam__inner--r-sm { border-radius: calc(var(--radius-sm, 12rpx) - 3rpx); }
-.x-border-beam__inner--r-md { border-radius: calc(var(--radius-md, 20rpx) - 3rpx); }
-.x-border-beam__inner--r-lg { border-radius: calc(var(--radius-lg, 28rpx) - 3rpx); }
-.x-border-beam__inner--r-xl { border-radius: calc(var(--radius-xl, 32rpx) - 3rpx); }
+.x-border-beam__inner--r-sm { border-radius: calc(var(--radius-sm, 12rpx) - 2rpx); }
+.x-border-beam__inner--r-md { border-radius: calc(var(--radius-md, 20rpx) - 2rpx); }
+.x-border-beam__inner--r-lg { border-radius: calc(var(--radius-lg, 28rpx) - 2rpx); }
+.x-border-beam__inner--r-xl { border-radius: calc(var(--radius-xl, 32rpx) - 2rpx); }
 
 @keyframes x-border-beam-spin {
   0% { transform: rotate(0deg); }
