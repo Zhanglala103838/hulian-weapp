@@ -1,0 +1,17 @@
+<view
+  class="x-confetti-burst"
+  style="{{customStyle}}"
+  bindtap="onTapReplay"
+>
+  <view class="x-confetti-burst__stage" wx:if="{{playing}}">
+    <view
+      wx:for="{{pieces}}"
+      wx:key="id"
+      class="x-confetti-burst__piece x-confetti-burst__piece--c{{item.colorIdx}} x-confetti-burst__piece--{{item.shape}}"
+      style="{{item.style}}"
+    />
+  </view>
+  <view class="x-confetti-burst__content">
+    <slot />
+  </view>
+</view>

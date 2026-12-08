@@ -1,0 +1,19 @@
+<view class="x-ib {{fixed ? 'x-ib--fixed' : ''}}">
+  <view
+    class="x-ib-rail"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+  >
+    <view
+      wx:for="{{indexes}}"
+      wx:key="*this"
+      class="x-ib-item {{currentIndex === item ? 'x-ib-item--active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onItemTap"
+    >{{item}}</view>
+  </view>
+
+  <view wx:if="{{bubbleVisible}}" class="x-ib-bubble">
+    <text class="x-ib-bubble-text">{{bubbleText}}</text>
+  </view>
+</view>

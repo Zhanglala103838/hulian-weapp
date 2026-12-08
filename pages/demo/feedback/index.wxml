@@ -1,0 +1,470 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '反馈与浮层'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">反馈与浮层</view>
+    <view class="demo-header-sub">15 个组件，提示条 / 公告 / 轻提示 / 通知横幅 / 确认框 / 抽屉 / 气泡 / 结果页 / 加载 / 进度 / 遮罩</view>
+  </view>
+
+  <!-- 1. alert -->
+  <view wx:if="{{!focusComp || focusComp === 'alert'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">alert</view>
+      <view class="demo-card-desc">语义提示条，soft / outline / solid 三种变体与可关闭</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义类型</view>
+        <view class="v-stack">
+          <x-alert title="系统升级通知" description="今晚 23:00 将进行例行维护，预计耗时 10 分钟。" tone="info" variant="soft" />
+          <x-alert title="配置已生效" description="新主题令牌已同步至全部页面。" tone="success" variant="soft" />
+          <x-alert title="配额提醒" description="当前套餐剩余存储空间不足 15%，请及时扩容。" tone="warning" variant="soft" />
+          <x-alert title="风险提醒" description="检测到异常登录设备，请尽快修改密码。" tone="danger" variant="soft" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">视觉变体</view>
+        <view class="v-stack">
+          <x-alert title="柔和底色" description="soft 变体适合常规页面内嵌提示。" tone="info" variant="soft" />
+          <x-alert title="描边风格" description="outline 变体适合信息密度较高的表单区域。" tone="success" variant="outline" />
+          <x-alert title="实心高亮" description="solid 变体适合需要强关注的阻断性告警。" tone="danger" variant="solid" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">可关闭与精简标题</view>
+        <view class="v-stack">
+          <x-alert title="点击右侧按钮可关闭此提示条" tone="info" variant="soft" closable="{{true}}" />
+          <x-alert title="已开启自动保存，所有修改将实时同步。" tone="success" variant="outline" closable="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. banner -->
+  <view wx:if="{{!focusComp || focusComp === 'banner'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">banner</view>
+      <view class="demo-card-desc">顶部通栏公告条，支持操作按钮、可关闭与跑马灯滚动</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义色</view>
+        <view class="v-stack">
+          <x-banner text="v2.4 新版组件库上线，支持 15 个原生反馈与浮层组件" tone="info" />
+          <x-banner text="系统已完成全面升级，新功能现已开放使用" tone="success" />
+          <x-banner text="本周末将进行服务器例行维护，请提前保存数据" tone="warning" />
+          <x-banner text="当前网络环境不稳定，部分实时功能可能延迟" tone="danger" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">操作按钮与可关闭</view>
+        <view class="v-stack">
+          <x-banner text="发现新版本 v2.4.1，包含多项性能优化" tone="info" actionText="查看" closable="{{true}}" bind:action="onBannerAction" />
+          <x-banner text="您的会员权益将在 3 天后到期，续费可享 8 折优惠" tone="warning" actionText="续费" bind:action="onBannerAction" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">跑马灯滚动</view>
+        <x-banner text="重要公告：本周末开启限时免运费活动，全品类满 99 元自动立减，欢迎选购体验！" tone="warning" marquee="{{true}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. callout -->
+  <view wx:if="{{!focusComp || focusComp === 'callout'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">callout</view>
+      <view class="demo-card-desc">文档高亮提示框，左侧语义色条 + 柔和浅底</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义类型</view>
+        <view class="v-stack">
+          <x-callout title="信息说明" content="所有反馈组件均通过语义令牌渲染，切换暗色或品牌色时自动响应。" tone="info" />
+          <x-callout title="最佳实践" content="在列表与表单页使用高亮提示框，可以自然区分说明与正文层级。" tone="success" />
+          <x-callout title="注意事项" content="在组件卸载前请务必清理所有定时器，避免内存泄漏与无效更新。" tone="warning" />
+          <x-callout title="危险提示" content="重置配置将清空当前所有自定义主题设置，且不可恢复。" tone="danger" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">自定义图标</view>
+        <view class="v-stack">
+          <x-callout title="快捷键提示" content="点击右上角胶囊按钮可快速返回首页或切换主题。" tone="info" icon="⚡" />
+          <x-callout title="贴心提醒" content="支持自定义任意表情或符号作为左侧视觉锚点。" tone="warning" icon="💡" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. toast-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'toast-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">toast-bar</view>
+      <view class="demo-card-desc">轻量胶囊轻提示，支持语义色与上中下位置</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义提示</view>
+        <view class="v-row">
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="neutral" data-pos="center" data-msg="已复制到剪贴板" bindtap="onShowToast">默认提示</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="success" data-pos="center" data-msg="保存成功" bindtap="onShowToast">成功提示</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="warning" data-pos="center" data-msg="请先填写手机号" bindtap="onShowToast">警告提示</view>
+          <view class="fb-pill-btn fb-pill-danger" hover-class="fb-pill-btn--hover" data-tone="danger" data-pos="center" data-msg="操作失败，请重试" bindtap="onShowToast">危险提示</view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">展示位置</view>
+        <view class="v-row">
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="success" data-pos="top" data-msg="顶部弹出轻提示" bindtap="onShowToast">顶部展示</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="neutral" data-pos="center" data-msg="居中弹出轻提示" bindtap="onShowToast">居中展示</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="warning" data-pos="bottom" data-msg="底部弹出轻提示" bindtap="onShowToast">底部展示</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. notification-banner -->
+  <view wx:if="{{!focusComp || focusComp === 'notification-banner'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">notification-banner</view>
+      <view class="demo-card-desc">顶部滑入系统通知横幅，支持时间戳与语义色</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义通知</view>
+        <view class="v-row">
+          <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" data-tone="success" bindtap="onShowNotify">发货通知</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="info" bindtap="onShowNotify">系统同步</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-tone="warning" bindtap="onShowNotify">空间预警</view>
+          <view class="fb-pill-btn fb-pill-danger" hover-class="fb-pill-btn--hover" data-tone="danger" bindtap="onShowNotify">异常告警</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. alert-dialog -->
+  <view wx:if="{{!focusComp || focusComp === 'alert-dialog'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">alert-dialog</view>
+      <view class="demo-card-desc">居中确认对话框，支持常规与危险双态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">弹窗类型</view>
+        <view class="v-row">
+          <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" data-danger="0" bindtap="onOpenDialog">标准确认框</view>
+          <view class="fb-pill-btn fb-pill-danger" hover-class="fb-pill-btn--hover" data-danger="1" bindtap="onOpenDialog">危险确认框</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. drawer -->
+  <view wx:if="{{!focusComp || focusComp === 'drawer'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">drawer</view>
+      <view class="demo-card-desc">四向滑入抽屉，安全区适配与防滚动穿透</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">弹出方向</view>
+        <view class="v-row">
+          <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" data-placement="bottom" bindtap="onOpenDrawer">底部抽屉</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-placement="right" bindtap="onOpenDrawer">右侧抽屉</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-placement="left" bindtap="onOpenDrawer">左侧抽屉</view>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-placement="top" bindtap="onOpenDrawer">顶部抽屉</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. popover -->
+  <view wx:if="{{!focusComp || focusComp === 'popover'}}" class="demo-card fb-card-overflow">
+    <view class="demo-card-head">
+      <view class="demo-card-name">popover</view>
+      <view class="demo-card-desc">点击触发气泡提示与操作菜单</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">文案气泡</view>
+        <view class="v-row fb-upward-row">
+          <x-popover placement="top" content="上方弹出气泡提示，点击空白自动收起。">
+            <view class="fb-pill-btn" hover-class="fb-pill-btn--hover">上方气泡</view>
+          </x-popover>
+          <x-popover placement="bottom" content="下方弹出气泡提示，适合页面顶部元素。">
+            <view class="fb-pill-btn" hover-class="fb-pill-btn--hover">下方气泡</view>
+          </x-popover>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">菜单气泡</view>
+        <view class="v-row">
+          <x-popover placement="bottom" items="{{popoverItems}}" bind:select="onPopoverSelect">
+            <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover">打开操作菜单 ▾</view>
+          </x-popover>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. popconfirm -->
+  <view wx:if="{{!focusComp || focusComp === 'popconfirm'}}" class="demo-card fb-card-overflow">
+    <view class="demo-card-head">
+      <view class="demo-card-name">popconfirm</view>
+      <view class="demo-card-desc">就地轻量二次确认气泡</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">常规与危险确认</view>
+        <view class="v-row fb-popconfirm-upward-row">
+          <x-popconfirm
+            title="确认将此条记录设为公开可见？"
+            confirmText="公开"
+            bind:confirm="onPopconfirmConfirm"
+            bind:cancel="onPopconfirmCancel"
+          >
+            <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover">常规确认</view>
+          </x-popconfirm>
+          <x-popconfirm
+            title="确定删除这条草稿吗？删除后不可撤销。"
+            confirmText="删除"
+            danger="{{true}}"
+            bind:confirm="onPopconfirmConfirm"
+            bind:cancel="onPopconfirmCancel"
+          >
+            <view class="fb-pill-btn fb-pill-danger" hover-class="fb-pill-btn--hover">危险删除</view>
+          </x-popconfirm>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">下方弹出</view>
+        <view class="v-row">
+          <x-popconfirm
+            placement="bottom"
+            title="重置后将恢复默认筛选项，是否继续？"
+            confirmText="重置"
+            bind:confirm="onPopconfirmConfirm"
+            bind:cancel="onPopconfirmCancel"
+          >
+            <view class="fb-pill-btn" hover-class="fb-pill-btn--hover">下方弹出确认</view>
+          </x-popconfirm>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. result -->
+  <view wx:if="{{!focusComp || focusComp === 'result'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">result</view>
+      <view class="demo-card-desc">操作结果页，切换 4 种状态预览</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">状态切换</view>
+        <view class="v-row">
+          <view class="fb-pill-btn {{resultStatus === 'success' ? 'fb-pill-primary' : ''}}" hover-class="fb-pill-btn--hover" data-status="success" bindtap="onSwitchResult">成功</view>
+          <view class="fb-pill-btn {{resultStatus === 'error' ? 'fb-pill-danger' : ''}}" hover-class="fb-pill-btn--hover" data-status="error" bindtap="onSwitchResult">失败</view>
+          <view class="fb-pill-btn {{resultStatus === 'warning' ? 'fb-pill-primary' : ''}}" hover-class="fb-pill-btn--hover" data-status="warning" bindtap="onSwitchResult">警告</view>
+          <view class="fb-pill-btn {{resultStatus === 'info' ? 'fb-pill-primary' : ''}}" hover-class="fb-pill-btn--hover" data-status="info" bindtap="onSwitchResult">信息</view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">结果展示</view>
+        <view class="v-box">
+          <x-result
+            status="{{resultStatus}}"
+            title="{{resultTitle}}"
+            subtitle="{{resultSubtitle}}"
+            primaryText="查看详情"
+            secondaryText="返回首页"
+            bind:primary="onResultPrimary"
+            bind:secondary="onResultSecondary"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. spinner -->
+  <view wx:if="{{!focusComp || focusComp === 'spinner'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">spinner</view>
+      <view class="demo-card-desc">纯 CSS 加载器（ring / dots / bars）与容器遮罩</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">加载形态</view>
+        <view class="v-box">
+          <view class="fb-spinner-row">
+            <x-spinner type="ring" size="md" text="环形" />
+            <x-spinner type="dots" size="md" text="圆点" />
+            <x-spinner type="bars" size="md" text="条形" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">不同尺寸</view>
+        <view class="v-box">
+          <view class="fb-spinner-row">
+            <x-spinner type="ring" size="sm" text="小号" />
+            <x-spinner type="ring" size="md" text="默认" />
+            <x-spinner type="ring" size="lg" text="大号" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">容器局部遮罩</view>
+        <view class="fb-overlay-box">
+          <text class="fb-overlay-text">数据看板预览区，点击按钮体验局部遮罩加载</text>
+          <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" bindtap="onToggleOverlayLoading">触发 1.5s 遮罩</view>
+          <x-spinner wx:if="{{overlayLoading}}" type="ring" size="md" text="刷新中..." overlay="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. progress -->
+  <view wx:if="{{!focusComp || focusComp === 'progress'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">progress</view>
+      <view class="demo-card-desc">线性进度条，语义色、斜纹动效与实时步进</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">实时控制与斜纹动效</view>
+        <view class="v-box">
+          <x-progress label="同步进度" percent="{{progressPercent}}" tone="primary" striped="{{true}}" />
+          <view class="fb-btn-row fb-mt">
+            <view class="fb-pill-btn" hover-class="fb-pill-btn--hover" data-delta="-15" bindtap="onStepProgress">-15%</view>
+            <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" data-delta="15" bindtap="onStepProgress">+15%</view>
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">语义颜色与粗细</view>
+        <view class="v-box">
+          <view class="v-stack">
+            <x-progress label="任务完成率" percent="{{100}}" tone="success" />
+            <x-progress label="配额使用" percent="{{82}}" tone="warning" height="{{12}}" />
+            <x-progress label="错误阈值" percent="{{34}}" tone="danger" height="{{12}}" />
+            <x-progress label="精细轨道" percent="{{56}}" tone="primary" height="{{6}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. tour -->
+  <view wx:if="{{!focusComp || focusComp === 'tour'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">tour</view>
+      <view class="demo-card-desc">分步功能漫游引导，支持步骤徽章与指示点</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-row">
+          <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" bindtap="onStartTour">启动 3 步漫游引导</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. floating-reactions -->
+  <view wx:if="{{!focusComp || focusComp === 'floating-reactions'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">floating-reactions</view>
+      <view class="demo-card-desc">互动飘心/表情点赞特效，支持点击与外部代码触发</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">点击连击飘心</view>
+        <view class="v-box">
+          <x-floating-reactions id="demo-reactions" emojis="{{reactionEmojis}}" count="{{128}}" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">外部事件触发</view>
+        <view class="v-row">
+          <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" bindtap="onExternalBurst">触发 🎉 飘出</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 15. overlay -->
+  <view wx:if="{{!focusComp || focusComp === 'overlay'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">overlay</view>
+      <view class="demo-card-desc">独立通用遮罩层，两阶段淡入淡出、轻模糊与背景锁滚动</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础用法与嵌入内容</view>
+        <view class="v-row">
+          <view class="fb-pill-btn fb-pill-primary" hover-class="fb-pill-btn--hover" bindtap="onOpenOverlay">打开居中内容遮罩</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+
+<!-- 全局浮层挂载 -->
+<x-toast-bar
+  visible="{{toastVisible}}"
+  message="{{toastMessage}}"
+  tone="{{toastTone}}"
+  position="{{toastPosition}}"
+  bind:close="onCloseToast"
+/>
+
+<x-notification-banner
+  visible="{{notifyVisible}}"
+  title="{{notifyTitle}}"
+  message="{{notifyMessage}}"
+  time="{{notifyTime}}"
+  tone="{{notifyTone}}"
+  bind:close="onCloseNotify"
+/>
+
+<x-alert-dialog
+  visible="{{dialogVisible}}"
+  title="{{dialogTitle}}"
+  content="{{dialogContent}}"
+  confirmText="{{dialogConfirmText}}"
+  danger="{{dialogDanger}}"
+  bind:confirm="onDialogConfirm"
+  bind:close="onDialogClose"
+/>
+
+<x-drawer
+  visible="{{drawerVisible}}"
+  placement="{{drawerPlacement}}"
+  title="{{drawerTitle}}"
+  bind:close="onCloseDrawer"
+>
+  <view class="fb-drawer-demo">
+    <view class="fb-drawer-item">抽屉方向：{{drawerPlacement}}</view>
+    <view class="fb-drawer-item">支持安全区适配、遮罩点击关闭与两阶段平滑滑入。</view>
+    <view class="fb-drawer-item">内部使用 scroll-view，长内容可自由滚动而不穿透底层页面。</view>
+  </view>
+</x-drawer>
+
+<x-tour
+  visible="{{tourVisible}}"
+  steps="{{tourSteps}}"
+  current="{{tourCurrent}}"
+  bind:finish="onTourFinish"
+  bind:close="onTourClose"
+/>
+
+<x-overlay show="{{overlayShow}}" bind:close="onCloseOverlay">
+  <view style="width: 520rpx; padding: 36rpx; border-radius: 28rpx; background: var(--color-bg-card); text-align: center;">
+    <view style="font-size: 32rpx; font-weight: 600; color: var(--color-text);">独立遮罩层内容</view>
+    <view style="margin-top: 12rpx; font-size: 24rpx; color: var(--color-text-secondary);">点击背景遮罩即可平滑淡出关闭</view>
+  </view>
+</x-overlay>
+</view>

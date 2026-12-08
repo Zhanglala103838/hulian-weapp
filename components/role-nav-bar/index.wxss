@@ -1,0 +1,43 @@
+/* 角色工作台顶部导航栏 */
+.role-nav-bar {
+  background: var(--color-bg-card);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.status-bar-placeholder {
+  width: 100%;
+}
+
+.nav-bar-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  height: 88rpx;
+  box-sizing: border-box;
+}
+
+.nav-bar-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.nav-bar-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.nav-bar-name {
+  font-size: var(--font-md);
+  color: var(--color-primary);
+  margin-left: var(--space-sm);
+}
+
+.nav-bar-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}

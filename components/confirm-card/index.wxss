@@ -1,0 +1,123 @@
+/* components/confirm-card/index.wxss */
+.x-confirm {
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-warning-border, #fde68a);
+  border-radius: var(--radius-container, 28rpx);
+  padding: 24rpx 26rpx;
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.03));
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  box-sizing: border-box;
+}
+
+.x-confirm--approved {
+  border-color: var(--color-success-border, #bbf7d0);
+}
+
+.x-confirm--rejected {
+  border-color: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-confirm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.x-confirm-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  flex: 1;
+}
+
+.x-confirm-pill {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-medium, 500);
+}
+
+.x-confirm-pill--pending {
+  background: var(--color-warning-soft, #fffbeb);
+  color: var(--color-warning, #d97706);
+}
+
+.x-confirm-pill--approved {
+  background: var(--color-success-soft, #ecfdf3);
+  color: var(--color-success, #16a34a);
+}
+
+.x-confirm-pill--rejected {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-confirm-desc {
+  font-size: var(--font-sm, 24rpx);
+  line-height: 1.55;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-confirm-fields {
+  background: var(--color-bg, #fafaf9);
+  border-radius: var(--radius-control, 20rpx);
+  padding: 16rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.x-confirm-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.x-confirm-label {
+  flex-shrink: 0;
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-confirm-value {
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+  text-align: right;
+  word-break: break-all;
+}
+
+.x-confirm-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 4rpx;
+}
+
+.x-confirm-btn {
+  flex: 1;
+  height: 74rpx;
+  border-radius: var(--radius-control, 20rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-semibold, 600);
+  box-sizing: border-box;
+}
+
+.x-confirm-btn--cancel {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-confirm-btn--primary {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}

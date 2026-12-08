@@ -1,0 +1,362 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '基础'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">基础组件</view>
+    <view class="demo-header-sub">13 个基础组件，涵盖图标、图片、单元格、空态、列表状态、骨架、微光卡与标签</view>
+  </view>
+
+  <!-- base-cell -->
+  <view wx:if="{{!focusComp || focusComp === 'base-cell'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">base-cell</view>
+      <view class="demo-card-desc">单元格增强封装，支持描述信息、必填标记与右侧箭头</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础用法</view>
+        <view class="v-box">
+          <x-base-cell title="单元格" value="内容" />
+          <x-base-cell title="带描述信息" value="内容" label="用于补充说明当前条目的状态或规则" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">必填与跳转箭头</view>
+        <view class="v-box">
+          <x-base-cell title="收货人姓名" value="林知微" required="{{true}}" />
+          <x-base-cell title="收货地址" value="杭州市西湖区" is-link="{{true}}" />
+          <x-base-cell title="隐私与权限设置" is-link="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- empty -->
+  <view wx:if="{{!focusComp || focusComp === 'empty'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">empty</view>
+      <view class="demo-card-desc">简洁空态占位，支持自定义提示文案</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础空态</view>
+        <view class="v-box" style="padding: 24rpx 0;">
+          <x-empty text="暂无数据" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">自定义业务提示</view>
+        <view class="v-box" style="padding: 24rpx 0;">
+          <x-empty text="暂无待处理订单，去逛逛新品吧" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- list-status -->
+  <view wx:if="{{!focusComp || focusComp === 'list-status'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">list-status</view>
+      <view class="demo-card-desc">列表底部三态，加载中 / 没有更多 / 空态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">加载中状态</view>
+        <view class="v-box" style="padding: 16rpx 0;">
+          <x-list-status hasData isLoading />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">已全部加载</view>
+        <view class="v-box" style="padding: 16rpx 0;">
+          <x-list-status hasData hasMore="{{false}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- list-state-view -->
+  <view wx:if="{{!focusComp || focusComp === 'list-state-view'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">list-state-view</view>
+      <view class="demo-card-desc">列表五态容器，加载 / 异常重试 / 空态 / 没有更多</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">异常与重试态（点击可演示重试）</view>
+        <view class="v-box" style="padding: 16rpx 0;">
+          <x-list-state-view status="{{lsvStatus}}" bind:retry="onLsvRetry" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">空态与触底态</view>
+        <view class="v-stack">
+          <view class="v-box" style="padding: 16rpx 0;"><x-list-state-view status="empty" /></view>
+          <view class="v-box" style="padding: 16rpx 0;"><x-list-state-view status="nomore" /></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- content-box -->
+  <view wx:if="{{!focusComp || focusComp === 'content-box'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">content-box</view>
+      <view class="demo-card-desc">区块浮卡容器，支持标题、查看更多与加载态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带查看更多操作</view>
+        <x-content-box title="推荐服务" show-more loading="{{contentBoxLoading}}" bind:more="onContentBoxMore">
+          <view class="demo-note">点击右上角「查看更多」体验卡片级加载态切换。</view>
+        </x-content-box>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">纯标题容器</view>
+        <x-content-box title="使用说明">
+          <view class="demo-note">自动统一圆角、描边与呼吸感内边距，支持亮暗双模。</view>
+        </x-content-box>
+      </view>
+    </view>
+  </view>
+
+  <!-- empty-state -->
+  <view wx:if="{{!focusComp || focusComp === 'empty-state'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">empty-state</view>
+      <view class="demo-card-desc">富空态占位，标题、副文案与可选行动按钮</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带行动按钮</view>
+        <view class="v-box">
+          <x-empty-state title="暂无收藏内容" subtitle="遇到喜欢的组件或页面，点击收藏即可在此查看" action-text="去逛逛" bind:action="onEmptyAction" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">纯提示空态</view>
+        <view class="v-box">
+          <x-empty-state title="暂无历史记录" subtitle="近期没有产生新的操作记录" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- page-skeleton -->
+  <view wx:if="{{!focusComp || focusComp === 'page-skeleton'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">page-skeleton</view>
+      <view class="demo-card-desc">多变体页面骨架屏，覆盖列表 / 详情 / 表单 / 首页形态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">列表骨架</view>
+        <x-page-skeleton type="list" count="{{2}}" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">详情骨架</view>
+        <x-page-skeleton type="detail" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">表单骨架</view>
+        <x-page-skeleton type="form" />
+      </view>
+    </view>
+  </view>
+
+  <!-- reflective-card -->
+  <view wx:if="{{!focusComp || focusComp === 'reflective-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">reflective-card</view>
+      <view class="demo-card-desc">微光 3D 卡片容器，titanium 深墨与 light 浅光双主题</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">Titanium 深墨主题</view>
+        <x-reflective-card theme="titanium">
+          <view style="font-size: 32rpx; font-weight: 600;">Titanium Member Card</view>
+          <view style="margin-top: 10rpx; font-size: 24rpx; opacity: 0.72;">适合会员权益卡、数据概览 Hero 与门户头图</view>
+        </x-reflective-card>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">Light 柔和浅光主题</view>
+        <x-reflective-card theme="light">
+          <view style="font-size: 32rpx; font-weight: 600; color: var(--color-text);">Light Edition Card</view>
+          <view style="margin-top: 10rpx; font-size: 24rpx; color: var(--color-text-secondary);">适合浅色面板、精选专题与权益介绍</view>
+        </x-reflective-card>
+      </view>
+    </view>
+  </view>
+
+  <!-- tag -->
+  <view wx:if="{{!focusComp || focusComp === 'tag'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">tag</view>
+      <view class="demo-card-desc">语义徽章标签，5 种语义色 × soft / solid / outline 三形态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">柔和浅底（soft）</view>
+        <view class="v-row">
+          <x-tag text="默认中性" tone="neutral" />
+          <x-tag text="品牌主色" tone="primary" />
+          <x-tag text="已完成" tone="success" />
+          <x-tag text="待处理" tone="warning" />
+          <x-tag text="已驳回" tone="danger" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">实心强调（solid）</view>
+        <view class="v-row">
+          <x-tag text="主色实心" tone="primary" variant="solid" />
+          <x-tag text="成功实心" tone="success" variant="solid" />
+          <x-tag text="警示实心" tone="warning" variant="solid" />
+          <x-tag text="危险实心" tone="danger" variant="solid" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">描边样式（outline）与尺寸</view>
+        <view class="v-row">
+          <x-tag text="主色描边" tone="primary" variant="outline" />
+          <x-tag text="中性描边" tone="neutral" variant="outline" />
+          <x-tag text="小号标签" tone="primary" size="sm" />
+          <x-tag text="常规标签" tone="primary" size="md" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- section-header -->
+  <view wx:if="{{!focusComp || focusComp === 'section-header'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">section-header</view>
+      <view class="demo-card-desc">统一区块标题栏，支持副标题与右侧操作链接</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">完整形态（标题 + 副标题 + 操作）</view>
+        <x-section-header title="精选推荐" subtitle="每日更新" actionText="查看全部" bind:action="onContentBoxMore" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">简洁标题形态</view>
+        <x-section-header title="基础设置" />
+      </view>
+    </view>
+  </view>
+
+  <!-- setting-group -->
+  <view wx:if="{{!focusComp || focusComp === 'setting-group'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">setting-group</view>
+      <view class="demo-card-desc">iOS 分组设置列表，缩进分割线、图标、徽标与危险项</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">分组列表</view>
+        <x-setting-group title="偏好与安全" items="{{settingItems}}" bind:itemtap="onSettingTap" />
+      </view>
+    </view>
+  </view>
+
+  <!-- icon -->
+  <view wx:if="{{!focusComp || focusComp === 'icon'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">icon</view>
+      <view class="demo-card-desc">零依赖原生图标，基础用法 / 角标红点 / 多尺寸 / 主题色与旋转</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础字形</view>
+        <view class="v-box" style="padding: 28rpx;">
+          <view class="v-row" style="gap: 36rpx;">
+            <x-icon name="home" size="42rpx" />
+            <x-icon name="search" size="42rpx" />
+            <x-icon name="star" size="42rpx" />
+            <x-icon name="heart" size="42rpx" />
+            <x-icon name="bell" size="42rpx" />
+            <x-icon name="setting" size="42rpx" />
+            <x-icon name="share" size="42rpx" />
+            <x-icon name="sparkle" size="42rpx" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">角标、红点与语义色</view>
+        <view class="v-box" style="padding: 28rpx;">
+          <view class="v-row" style="gap: 40rpx;">
+            <x-icon name="heart" size="44rpx" color="var(--color-danger)" dot="{{true}}" />
+            <x-icon name="cart" size="44rpx" color="var(--color-primary)" badge="9" />
+            <x-icon name="chat" size="44rpx" color="var(--color-text)" badge="99+" />
+            <x-icon name="star" size="44rpx" color="var(--color-warning)" />
+            <x-icon name="check" size="44rpx" color="var(--color-success)" />
+            <x-icon name="loading" size="44rpx" color="var(--color-primary)" spin="{{true}}" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">多尺寸阶梯</view>
+        <view class="v-box" style="padding: 28rpx;">
+          <view class="v-row" style="align-items: flex-end; gap: 36rpx;">
+            <x-icon name="sparkle" size="28rpx" color="var(--color-primary)" />
+            <x-icon name="sparkle" size="38rpx" color="var(--color-primary)" />
+            <x-icon name="sparkle" size="50rpx" color="var(--color-primary)" />
+            <x-icon name="sparkle" size="64rpx" color="var(--color-primary)" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">全量内置图标（{{iconNames.length}} 个，点击复制名称）</view>
+        <scroll-view type="list" scroll-x enable-flex="{{true}}" class="icon-cat-bar">
+          <view
+            wx:for="{{iconTabs}}"
+            wx:key="key"
+            class="icon-cat-pill {{activeIconCat === item.key ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onIconCatTap"
+          >{{item.label}}</view>
+        </scroll-view>
+        <view class="icon-wall">
+          <view
+            wx:for="{{iconNames}}"
+            wx:key="*this"
+            class="icon-cell"
+            hover-class="icon-cell--hover"
+            data-name="{{item}}"
+            bindtap="onCopyIcon"
+          >
+            <x-icon name="{{item}}" size="44rpx" color="{{colorMode === 'dark' ? '#f5f5f7' : '#1d1d1f'}}" />
+            <text class="icon-cell-name">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- image -->
+  <view wx:if="{{!focusComp || focusComp === 'image'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">image</view>
+      <view class="demo-card-desc">增强图片，圆角 / 圆形 / 裁剪模式 / 点击预览 / 错误占位</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">圆角与圆形（点击可大图预览）</view>
+        <view class="v-row">
+          <x-image src="https://img.yzcdn.cn/vant/cat.jpeg" width="180rpx" height="180rpx" radius="md" preview="{{true}}" />
+          <x-image src="https://img.yzcdn.cn/vant/cat.jpeg" width="180rpx" height="180rpx" radius="lg" preview="{{true}}" />
+          <x-image src="https://img.yzcdn.cn/vant/cat.jpeg" width="160rpx" height="160rpx" round="{{true}}" preview="{{true}}" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">填充模式与加载失败兜底</view>
+        <view class="v-row">
+          <x-image src="https://img.yzcdn.cn/vant/cat.jpeg" width="220rpx" height="150rpx" mode="aspectFit" radius="md" />
+          <x-image src="" width="220rpx" height="150rpx" radius="md" errorText="暂无图片" />
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

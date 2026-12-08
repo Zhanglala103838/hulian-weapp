@@ -1,0 +1,81 @@
+<view class="login-page">
+  <x-nav-bar mode="light" title="" />
+
+  <view class="login-body" style="padding-bottom: {{safeBottom}}px">
+    <!-- 品牌 logo 占位：clone 项目可替换为自有 logo <image> 或具名 slot -->
+    <view class="brand">
+      <view class="brand-logo">
+        <x-icon name="shop-o" size="72rpx" color="var(--color-primary)" />
+      </view>
+      <view class="brand-name">品牌名称</view>
+    </view>
+
+    <!-- 步骤一：头像 + 昵称授权 -->
+    <view class="panel" wx:if="{{step === 'profile'}}">
+      <view class="panel-title">申请获取以下权限</view>
+      <view class="panel-sub">获得您的公开信息（昵称、头像）及手机号</view>
+
+      <button class="avatar-btn" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar" hover-class="none">
+        <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+        <x-icon wx:else name="plus" size="52rpx" color="var(--color-text-secondary)" />
+      </button>
+      <view class="avatar-tip">点击授权微信头像</view>
+
+      <input
+        class="nickname-input"
+        type="nickname"
+        placeholder="点击填写昵称"
+        placeholder-class="nickname-ph"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameInput"
+      />
+
+      <view class="panel-actions">
+        <view class="btn-ghost" bindtap="browseMore">再逛逛</view>
+        <x-brand-button text="确认" size="normal" bind:tap="onProfileConfirm" />
+      </view>
+    </view>
+
+    <!-- 步骤二：手机号授权 -->
+    <view class="panel" wx:if="{{step === 'phone'}}">
+      <view class="panel-title">手机号登录</view>
+
+      <x-brand-button
+        class="phone-btn"
+        text="手机号一键登录"
+        size="full"
+        openType="getPhoneNumber"
+        bind:getphonenumber="onGetPhoneNumber"
+      />
+
+      <view class="panel-actions single">
+        <view class="btn-ghost" bindtap="browseMore">暂不登录</view>
+      </view>
+    </view>
+
+    <!-- 协议勾选门禁 -->
+    <view class="agreement">
+      <x-icon
+        name="{{agreed ? 'checked' : 'circle'}}"
+        size="36rpx"
+        color="{{agreed ? 'var(--color-primary)' : 'var(--color-text-disabled)'}}"
+        catchtap="toggleAgree"
+      />
+      <view class="agreement-text">
+        我已阅读并同意
+        <text class="link" data-index="0" catchtap="openPolicy">《用户协议》</text>
+        <text class="link" data-index="1" catchtap="openPolicy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 协议详情弹窗：protocols 由 clone 项目注入 -->
+  <x-policy-agreement-popup
+    show="{{showPolicy}}"
+    protocols="{{protocols}}"
+    closeable="{{true}}"
+    bind:agree="onPolicyAgree"
+    bind:close="onPolicyClose"
+  />
+</view>

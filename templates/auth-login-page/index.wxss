@@ -1,0 +1,157 @@
+/* templates/auth-login-page/index.wxss — 登录授权页 */
+/* 原 OSS 背景图/白 logo 全部剥离，改用 token 纯色渐变背景 + x-icon 品牌占位 */
+
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-bg-card) 0%, var(--color-bg) 100%);
+}
+
+.login-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+}
+
+/* 品牌占位 */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 60rpx 0 80rpx;
+}
+
+.brand-logo {
+  width: 140rpx;
+  height: 140rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-full);
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.06);
+}
+
+.brand-name {
+  margin-top: var(--space-md);
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* 授权面板 */
+.panel {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.05);
+}
+
+.panel-title {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.panel-sub {
+  margin-top: var(--space-sm);
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* 头像授权 */
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  margin: var(--space-lg) auto 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  border: 2rpx dashed var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-tip {
+  margin-top: var(--space-sm);
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 昵称输入 */
+.nickname-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg);
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.nickname-ph {
+  color: var(--color-text-disabled);
+}
+
+/* 操作区 */
+.panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.panel-actions.single {
+  justify-content: center;
+}
+
+.btn-ghost {
+  padding: var(--space-sm) var(--space-xl);
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+.phone-btn {
+  display: block;
+  margin-top: var(--space-xl);
+}
+
+/* 协议门禁 */
+.agreement {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: var(--space-xl);
+  padding: 0 var(--space-md);
+}
+
+.agreement-text {
+  margin-left: var(--space-xs);
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--color-primary);
+}

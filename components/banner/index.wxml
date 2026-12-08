@@ -1,0 +1,14 @@
+<view wx:if="{{!closed}}" class="bn-root bn-tone-{{tone}}">
+  <view class="bn-dot"></view>
+  <view class="bn-track">
+    <view wx:if="{{marquee}}" class="bn-marquee">
+      <text class="bn-marquee-item">{{text}}</text>
+      <text class="bn-marquee-item">{{text}}</text>
+    </view>
+    <text wx:else class="bn-text">{{text}}</text>
+  </view>
+  <view wx:if="{{actionText}}" class="bn-action" hover-class="bn-action--hover" bindtap="onAction">
+    {{actionText}}
+  </view>
+  <view wx:if="{{closable}}" class="bn-close" hover-class="bn-close--hover" bindtap="onClose">×</view>
+</view>

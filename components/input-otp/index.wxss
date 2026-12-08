@@ -1,0 +1,76 @@
+/* components/input-otp/index.wxss — 验证码 / PIN 格子输入框 */
+.x-otp {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-otp.is-disabled {
+  opacity: 0.48;
+}
+
+.x-otp__hidden {
+  position: absolute;
+  left: -9999rpx;
+  top: 0;
+  width: 1rpx;
+  height: 1rpx;
+  opacity: 0;
+}
+
+.x-otp__cells {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.x-otp__cell {
+  flex: 1;
+  min-width: 0;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-card, #ffffff);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.16));
+  box-shadow: var(--shadow-xs, 0 1rpx 4rpx rgba(29, 29, 31, 0.04));
+  box-sizing: border-box;
+  transition: border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.x-otp__cell.is-filled {
+  border-color: var(--color-text, #1d1d1f);
+}
+
+.x-otp__cell.is-active {
+  border-color: var(--color-primary, #2f5ce0);
+  box-shadow: 0 0 0 6rpx var(--color-ring, rgba(47, 92, 224, 0.18));
+}
+
+.x-otp__char {
+  font-size: var(--font-xl, 36rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  font-variant-numeric: tabular-nums;
+}
+
+.x-otp__cursor {
+  width: 4rpx;
+  height: 36rpx;
+  border-radius: 2rpx;
+  background: var(--color-primary, #2f5ce0);
+  animation: xOtpBlink 1s steps(2, start) infinite;
+}
+
+@keyframes xOtpBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

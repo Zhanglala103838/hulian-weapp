@@ -1,0 +1,11 @@
+<view
+  class="sp-root sp-tone-{{tone}} {{showBaseline ? 'sp-baseline' : ''}}"
+  style="height: {{height}}rpx;"
+>
+  <view
+    wx:for="{{bars}}"
+    wx:key="index"
+    class="sp-bar {{item.isPeak ? 'sp-bar-peak' : ''}}"
+    style="height: {{item.pct}}%;"
+  />
+</view>

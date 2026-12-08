@@ -1,0 +1,5 @@
+<view class="empty-box">
+  <!-- 去业务化：原 大型项目 版为 OSS 图片 URL，模板改用 x-icon，clone 项目可换回自己的空态插图 -->
+  <x-icon name="description" size="120rpx" color="#c8c9cc" />
+  <view class="empty-text">{{text}}</view>
+</view>

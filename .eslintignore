@@ -1,0 +1,4 @@
+node_modules/
+miniprogram_npm/
+utils/qrcode.js
+components/poster/lib/

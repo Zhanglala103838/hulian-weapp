@@ -1,0 +1,114 @@
+/* components/sticky-search-tabs/index.wxss */
+.sst {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sst--contained {
+  border-radius: var(--radius-lg, 28rpx);
+  background: var(--color-bg, #fafaf9);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+/* ===== 吸顶层 ===== */
+.sst-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--color-bg, #fafaf9);
+  padding-left: var(--space-md, 24rpx);
+  padding-right: var(--space-md, 24rpx);
+  padding-bottom: var(--space-sm, 16rpx);
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.03));
+  transition: opacity 0.2s ease;
+}
+
+.sst-fixed--contained {
+  position: absolute;
+  border-top-left-radius: var(--radius-lg, 28rpx);
+  border-top-right-radius: var(--radius-lg, 28rpx);
+  overflow: hidden;
+  background: var(--color-bg, #fafaf9);
+}
+
+.sst-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sst-search-fixed {
+  margin-bottom: var(--space-sm, 16rpx);
+}
+
+/* ===== 搜索栏 ===== */
+.sst-search-row {
+  padding-left: var(--space-md, 24rpx);
+  padding-right: var(--space-md, 24rpx);
+  padding-bottom: var(--space-sm, 16rpx);
+}
+
+.sst-search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 72rpx;
+  box-sizing: border-box;
+  padding: 0 28rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.03));
+}
+
+.sst-search-text {
+  margin-left: var(--space-sm, 16rpx);
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+/* ===== pill tabs ===== */
+.sst-tabs-anchor {
+  padding: var(--space-sm, 16rpx) var(--space-md, 24rpx);
+}
+
+.sst-anchor-hold .sst-tabs {
+  visibility: hidden;
+}
+
+.sst-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 6rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+}
+
+.sst-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  transition: background-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.sst-tab-on {
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-text, #1d1d1f);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.04));
+}
+
+/* ===== 滚动容器 ===== */
+.sst-scroll {
+  box-sizing: border-box;
+}

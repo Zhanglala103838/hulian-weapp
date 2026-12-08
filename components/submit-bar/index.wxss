@@ -1,0 +1,93 @@
+/* components/submit-bar/index.wxss — 提交订单栏 */
+.x-sbar {
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  border-radius: var(--radius-container, 28rpx);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-sbar--fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.x-sbar--safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.x-sbar__tip {
+  padding: 12rpx 28rpx;
+  background: var(--color-warning-soft, #fffbeb);
+  border-bottom: 1rpx solid var(--color-warning-border, #fde68a);
+}
+
+.x-sbar__tip-text {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-warning, #d97706);
+  line-height: 1.4;
+}
+
+.x-sbar__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 18rpx 24rpx;
+}
+
+.x-sbar__left {
+  flex-shrink: 0;
+}
+
+.x-sbar__price-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6rpx;
+}
+
+.x-sbar__label {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-sbar__price {
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+}
+
+.x-sbar__currency {
+  font-size: var(--font-sm, 24rpx);
+  margin-right: 2rpx;
+}
+
+.x-sbar__int {
+  font-size: 40rpx;
+}
+
+.x-sbar__dec {
+  font-size: var(--font-sm, 24rpx);
+}
+
+.x-sbar__origin {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+  text-decoration: line-through;
+  margin-left: 4rpx;
+}
+
+.x-sbar__btn {
+  flex-shrink: 0;
+}

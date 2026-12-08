@@ -1,0 +1,13 @@
+<view
+  class="x-border-beam x-border-beam--r-{{radius}}"
+  style="{{customStyle}}"
+>
+  <view
+    wx:if="{{active}}"
+    class="x-border-beam__glow"
+    style="animation-duration:{{duration}}s;"
+  />
+  <view class="x-border-beam__inner x-border-beam__inner--r-{{radius}}">
+    <slot />
+  </view>
+</view>

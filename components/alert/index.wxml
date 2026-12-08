@@ -1,0 +1,9 @@
+<view wx:if="{{!closed}}" class="al-root al-tone-{{tone}} al-variant-{{variant}}">
+  <view class="al-icon">{{iconChar}}</view>
+  <view class="al-body">
+    <view wx:if="{{title}}" class="al-title">{{title}}</view>
+    <view wx:if="{{description}}" class="al-desc">{{description}}</view>
+    <slot />
+  </view>
+  <view wx:if="{{closable}}" class="al-close" hover-class="al-close--hover" bindtap="onClose">×</view>
+</view>

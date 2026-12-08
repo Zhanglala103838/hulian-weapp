@@ -1,0 +1,33 @@
+<view class="{{themeClass}}">
+<view class="wrap">
+  <!-- 骨架态：isLoading 期间显示 -->
+  <view class="skeleton" wx:if="{{isLoading}}">
+    <view class="sk-card" wx:for="{{2}}" wx:key="index">
+      <view class="sk-line sk-line--title sk-shimmer"></view>
+      <view class="sk-line sk-shimmer"></view>
+      <view class="sk-line sk-line--short sk-shimmer"></view>
+    </view>
+  </view>
+
+  <!-- 内容态：content-gate 对焦揭示 -->
+  <view class="content-gate {{contentReady ? 'content-ready' : ''}}" wx:else>
+    <view class="readout">
+      <view class="readout-title">initNav 测得（胶囊让位）</view>
+      <view class="readout-row">statusBarHeight：<text>{{statusBarHeight}}</text></view>
+      <view class="readout-row">navBarHeight：<text>{{navBarHeight}}</text></view>
+      <view class="readout-row">navPadRight：<text>{{navPadRight}}</text></view>
+    </view>
+
+    <view
+      wx:for="{{list}}" wx:key="id"
+      class="row stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+      style="--delay: {{index * 0.08}}s">
+      <view class="row-title">{{item.title}}</view>
+      <view class="row-desc">{{item.desc}}</view>
+    </view>
+
+    <button class="reload-btn" bindtap="reload">重新加载（重放骨架）</button>
+    <view class="note">卸载本页时 teardown() 清理全部 timer——切页不会有 setData-after-unload 告警。</view>
+  </view>
+</view>
+</view>

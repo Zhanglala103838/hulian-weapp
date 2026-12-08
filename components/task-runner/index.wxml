@@ -1,0 +1,36 @@
+<view class="x-task">
+  <view class="x-task-head">
+    <view class="x-task-left">
+      <view class="x-task-dot x-task-dot--{{status}}"></view>
+      <text class="x-task-title">{{title}}</text>
+    </view>
+    <view class="x-task-right">
+      <text class="x-task-status x-task-status--{{status}}">{{statusLabel}}</text>
+      <text class="x-task-pct u-tabular-nums">{{safeProgress}}%</text>
+    </view>
+  </view>
+
+  <view class="x-task-track">
+    <view
+      class="x-task-fill x-task-fill--{{status}}"
+      style="width: {{safeProgress}}%;"
+    ></view>
+  </view>
+
+  <scroll-view type="list" wx:if="{{logs.length > 0}}" class="x-task-logs" scroll-y="{{true}}">
+    <view wx:for="{{logs}}" wx:key="index" class="x-task-log-line font-mono">
+      <text class="x-task-log-idx u-tabular-nums">{{index + 1}}</text>
+      <text class="x-task-log-text">{{item}}</text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{cancellable && status === 'running'}}" class="x-task-foot">
+    <view
+      class="x-task-cancel u-pressable"
+      hover-class="u-pressable--active"
+      bindtap="onCancelTap"
+    >
+      <text>取消任务</text>
+    </view>
+  </view>
+</view>

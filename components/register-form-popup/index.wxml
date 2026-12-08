@@ -1,0 +1,101 @@
+<!-- 注册表单弹窗 -->
+<x-popup
+  show="{{ show }}"
+  bare="{{ true }}"
+  position="bottom"
+  round="{{ true }}"
+  closeable="{{ true }}"
+  close-icon="x"
+  z-index="200"
+  custom-style="max-height:85vh;background:var(--color-bg, #fafaf9);"
+  lock-scroll="{{ true }}"
+  safe-area-inset-bottom="{{ true }}"
+  bind:close="onClose"
+>
+  <view class="reg-popup-wrap" catchtouchmove="noop">
+    <!-- Logo（去业务化：原 OSS 品牌图 → slot，clone 项目放自己的 logo）+ 标题 -->
+    <view class="reg-header">
+      <view class="reg-logo-box">
+        <slot name="logo" />
+      </view>
+      <view class="reg-title">{{ title }}</view>
+      <view wx:if="{{ subtitle }}" class="reg-subtitle">{{ subtitle }}</view>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="reg-card">
+      <!-- 手机号 -->
+      <view class="field-group">
+        <view class="field-label">手机号</view>
+        <view class="field-row">
+          <x-icon name="phone" size="34rpx" color="var(--color-text-secondary)" custom-class="field-icon" />
+          <view class="field-value flex-1 {{ phone ? 'field-value-filled' : '' }}">{{ phone || '请授权手机号' }}</view>
+          <button class="field-auth-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">一键授权</button>
+        </view>
+      </view>
+
+      <!-- 姓名 -->
+      <view class="field-group">
+        <view class="field-label">姓名</view>
+        <view class="field-row {{ nameReadonly && realName ? 'field-disabled' : '' }}">
+          <x-icon name="user" size="34rpx" color="var(--color-text-secondary)" custom-class="field-icon" />
+          <input
+            class="field-input"
+            type="text"
+            value="{{ realName }}"
+            bindinput="onNameInput"
+            disabled="{{ nameReadonly && realName ? true : false }}"
+            placeholder="请输入姓名"
+            placeholder-class="field-placeholder"
+          />
+          <text wx:if="{{ nameReadonly && realName }}" class="field-fill-tag">已填入</text>
+        </view>
+      </view>
+
+      <!-- 生日 -->
+      <view class="field-group">
+        <view class="field-label">生日</view>
+        <view class="field-row {{ birthdayReadonly && birthday ? 'field-disabled' : '' }}" bindtap="onShowBirthdayPicker">
+          <x-icon name="calendar" size="34rpx" color="var(--color-text-secondary)" custom-class="field-icon" />
+          <view class="field-value flex-1 {{ birthday ? 'field-value-filled' : '' }}">{{ birthday || '请选择生日' }}</view>
+          <text wx:if="{{ birthdayReadonly && birthday }}" class="field-fill-tag">已填入</text>
+          <x-icon wx:else name="chevron-right" size="30rpx" color="var(--color-text-secondary)" custom-class="field-arrow" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 协议勾选 -->
+    <view class="agree-row">
+      <view class="agree-checkbox {{ isAgreen ? 'agree-checkbox-checked' : '' }}" bindtap="onToggleAgree">
+        <x-icon wx:if="{{ isAgreen }}" name="check" size="24rpx" color="#fff" />
+      </view>
+      <view class="agree-text">
+        <text>我已阅读并同意</text>
+        <text class="agree-link" catchtap="onShowRule">{{ agreementText }}</text>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="reg-btn {{ isAgreen ? 'reg-btn-active' : '' }}" bindtap="onSubmit">{{ submitText }}</button>
+  </view>
+</x-popup>
+
+<!-- 生日选择器 -->
+<x-popup show="{{ showBirthdayPicker }}" bare="{{ true }}" position="bottom" round z-index="300" lock-scroll="{{ true }}" bind:close="onCloseBirthdayPicker">
+  <view catchtouchmove="noop">
+    <x-datetime-picker
+      type="date"
+      value="{{ birthday || '2000-01-01' }}"
+      min-year="{{ 1920 }}"
+      max-year="{{ maxYear }}"
+      title="选择生日"
+      confirm-text="确定"
+      cancel-text="取消"
+      bind:confirm="onConfirmBirthday"
+      bind:cancel="onCloseBirthdayPicker"
+    />
+  </view>
+</x-popup>
+
+<!-- 协议正文弹窗（库内 x-rule-dialog，content 传 html） -->
+<x-rule-dialog show="{{ showRule }}" title="{{ agreementTitle }}" content="{{ agreementContent }}" bind:close="onCloseRule" />

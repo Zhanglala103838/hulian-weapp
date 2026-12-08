@@ -1,0 +1,26 @@
+<view
+  class="x-fade-mask x-fade-mask--{{direction}}"
+  style="{{customStyle}}"
+>
+  <slot />
+  <view
+    wx:if="{{direction === 'bottom'}}"
+    class="x-fade-mask__edge x-fade-mask__edge--bottom"
+    style="height:{{size}}rpx;"
+  />
+  <view
+    wx:elif="{{direction === 'top'}}"
+    class="x-fade-mask__edge x-fade-mask__edge--top"
+    style="height:{{size}}rpx;"
+  />
+  <block wx:elif="{{direction === 'horizontal'}}">
+    <view
+      class="x-fade-mask__edge x-fade-mask__edge--left"
+      style="width:{{size}}rpx;"
+    />
+    <view
+      class="x-fade-mask__edge x-fade-mask__edge--right"
+      style="width:{{size}}rpx;"
+    />
+  </block>
+</view>

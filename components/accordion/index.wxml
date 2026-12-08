@@ -1,0 +1,27 @@
+<view class="x-acc {{bordered ? 'x-acc--bordered' : 'x-acc--flush'}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="x-acc-item {{index === items.length - 1 ? 'x-acc-item--last' : ''}} {{item.disabled ? 'x-acc-item--disabled' : ''}}"
+  >
+    <view
+      class="x-acc-header"
+      hover-class="{{item.disabled ? '' : 'x-acc-header--hover'}}"
+      data-index="{{index}}"
+      bindtap="onToggle"
+    >
+      <view class="x-acc-title-wrap">
+        <text class="x-acc-title">{{item.title}}</text>
+        <view wx:if="{{item.badge}}" class="x-acc-badge">{{item.badge}}</view>
+      </view>
+      <view class="x-acc-arrow {{openMap[item.key] ? 'x-acc-arrow--open' : ''}}">›</view>
+    </view>
+    <view class="x-acc-collapse {{openMap[item.key] ? 'is-open' : ''}}">
+      <view class="x-acc-body-inner">
+        <view class="x-acc-body">
+          <text class="x-acc-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<scroll-view type="list"
+  class="cb-scroll cb-theme--{{theme}}"
+  scroll-x="{{!block}}"
+  scroll-left="{{scrollLeft}}"
+  scroll-with-animation="{{true}}"
+  enable-flex="{{true}}"
+  show-scrollbar="{{false}}"
+>
+  <view class="cb-track {{block ? 'cb-track--block' : ''}}">
+    <view
+      wx:if="{{indicatorReady}}"
+      class="cb-pill {{animate ? 'is-animated' : ''}}"
+      style="width: {{pillWidth}}px; transform: translate3d({{pillX}}px, 0, 0);"
+    ></view>
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="cb-btn {{item.key === active ? 'is-active' : ''}} {{block ? 'cb-btn--block' : ''}}"
+      data-key="{{item.key}}"
+      data-index="{{index}}"
+      bindtap="onTapChip"
+    >
+      <text class="cb-label">{{item.label}}</text>
+    </view>
+  </view>
+</scroll-view>

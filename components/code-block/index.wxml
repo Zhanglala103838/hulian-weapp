@@ -1,0 +1,22 @@
+<text wx:if="{{inline}}" class="x-code-inline" style="{{customStyle}}" user-select="{{true}}">{{code}}</text>
+<view wx:else class="x-code-block" style="{{customStyle}}">
+  <view wx:if="{{language || copyable}}" class="x-code-head">
+    <text class="x-code-lang">{{language || 'code'}}</text>
+    <view
+      wx:if="{{copyable}}"
+      class="x-code-copy {{copied ? 'x-code-copy--done' : ''}}"
+      hover-class="u-pressable--active"
+      bindtap="onCopy"
+    >
+      <text>{{copied ? '已复制' : '复制'}}</text>
+    </view>
+  </view>
+  <scroll-view type="list" class="x-code-scroll" scroll-x="{{true}}" enable-flex="{{true}}">
+    <view class="x-code-body">
+      <view wx:for="{{lines}}" wx:key="index" class="x-code-line">
+        <text wx:if="{{showLineNumbers}}" class="x-code-ln">{{index + 1}}</text>
+        <text class="x-code-text" user-select="{{true}}" space="nbsp">{{item || ' '}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

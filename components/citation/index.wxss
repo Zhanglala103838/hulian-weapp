@@ -1,0 +1,139 @@
+/* components/citation/index.wxss */
+.x-cite {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.x-cite-header {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.x-cite-heading {
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-cite-count {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-cite-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.x-cite-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx 8rpx 10rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.x-cite-chip--active {
+  background: var(--color-primary-soft, #eef3fd);
+  border-color: var(--color-primary-border, #c7d7fa);
+}
+
+.x-cite-badge {
+  flex-shrink: 0;
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 6rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-primary, #2f5ce0);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-semibold, 600);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.x-cite-chip--active .x-cite-badge {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.x-cite-source {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text, #1d1d1f);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260rpx;
+}
+
+.x-cite-detail {
+  padding: 20rpx 22rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg, #fafaf9);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.x-cite-detail-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.x-cite-detail-title {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  flex: 1;
+}
+
+.x-cite-detail-source {
+  flex-shrink: 0;
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-cite-detail-snippet {
+  font-size: var(--font-xs, 22rpx);
+  line-height: 1.55;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-cite-detail-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding-top: 8rpx;
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.x-cite-url {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.x-cite-copy {
+  flex-shrink: 0;
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-primary, #2f5ce0);
+}

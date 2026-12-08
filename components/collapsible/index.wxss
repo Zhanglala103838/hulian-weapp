@@ -1,0 +1,69 @@
+/* components/collapsible/index.wxss — 单项折叠展开容器 */
+.x-col {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg-card, #ffffff);
+}
+
+.x-col--bordered {
+  border-radius: var(--radius-control, 20rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  overflow: hidden;
+}
+
+.x-col--disabled {
+  opacity: 0.48;
+}
+
+.x-col-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm, 16rpx);
+  padding: 24rpx 28rpx;
+  transition: background-color 150ms ease;
+}
+
+.x-col-trigger--hover {
+  background: var(--color-surface-hover, #f2f1ee);
+}
+
+.x-col-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.x-col-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.4;
+}
+
+.x-col-sub {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+  line-height: 1.4;
+}
+
+.x-col-chevron {
+  flex-shrink: 0;
+  font-size: 36rpx;
+  line-height: 1;
+  color: var(--color-text-tertiary, #86868b);
+  transform: rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-col-chevron--open {
+  transform: rotate(90deg);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-col-content {
+  padding: 20rpx 28rpx 28rpx;
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}

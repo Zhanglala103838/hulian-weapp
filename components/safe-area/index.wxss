@@ -1,0 +1,9 @@
+/* components/safe-area/index.wxss */
+.x-safe-area {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-safe-area--bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

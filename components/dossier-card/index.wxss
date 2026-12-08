@@ -1,0 +1,103 @@
+/* components/dossier-card/index.wxss */
+.x-dossier {
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  border-radius: var(--radius-container, 28rpx);
+  padding: 26rpx 28rpx;
+  box-shadow: var(--shadow-md, 0 2rpx 8rpx rgba(29, 29, 31, 0.024));
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  box-sizing: border-box;
+}
+
+.x-dossier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.x-dossier-title {
+  font-size: var(--font-lg, 32rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  flex: 1;
+}
+
+.x-dossier-tag {
+  flex-shrink: 0;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-dossier-summary {
+  font-size: var(--font-sm, 24rpx);
+  line-height: 1.6;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-dossier-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.x-dossier-metric {
+  flex: 1;
+  min-width: 140rpx;
+  padding: 16rpx 18rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg, #fafaf9);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  box-sizing: border-box;
+}
+
+.x-dossier-metric-val {
+  font-size: var(--font-xl, 36rpx);
+  font-weight: var(--font-bold, 700);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.2;
+}
+
+.x-dossier-metric-label {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-dossier-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.x-dossier-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.x-dossier-key {
+  flex-shrink: 0;
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-dossier-val {
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+  text-align: right;
+  word-break: break-all;
+}

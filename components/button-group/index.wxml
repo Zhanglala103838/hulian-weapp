@@ -1,0 +1,3 @@
+<view class="x-btn-group x-btn-group--{{direction}} {{connected ? 'is-connected' : ''}}">
+  <slot />
+</view>

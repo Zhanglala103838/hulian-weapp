@@ -1,0 +1,41 @@
+{
+  "name": "hulian-weapp",
+  "version": "2.0.0",
+  "license": "MIT",
+  "description": "Hulian Weapp（瑚琏小程序）— 微信小程序原生优先组件库与工程基座（支持整仓起步与按需取用）",
+  "keywords": [
+    "wechat-miniprogram",
+    "weapp",
+    "miniprogram-components",
+    "skyline",
+    "hulian-weapp"
+  ],
+  "types": "types/index.d.ts",
+  "web-types": "types/web-types.json",
+  "bin": {
+    "hulian-weapp": "./scripts/cli.js"
+  },
+  "scripts": {
+    "check": "node scripts/check-template-purity.js && node scripts/check-doc-sync.js",
+    "check:docs": "node scripts/check-doc-sync.js",
+    "check:pitfalls": "node scripts/check-pitfalls.js",
+    "check:ui": "node scripts/check-component-health.js",
+    "check:skyline": "node scripts/check-skyline-compat.js",
+    "registry": "node scripts/generate-registry.js",
+    "types": "node scripts/generate-types.js",
+    "add": "node scripts/cli.js add",
+    "icon:add": "node scripts/add-icon.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node scripts/e2e-smoke.js",
+    "lint": "eslint .",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.19",
+    "mobx-miniprogram": "^4.13.2",
+    "mobx-miniprogram-bindings": "^2.1.5"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}

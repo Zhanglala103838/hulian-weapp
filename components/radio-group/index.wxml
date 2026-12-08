@@ -1,0 +1,19 @@
+<view class="x-rg x-rg--{{direction}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="value"
+    class="x-rg__item {{item.disabled ? 'is-disabled' : ''}}"
+    hover-class="{{item.disabled ? 'none' : 'x-rg__item--active'}}"
+    hover-stay-time="60"
+    data-index="{{index}}"
+    bindtap="onSelect"
+  >
+    <view class="x-rg__circle {{item.checked ? 'is-checked' : ''}}">
+      <view wx:if="{{item.checked}}" class="x-rg__dot"></view>
+    </view>
+    <view class="x-rg__content">
+      <view class="x-rg__label">{{item.label}}</view>
+      <view wx:if="{{item.desc}}" class="x-rg__desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

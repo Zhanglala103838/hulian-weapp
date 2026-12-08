@@ -1,0 +1,66 @@
+@import "../shared.wxss";
+
+.icon-cat-bar {
+  display: flex;
+  flex-direction: row;
+  white-space: nowrap;
+  margin-bottom: 18rpx;
+}
+
+.icon-cat-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 58rpx;
+  padding: 0 24rpx;
+  margin-right: 14rpx;
+  border-radius: 9999rpx;
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  font-size: 22rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.icon-cat-pill.is-active {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.icon-wall {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  background: var(--color-bg-card);
+  border-radius: 24rpx;
+  border: 1rpx solid var(--color-border);
+  overflow: hidden;
+}
+
+.icon-cell {
+  width: 25%;
+  padding: 28rpx 8rpx 22rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  border-right: 1rpx solid var(--color-border);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.icon-cell--hover {
+  background: var(--color-bg-subtle);
+}
+
+.icon-cell-name {
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

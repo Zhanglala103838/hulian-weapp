@@ -1,0 +1,20 @@
+<view
+  class="cd-root cd-variant-{{variant}} {{padding ? 'cd-padded' : ''}} {{pressable ? 'cd-pressable' : ''}} {{overflowVisible ? 'cd-overflow-visible' : ''}}"
+  hover-class="{{pressable ? 'cd-pressable-active' : 'none'}}"
+  hover-stay-time="100"
+  bindtap="onTap"
+>
+  <view wx:if="{{title || subtitle || extra}}" class="cd-head {{padding ? '' : 'cd-head-padded'}}">
+    <view class="cd-head-main">
+      <text wx:if="{{title}}" class="cd-title">{{title}}</text>
+      <text wx:if="{{subtitle}}" class="cd-subtitle">{{subtitle}}</text>
+    </view>
+    <text wx:if="{{extra}}" class="cd-extra">{{extra}}</text>
+  </view>
+  <view class="cd-body">
+    <slot />
+  </view>
+  <view class="cd-footer">
+    <slot name="footer" />
+  </view>
+</view>

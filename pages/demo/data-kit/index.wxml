@@ -1,0 +1,561 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '数据展示与可视化'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">数据展示与可视化</view>
+    <view class="demo-header-sub">20 个原生组件，身份头像 / 徽标状态 / 卡片列表 / 指标度量 / 轻量图表 / 树形与水印</view>
+  </view>
+
+  <!-- 1. avatar -->
+  <view wx:if="{{!focusComp || focusComp === 'avatar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">avatar</view>
+      <view class="demo-card-desc">五档尺寸、圆形/圆角形态与在线状态点</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">五档尺寸</view>
+        <view class="v-box">
+          <view class="dk-row">
+            <x-avatar text="林" size="xs" />
+            <x-avatar text="陈" size="sm" />
+            <x-avatar text="周" size="md" />
+            <x-avatar text="吴" size="lg" />
+            <x-avatar text="A" size="xl" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">圆角形态与在线状态</view>
+        <view class="v-box">
+          <view class="dk-row">
+            <x-avatar text="陈" size="md" status="online" />
+            <x-avatar text="周" size="md" status="busy" />
+            <x-avatar text="吴" size="md" shape="rounded" status="offline" />
+            <x-avatar text="赵" size="lg" shape="rounded" status="online" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. avatar-group -->
+  <view wx:if="{{!focusComp || focusComp === 'avatar-group'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">avatar-group</view>
+      <view class="demo-card-desc">堆叠头像组，支持最大展示数与溢出计数</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">默认堆叠（最多显示 4 个）</view>
+        <view class="v-box">
+          <view class="dk-row dk-between">
+            <x-avatar-group items="{{avatarList}}" max="{{4}}" size="md" />
+            <text class="dk-hint">共 {{avatarList.length}} 位协作者</text>
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">不同尺寸与上限</view>
+        <view class="v-box">
+          <view class="v-stack">
+            <x-avatar-group items="{{avatarList}}" max="{{3}}" size="sm" />
+            <x-avatar-group items="{{avatarList}}" max="{{5}}" size="lg" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. badge -->
+  <view wx:if="{{!focusComp || focusComp === 'badge'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">badge</view>
+      <view class="demo-card-desc">角标计数、封顶值、小红点与独立徽标</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">右上角角标</view>
+        <view class="v-box">
+          <view class="dk-row dk-gap-lg">
+            <x-badge count="{{6}}" tone="danger">
+              <view class="dk-icon-box">消息</view>
+            </x-badge>
+            <x-badge count="{{128}}" max="{{99}}" tone="primary">
+              <view class="dk-icon-box">通知</view>
+            </x-badge>
+            <x-badge dot="{{true}}" tone="danger">
+              <view class="dk-icon-box">动态</view>
+            </x-badge>
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">独立语义徽标</view>
+        <view class="v-box">
+          <view class="v-row">
+            <x-badge text="NEW" tone="success" standalone="{{true}}" />
+            <x-badge text="VIP" tone="warning" standalone="{{true}}" />
+            <x-badge text="HOT" tone="danger" standalone="{{true}}" />
+            <x-badge text="PRO" tone="primary" standalone="{{true}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. status-dot -->
+  <view wx:if="{{!focusComp || focusComp === 'status-dot'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">status-dot</view>
+      <view class="demo-card-desc">健康状态指示点，支持静态与脉冲呼吸动效</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">常规状态</view>
+        <view class="v-box">
+          <view class="dk-row dk-wrap">
+            <x-status-dot status="online" label="服务正常" />
+            <x-status-dot status="away" label="排队中" />
+            <x-status-dot status="busy" label="高负载" />
+            <x-status-dot status="offline" label="已离线" />
+            <x-status-dot status="error" label="连接异常" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">脉冲呼吸态</view>
+        <view class="v-box">
+          <view class="dk-row dk-wrap">
+            <x-status-dot status="online" label="实时同步中" pulse="{{true}}" />
+            <x-status-dot status="busy" label="高峰预警" pulse="{{true}}" />
+            <x-status-dot status="error" label="重连尝试中" pulse="{{true}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. card -->
+  <view wx:if="{{!focusComp || focusComp === 'card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">card</view>
+      <view class="demo-card-desc">elevated / outlined / subtle 三种语义卡片与按压态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">浮起卡片（可按压）</view>
+        <x-card title="月度运营简报" subtitle="2026 年 12 月，自动汇总" extra="查看详情" variant="elevated" pressable="{{true}}" bind:tap="onCardTap">
+          <text class="dk-body-text">本月活跃留存率提升 6.4%，核心页面平均首屏耗时稳定在 320ms 以内。</text>
+        </x-card>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">描边卡片</view>
+        <x-card title="边框卡片" subtitle="轻边界低干扰" variant="outlined">
+          <text class="dk-body-text">适合信息密集区域与表单分组，轻量边界不抢主视觉。</text>
+        </x-card>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">柔和底卡片</view>
+        <x-card title="柔和底卡片" variant="subtle">
+          <text class="dk-body-text">低对比度背景用于次级说明或嵌入式内容块。</text>
+        </x-card>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. descriptions -->
+  <view wx:if="{{!focusComp || focusComp === 'descriptions'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">descriptions</view>
+      <view class="demo-card-desc">单列键值对与双列带边框信息网格</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">单列列表模式</view>
+        <view class="v-box">
+          <x-descriptions title="订单详情" items="{{orderDescriptions}}" columns="{{1}}" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">双列带边框模式</view>
+        <view class="v-box">
+          <x-descriptions title="配送信息" items="{{orderDescriptions}}" columns="{{2}}" bordered="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. user-card -->
+  <view wx:if="{{!focusComp || focusComp === 'user-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">user-card</view>
+      <view class="demo-card-desc">成员资料卡，头像、徽章、在线态与右侧扩展</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">完整资料卡</view>
+        <view class="v-box">
+          <x-user-card
+            name="林知行"
+            subtitle="前端架构师，设计系统负责人"
+            avatarText="林"
+            badge="PRO"
+            status="online"
+            extra="在线"
+            bind:tap="onUserTap"
+          />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">离线与精简样式</view>
+        <view class="v-box">
+          <x-user-card
+            name="陈思远"
+            subtitle="视觉设计师"
+            avatarText="陈"
+            status="offline"
+            extra="10分钟前活跃"
+            bind:tap="onUserTap"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. comment-item -->
+  <view wx:if="{{!focusComp || focusComp === 'comment-item'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">comment-item</view>
+      <view class="demo-card-desc">社区评论项，支持点赞交互与嵌套回复列表</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带嵌套回复与点赞</view>
+        <view class="v-box">
+          <x-comment-item
+            author="周明远"
+            avatarText="周"
+            time="10分钟前"
+            content="这套原生组件在滑动时非常跟手，暗色和浅色主题过渡也很自然。"
+            likes="{{commentLikes}}"
+            liked="{{commentLiked}}"
+            replies="{{commentReplies}}"
+            bind:like="onCommentLike"
+            bind:reply="onCommentReply"
+          />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">单条精简评论</view>
+        <view class="v-box">
+          <x-comment-item
+            author="吴晓峰"
+            avatarText="吴"
+            time="1小时前"
+            content="已接入项目首页，整体风格统一了很多。"
+            likes="{{12}}"
+            liked="{{true}}"
+            bind:reply="onCommentReply"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. relative-time -->
+  <view wx:if="{{!focusComp || focusComp === 'relative-time'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">relative-time</view>
+      <view class="demo-card-desc">自动格式化时间戳与日期串（刚刚 / N分钟前 / N小时前 / 昨天 / MM-DD）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">不同时间跨度格式化</view>
+        <view class="v-box">
+          <view class="dk-time-list">
+            <view class="dk-time-row">
+              <text class="dk-time-label">20 秒前</text>
+              <x-relative-time timestamp="{{tsNow}}" />
+            </view>
+            <view class="dk-time-row">
+              <text class="dk-time-label">18 分钟前</text>
+              <x-relative-time timestamp="{{tsMinutes}}" />
+            </view>
+            <view class="dk-time-row">
+              <text class="dk-time-label">5 小时前</text>
+              <x-relative-time timestamp="{{tsHours}}" />
+            </view>
+            <view class="dk-time-row">
+              <text class="dk-time-label">昨天</text>
+              <x-relative-time timestamp="{{tsYesterday}}" />
+            </view>
+            <view class="dk-time-row">
+              <text class="dk-time-label">历史日期</text>
+              <x-relative-time timestamp="{{tsEarlier}}" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. metric-card -->
+  <view wx:if="{{!focusComp || focusComp === 'metric-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">metric-card</view>
+      <view class="demo-card-desc">核心业务指标卡，等宽数字、涨跌趋势与语义色</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">趋势与对比</view>
+        <view class="dk-grid-2">
+          <x-metric-card label="今日成交额" value="128,420" unit="元" trend="up" delta="+14.2%" caption="较昨日同期" />
+          <x-metric-card label="转化率" value="7.84" unit="%" trend="down" delta="-0.6%" caption="近 7 日均值" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">语义强调色</view>
+        <view class="dk-grid-2">
+          <x-metric-card label="活跃用户" value="9,312" unit="人" trend="up" delta="+8.5%" tone="primary" />
+          <x-metric-card label="接口可用率" value="99.98" unit="%" trend="flat" delta="0.0%" tone="success" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. meter -->
+  <view wx:if="{{!focusComp || focusComp === 'meter'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">meter</view>
+      <view class="demo-card-desc">语义度量条，容量与健康度直观呈现</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">动态度量与语义色</view>
+        <view class="v-box">
+          <view class="dk-stack">
+            <x-meter label="云存储配额" value="{{meterValue}}" max="{{100}}" tone="primary" />
+            <x-meter label="健康度评分" value="{{92}}" max="{{100}}" tone="success" />
+            <x-meter label="内存占用" value="{{84}}" max="{{100}}" tone="warning" />
+            <x-meter label="错误率阈值" value="{{95}}" max="{{100}}" tone="danger" />
+          </view>
+          <view class="dk-btn-row dk-mt">
+            <view class="dk-pill-btn" hover-class="dk-pill-btn--hover" bindtap="onStepMeter">切换配额值</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. score-ring -->
+  <view wx:if="{{!focusComp || focusComp === 'score-ring'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">score-ring</view>
+      <view class="demo-card-desc">环形评分环，支持动态分值、尺寸与语义色</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义色与动态切换</view>
+        <view class="v-box">
+          <view class="dk-ring-row">
+            <x-score-ring score="{{scoreValue}}" label="综合分" size="{{156}}" tone="primary" />
+            <x-score-ring score="{{94}}" label="性能" size="{{140}}" tone="success" />
+            <x-score-ring score="{{68}}" label="告警" size="{{140}}" tone="warning" />
+          </view>
+          <view class="dk-btn-row dk-mt">
+            <view class="dk-pill-btn" hover-class="dk-pill-btn--hover" bindtap="onStepScore">切换综合评分</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. sparkline -->
+  <view wx:if="{{!focusComp || focusComp === 'sparkline'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">sparkline</view>
+      <view class="demo-card-desc">纯 Flex 柱状迷你趋势图，适配指标卡内嵌</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">双列趋势对比</view>
+        <view class="dk-grid-2">
+          <view class="dk-spark-box">
+            <text class="dk-spark-title">近 12 日访问量</text>
+            <x-sparkline values="{{sparkValuesA}}" height="{{72}}" tone="primary" />
+          </view>
+          <view class="dk-spark-box">
+            <text class="dk-spark-title">新增订阅趋势</text>
+            <x-sparkline values="{{sparkValuesB}}" height="{{72}}" tone="success" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">宽幅趋势展示</view>
+        <view class="dk-spark-box">
+          <text class="dk-spark-title">全站请求峰值波动</text>
+          <x-sparkline values="{{sparkValuesA}}" height="{{104}}" tone="warning" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. funnel-chart -->
+  <view wx:if="{{!focusComp || focusComp === 'funnel-chart'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">funnel-chart</view>
+      <view class="demo-card-desc">居中递减转化漏斗图，直观呈现各环节留存率</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">电商下单转化漏斗</view>
+        <view class="v-box">
+          <x-funnel-chart items="{{funnelItems}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 15. heatmap-grid -->
+  <view wx:if="{{!focusComp || focusComp === 'heatmap-grid'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">heatmap-grid</view>
+      <view class="demo-card-desc">0~4 五档强度贡献热力图网格</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">近 8 周提交活跃度</view>
+        <view class="v-box">
+          <x-heatmap-grid cells="{{heatmapCells}}" columns="{{14}}" label="近 8 周提交活跃度" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 16. marquee -->
+  <view wx:if="{{!focusComp || focusComp === 'marquee'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">marquee</view>
+      <view class="demo-card-desc">无缝横向跑马灯，点击可暂停或恢复</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">点击暂停 / 恢复</view>
+        <view class="v-box">
+          <x-marquee items="{{marqueeItems}}" duration="{{18}}" pauseOnTap="{{true}}" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">快速滚动</view>
+        <view class="v-box">
+          <x-marquee items="{{marqueeItems}}" duration="{{10}}" pauseOnTap="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 17. bento-grid -->
+  <view wx:if="{{!focusComp || focusComp === 'bento-grid'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">bento-grid</view>
+      <view class="demo-card-desc">不对称便当盒网格，支持跨列/跨行自由排布</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">主卡跨列 + 指标双卡</view>
+        <x-bento-grid columns="{{2}}" gap="{{16}}">
+          <view class="dk-bento-tile dk-bento-wide">
+            <text class="dk-bento-kicker">FEATURED</text>
+            <text class="dk-bento-title">通栏跨 2 列主卡</text>
+            <text class="dk-bento-desc">适合放核心摘要、趋势图或视觉焦点</text>
+          </view>
+          <view class="dk-bento-tile">
+            <text class="dk-bento-kicker">METRIC</text>
+            <text class="dk-bento-num">99.9%</text>
+            <text class="dk-bento-desc">服务可用率</text>
+          </view>
+          <view class="dk-bento-tile">
+            <text class="dk-bento-kicker">SPEED</text>
+            <text class="dk-bento-num">60fps</text>
+            <text class="dk-bento-desc">流畅帧率</text>
+          </view>
+        </x-bento-grid>
+      </view>
+    </view>
+  </view>
+
+  <!-- 18. tree-view -->
+  <view wx:if="{{!focusComp || focusComp === 'tree-view'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">tree-view</view>
+      <view class="demo-card-desc">可折叠树形列表，扁平化渲染支持多层级展开</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">多级目录树（当前选中：{{selectedTreeKey}}）</view>
+        <view class="v-box">
+          <x-tree-view nodes="{{treeNodes}}" selectedKey="{{selectedTreeKey}}" bind:select="onTreeSelect" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 19. watermark -->
+  <view wx:if="{{!focusComp || focusComp === 'watermark'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">watermark</view>
+      <view class="demo-card-desc">防截屏水印叠加层，不阻挡下方交互</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">容器级文字水印</view>
+        <view class="dk-watermark-box">
+          <text class="dk-watermark-title">内部保密数据预览</text>
+          <text class="dk-watermark-desc">水印以绝对定位覆盖在业务容器上方，支持自定义行列数、文字、副标题与透明度。</text>
+          <x-watermark text="CONFIDENTIAL" subText="ID 20261208" opacity="{{0.09}}" rows="{{3}}" cols="{{2}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 20. credit-card -->
+  <view wx:if="{{!focusComp || focusComp === 'credit-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">credit-card</view>
+      <view class="demo-card-desc">银行卡/会员卡展示卡，卡号自动每 4 位分组与三档材质</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">材质切换</view>
+        <x-credit-card
+          bankName="TITANIUM PRIVATE"
+          cardNumber="6222021001128890"
+          holder="LIN ZHIXING"
+          expiry="12/29"
+          tier="{{cardTier}}"
+          badge="BLACK"
+        />
+        <view class="dk-btn-row dk-mt">
+          <view class="dk-pill-btn {{cardTier === 'dark' ? 'dk-pill-active' : ''}}" data-tier="dark" bindtap="onSwitchCardTier">深墨 Dark</view>
+          <view class="dk-pill-btn {{cardTier === 'primary' ? 'dk-pill-active' : ''}}" data-tier="primary" bindtap="onSwitchCardTier">品牌 Primary</view>
+          <view class="dk-pill-btn {{cardTier === 'gold' ? 'dk-pill-active' : ''}}" data-tier="gold" bindtap="onSwitchCardTier">流金 Gold</view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">流金联名卡预览</view>
+        <x-credit-card
+          bankName="PRIVATE WEALTH"
+          cardNumber="6228480099123456"
+          holder="CHEN SIYUAN"
+          expiry="08/30"
+          tier="gold"
+          badge="GOLD"
+        />
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

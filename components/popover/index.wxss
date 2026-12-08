@@ -1,0 +1,119 @@
+/* components/popover/index.wxss — 点击触发气泡浮层 */
+.po-root {
+  position: relative;
+  display: inline-flex;
+}
+
+.po-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+}
+
+.po-trigger {
+  position: relative;
+  z-index: 901;
+  display: inline-flex;
+}
+
+.po-bubble {
+  position: absolute;
+  left: 50%;
+  z-index: 902;
+  min-width: 220rpx;
+  max-width: 440rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  box-shadow: var(--shadow-lg, 0 10rpx 36rpx rgba(29, 29, 31, 0.08));
+  transform: translate3d(-50%, 0, 0) scale(0.92);
+  opacity: 0;
+  transition: transform 0.16s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.14s ease;
+  box-sizing: border-box;
+  will-change: transform, opacity;
+}
+
+.po-bubble.is-open {
+  transform: translate3d(-50%, 0, 0) scale(1);
+  opacity: 1;
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+}
+
+.po-pos-top {
+  bottom: calc(100% + 18rpx);
+  transform-origin: bottom center;
+}
+
+.po-pos-bottom {
+  top: calc(100% + 18rpx);
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .po-bubble,
+  .po-bubble.is-open {
+    transform: translate3d(-50%, 0, 0) !important;
+    transition: opacity 0.15s ease !important;
+  }
+}
+
+.po-arrow {
+  position: absolute;
+  left: 50%;
+  width: 16rpx;
+  height: 16rpx;
+  background: var(--color-bg-card, #ffffff);
+  border-right: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  border-bottom: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.po-arrow-top {
+  bottom: -9rpx;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.po-arrow-bottom {
+  top: -9rpx;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.po-content {
+  padding: 18rpx 24rpx;
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.5;
+}
+
+.po-menu {
+  padding: 8rpx 0;
+}
+
+.po-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 18rpx 26rpx;
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text, #1d1d1f);
+  white-space: nowrap;
+}
+
+.po-item.is-danger {
+  color: var(--color-danger, #dc2626);
+}
+
+.po-item--hover {
+  background: var(--color-surface-hover, #f2f1ee);
+}
+
+.po-item-icon {
+  font-size: var(--font-md, 28rpx);
+  line-height: 1;
+}
+
+.po-item-label {
+  font-weight: var(--font-medium, 500);
+}

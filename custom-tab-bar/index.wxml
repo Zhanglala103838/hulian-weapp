@@ -1,0 +1,25 @@
+<view class="tabbar-dock {{themeClass}} {{hiddenByOverlay ? 'is-hidden' : ''}}">
+  <view class="tabbar-pill">
+    <view
+      class="tabbar-indicator {{pillAnimated ? 'is-animated' : ''}}"
+      style="transform: translate3d({{pillIndex * 100}}%, 0, 0);"
+    >
+      <view class="tabbar-indicator-inner {{pillSquash ? 'is-squashed' : ''}}"></view>
+    </view>
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tabbar-item {{tabbarSelected === index ? 'is-active' : ''}}"
+      data-index="{{index}}"
+      data-path="{{item.pagePath}}"
+      bindtap="onTabTap"
+    >
+      <x-icon
+        name="{{tabbarSelected === index ? item.activeIcon : item.icon}}"
+        size="38rpx"
+        color="{{tabbarSelected === index ? '#ffffff' : '#6e6e73'}}"
+      />
+      <text class="tabbar-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>

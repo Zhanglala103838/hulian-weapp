@@ -1,0 +1,45 @@
+<x-popup
+  show="{{ show }}"
+  bare="{{ true }}"
+  position="bottom"
+  round="{{ true }}"
+  z-index="200"
+  custom-style="height: {{ height }};"
+  overlay="{{ true }}"
+  close-on-click-overlay="{{ closeable }}"
+  safe-area-inset-bottom="{{ true }}"
+  lock-scroll="{{ true }}"
+  bind:close="onClose"
+>
+  <view class="policy-layout">
+    <view class="policy-header" catchtouchmove="noop">
+      <view class="policy-title">{{ title }}</view>
+      <view wx:if="{{ closeable }}" class="policy-close" catch:tap="onClose">
+        <x-icon name="x" size="20px" color="#999" />
+      </view>
+    </view>
+
+    <view class="policy-tab-bar" wx:if="{{ protocols.length > 1 }}" catchtouchmove="noop">
+      <view
+        wx:for="{{ protocols }}"
+        wx:key="index"
+        class="policy-tab-item {{ currentIndex === index ? 'policy-tab-active' : '' }}"
+        catch:tap="onSwitchTab"
+        data-index="{{ index }}"
+      >
+        {{ item.title }}
+      </view>
+    </view>
+
+    <scroll-view type="list" scroll-y class="policy-scroll" scroll-top="{{ scrollTop }}">
+      <view class="policy-content" wx:if="{{ protocols.length > 0 }}">
+        <rich-text nodes="{{ protocols[currentIndex].content }}"></rich-text>
+      </view>
+      <view class="policy-scroll-tail"></view>
+    </scroll-view>
+
+    <view class="policy-bottom-bar" catchtouchmove="noop">
+      <view class="policy-agree-btn" catch:tap="onAgree">{{ agreeText }}</view>
+    </view>
+  </view>
+</x-popup>

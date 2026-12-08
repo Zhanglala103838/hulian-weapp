@@ -1,0 +1,11 @@
+<view class="sh-wrap">
+  <view class="sh-row">
+    <text class="sh-title">{{title}}</text>
+    <view wx:if="{{actionText}}" class="sh-action" hover-class="sh-action--hover" bindtap="onAction">
+      <text>{{actionText}}</text>
+      <x-icon wx:if="{{showArrow}}" name="arrow" size="24rpx" color="#aeaeb2" />
+    </view>
+    <slot name="right"></slot>
+  </view>
+  <text wx:if="{{subtitle}}" class="sh-sub">{{subtitle}}</text>
+</view>

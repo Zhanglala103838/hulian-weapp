@@ -1,0 +1,54 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '生成'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">生成</view>
+    <view class="demo-header-sub">2 个组件，画布海报 / 分享海报壳</view>
+  </view>
+
+  <!-- 1. poster -->
+  <view wx:if="{{!focusComp || focusComp === 'poster'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">poster</view>
+      <view class="demo-card-desc">配置化画布海报生成，输出高清图片</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">实时绘制预览</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="genPoster">生成海报图片</button>
+          <image wx:if="{{posterImg}}" src="{{posterImg}}" mode="widthFix" class="demo-poster-img" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. share-poster -->
+  <view wx:if="{{!focusComp || focusComp === 'share-poster'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">share-poster</view>
+      <view class="demo-card-desc">分享海报弹窗，集成预览、保存相册与转发</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openSharePoster">打开分享海报弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <x-poster wx:if="{{showPoster}}" palette="{{posterPalette}}" bind:imgOK="onPosterOK" bind:imgErr="onPosterErr" />
+
+  <x-share-poster
+    show="{{sharePosterShow}}"
+    layout="{{sharePosterLayout}}"
+    data="{{sharePosterData}}"
+    bind:saved="onSharePosterSaved"
+    bind:close="onSharePosterClose"
+  />
+</view>
+
+</view>

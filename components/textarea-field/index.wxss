@@ -1,0 +1,98 @@
+/* components/textarea-field/index.wxss — 多行文本域 */
+.x-ta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-ta__label-row {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.x-ta__label {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-ta__required {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-danger, #dc2626);
+}
+
+.x-ta__box {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 24rpx 16rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-card, #ffffff);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  box-shadow: var(--shadow-xs, 0 1rpx 4rpx rgba(29, 29, 31, 0.04));
+  box-sizing: border-box;
+  transition: border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.x-ta__box.is-focused {
+  border-color: var(--color-primary, #2f5ce0);
+  box-shadow: 0 0 0 6rpx var(--color-ring, rgba(47, 92, 224, 0.18));
+}
+
+.x-ta__box.is-error {
+  border-color: var(--color-danger, #dc2626);
+}
+
+.x-ta__box.is-disabled {
+  background: var(--color-bg-subtle, #f2f1ee);
+  border-color: var(--color-border, rgba(29, 29, 31, 0.07));
+  box-shadow: none;
+}
+
+.x-ta__input {
+  width: 100%;
+  height: 168rpx;
+  font-size: var(--font-md, 28rpx);
+  line-height: 1.55;
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-ta__input.is-auto {
+  min-height: 100rpx;
+  height: auto;
+}
+
+.x-ta__box.is-disabled .x-ta__input {
+  color: var(--color-text-disabled, #aeaeb2);
+}
+
+.x-ta__placeholder {
+  color: var(--color-text-tertiary, #86868b);
+  font-size: var(--font-md, 28rpx);
+}
+
+.x-ta__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10rpx;
+}
+
+.x-ta__count {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+  font-variant-numeric: tabular-nums;
+}
+
+.x-ta__count.is-limit {
+  color: var(--color-warning, #d97706);
+}
+
+.x-ta__error {
+  margin-top: 10rpx;
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-danger, #dc2626);
+  line-height: 1.45;
+}

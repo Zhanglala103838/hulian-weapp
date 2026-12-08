@@ -1,0 +1,20 @@
+/* components/glass-surface/index.wxss */
+.x-glass-surface {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-nav-frosted, rgba(255, 255, 255, 0.72));
+  -webkit-backdrop-filter: blur(24rpx) saturate(160%);
+  backdrop-filter: blur(24rpx) saturate(160%);
+  box-shadow: var(--shadow-md, 0 10rpx 30rpx rgba(29, 29, 31, 0.06));
+  box-sizing: border-box;
+}
+
+.x-glass-surface--bordered {
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.1));
+}
+
+.x-glass-surface--r-none { border-radius: 0; }
+.x-glass-surface--r-sm { border-radius: var(--radius-sm, 12rpx); }
+.x-glass-surface--r-md { border-radius: var(--radius-md, 20rpx); }
+.x-glass-surface--r-lg { border-radius: var(--radius-lg, 28rpx); }
+.x-glass-surface--r-xl { border-radius: var(--radius-xl, 32rpx); }

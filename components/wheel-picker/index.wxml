@@ -1,0 +1,20 @@
+<view class="x-wheel-picker">
+  <view wx:if="{{showToolbar}}" class="x-wheel-picker__bar">
+    <view class="x-wheel-picker__btn x-wheel-picker__btn--cancel" bindtap="onCancel">{{cancelText}}</view>
+    <view class="x-wheel-picker__title">{{title}}</view>
+    <view class="x-wheel-picker__btn x-wheel-picker__btn--confirm" bindtap="onConfirm">{{confirmText}}</view>
+  </view>
+  <picker-view
+    class="x-wheel-picker__view"
+    style="height: {{height}}rpx;"
+    indicator-class="x-wheel-picker__indicator"
+    value="{{innerIndex}}"
+    bindchange="onChange"
+  >
+    <picker-view-column wx:for="{{normalizedColumns}}" wx:key="index" wx:for-item="col">
+      <view wx:for="{{col}}" wx:key="value" class="x-wheel-picker__item">
+        {{item.label}}
+      </view>
+    </picker-view-column>
+  </picker-view>
+</view>

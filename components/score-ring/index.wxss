@@ -1,0 +1,60 @@
+/* components/score-ring/index.wxss — 环形评分环 */
+:host {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.sr-root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sr-tone-primary {
+  --sr-accent: var(--color-primary, #2f5ce0);
+}
+
+.sr-tone-success {
+  --sr-accent: var(--color-success, #16a34a);
+}
+
+.sr-tone-warning {
+  --sr-accent: var(--color-warning, #d97706);
+}
+
+.sr-tone-danger {
+  --sr-accent: var(--color-danger, #dc2626);
+}
+
+.sr-ring {
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.sr-inner {
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-card, #ffffff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  box-sizing: border-box;
+}
+
+.sr-score {
+  font-size: var(--font-xl, 36rpx);
+  font-weight: var(--font-bold, 700);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-label {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.2;
+}

@@ -1,0 +1,17 @@
+<view class="content-box">
+  <view class="content-header" wx:if="{{title || showMore}}">
+    <view class="content-title" wx:if="{{title}}">{{title}}</view>
+    <view class="content-more" wx:if="{{showMore}}" catch:tap="onMoreTap">
+      <text>{{moreText}}</text>
+      <x-icon name="chevron-right" size="24rpx" custom-class="content-more-icon" />
+    </view>
+  </view>
+  <view class="content-body">
+    <view class="content-loading" wx:if="{{loading}}">
+      <x-spinner size="md" text="加载中..." />
+    </view>
+    <block wx:else>
+      <slot></slot>
+    </block>
+  </view>
+</view>

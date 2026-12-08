@@ -1,0 +1,14 @@
+<x-nav-bar title="登录" showBack="{{true}}" />
+<view class="login-page">
+  <view class="login-hero">
+    <view class="login-mark">
+      <x-icon name="shield-o" size="64rpx" color="#ffffff" />
+    </view>
+    <view class="login-title">登录</view>
+  </view>
+
+  <view class="login-actions">
+    <button class="btn-primary login-btn" hover-class="btn-hover" bindtap="onLogin">微信一键登录</button>
+    <button class="btn-secondary login-btn mt-md" hover-class="btn-hover" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone">绑定手机号</button>
+  </view>
+</view>

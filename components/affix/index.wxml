@@ -1,0 +1,3 @@
+<view class="x-affix" style="top: {{offsetTop}}rpx; z-index: {{zIndex}};">
+  <slot></slot>
+</view>

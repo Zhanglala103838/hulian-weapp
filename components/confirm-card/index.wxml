@@ -1,0 +1,32 @@
+<view class="x-confirm x-confirm--{{status}}">
+  <view class="x-confirm-head">
+    <text class="x-confirm-title">{{title}}</text>
+    <text class="x-confirm-pill x-confirm-pill--{{status}}">{{statusText}}</text>
+  </view>
+
+  <text wx:if="{{description}}" class="x-confirm-desc">{{description}}</text>
+
+  <view wx:if="{{fields.length > 0}}" class="x-confirm-fields">
+    <view wx:for="{{fields}}" wx:key="index" class="x-confirm-row">
+      <text class="x-confirm-label">{{item.label}}</text>
+      <text class="x-confirm-value">{{item.value}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{status === 'pending'}}" class="x-confirm-actions">
+    <view
+      class="x-confirm-btn x-confirm-btn--cancel u-pressable"
+      hover-class="u-pressable--active"
+      bindtap="onCancelTap"
+    >
+      <text>{{cancelText}}</text>
+    </view>
+    <view
+      class="x-confirm-btn x-confirm-btn--primary u-pressable"
+      hover-class="u-pressable--active"
+      bindtap="onConfirmTap"
+    >
+      <text>{{confirmText}}</text>
+    </view>
+  </view>
+</view>

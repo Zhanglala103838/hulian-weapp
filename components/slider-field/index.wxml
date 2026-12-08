@@ -1,0 +1,23 @@
+<view class="x-sl {{disabled ? 'is-disabled' : ''}}">
+  <view wx:if="{{label || showValue}}" class="x-sl__head">
+    <text wx:if="{{label}}" class="x-sl__label">{{label}}</text>
+    <text wx:if="{{showValue}}" class="x-sl__value">{{innerValue}}{{unit}}</text>
+  </view>
+  <slider
+    class="x-sl__native"
+    value="{{innerValue}}"
+    min="{{min}}"
+    max="{{max}}"
+    step="{{step}}"
+    disabled="{{disabled}}"
+    activeColor="#2f5ce0"
+    backgroundColor="#ebeae6"
+    block-size="22"
+    bindchanging="onChanging"
+    bindchange="onChange"
+  />
+  <view class="x-sl__scale">
+    <text class="x-sl__bound">{{min}}{{unit}}</text>
+    <text class="x-sl__bound">{{max}}{{unit}}</text>
+  </view>
+</view>

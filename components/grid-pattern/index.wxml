@@ -1,0 +1,12 @@
+<view
+  class="x-grid-pattern x-grid-pattern--r-{{radius}}"
+  style="{{customStyle}}"
+>
+  <view
+    class="x-grid-pattern__bg"
+    style="background-size:{{size}}rpx {{size}}rpx;opacity:{{opacity}};"
+  />
+  <view class="x-grid-pattern__content">
+    <slot />
+  </view>
+</view>

@@ -1,0 +1,181 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="Hulian" showBack="{{false}}" compact="{{navCompact}}" />
+<view class="home-page">
+
+  <!-- 1. 极简编辑风 Hero（无花哨紫框，纯排版张力 + 精准留白） -->
+  <view class="hero">
+    <view class="hero-meta">
+      <text class="hero-eyebrow">HULIAN DESIGN SYSTEM 2.4</text>
+      <view class="hero-mode-chip" hover-class="is-pressed" bindtap="onToggleMode">
+        <text class="hero-mode-text">{{colorMode === 'dark' ? '切换浅色' : '切换深色'}}</text>
+      </view>
+    </view>
+
+    <view class="hero-title-block">
+      <view class="hero-h1">原生组件，</view>
+      <view class="hero-h1-accent">
+        <x-gradient-text text="克制而锋利。" variant="gradient" size="2xl" weight="bold" />
+      </view>
+    </view>
+
+    <view class="hero-lead">
+      184 个组件、18 组区块与 14 套整页场景，支持浅色与深色双模式。
+    </view>
+
+    <view class="hero-actions">
+      <x-button text="探索组件库" variant="solid" tone="primary" size="md" round="{{true}}" bind:tap="goComponents" />
+      <view class="hero-link-btn" hover-class="is-pressed" bindtap="openScene" data-id="ai-copilot-page">
+        <text>体验 AI 副驾驶</text>
+        <text class="hero-link-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. 极细描边资产指标带（纯黑/纯白高对比，彻底摒弃灰砖块） -->
+  <view class="metrics-strip">
+    <view class="metric-cell" hover-class="is-pressed" bindtap="goComponents">
+      <view class="metric-val u-tabular-nums"><x-number-ticker value="{{184}}" decimals="{{0}}" /></view>
+      <text class="metric-key">原生组件</text>
+    </view>
+    <view class="metric-sep"></view>
+    <view class="metric-cell" hover-class="is-pressed" bindtap="goBlocks">
+      <view class="metric-val u-tabular-nums"><x-number-ticker value="{{18}}" decimals="{{0}}" /></view>
+      <text class="metric-key">现代区块</text>
+    </view>
+    <view class="metric-sep"></view>
+    <view class="metric-cell" hover-class="is-pressed" bindtap="goPages">
+      <view class="metric-val u-tabular-nums"><x-number-ticker value="{{14}}" decimals="{{0}}" /></view>
+      <text class="metric-key">整页场景</text>
+    </view>
+    <view class="metric-sep"></view>
+    <view class="metric-cell" hover-class="is-pressed" bindtap="copyCheckCmd">
+      <view class="metric-val u-tabular-nums"><x-number-ticker value="{{5}}" decimals="{{0}}" /></view>
+      <text class="metric-key">自动门禁</text>
+    </view>
+  </view>
+
+  <!-- 3. 架构入口 Bento（克制纯面 + 发丝描边 + 编号排版） -->
+  <view class="section">
+    <x-section-header title="体系导览" />
+    <x-bento-grid columns="{{2}}" gap="{{18}}">
+      <view class="arch-tile" hover-class="is-pressed" bindtap="goComponents">
+        <view class="arch-top">
+          <text class="arch-idx u-tabular-nums">01</text>
+          <text class="arch-arrow">↗</text>
+        </view>
+        <view class="arch-name">组件目录</view>
+        <view class="arch-sub">184 组件，15 大现代类目</view>
+      </view>
+
+      <view class="arch-tile" hover-class="is-pressed" bindtap="goBlocks">
+        <view class="arch-top">
+          <text class="arch-idx u-tabular-nums">02</text>
+          <text class="arch-arrow">↗</text>
+        </view>
+        <view class="arch-name">现代区块</view>
+        <view class="arch-sub">6 域 18 组，含骨架与空态</view>
+      </view>
+
+      <view class="arch-tile" hover-class="is-pressed" bindtap="goPages">
+        <view class="arch-top">
+          <text class="arch-idx u-tabular-nums">03</text>
+          <text class="arch-arrow">↗</text>
+        </view>
+        <view class="arch-name">整页场景</view>
+        <view class="arch-sub">8 新场景 + 6 焕新模板</view>
+      </view>
+
+      <view class="arch-tile" hover-class="is-pressed" bindtap="goThemes">
+        <view class="arch-top">
+          <text class="arch-idx u-tabular-nums">04</text>
+          <text class="arch-arrow">↗</text>
+        </view>
+        <view class="arch-name">主题实验室</view>
+        <view class="arch-sub">4 套品牌色 × 亮暗双模</view>
+      </view>
+    </x-bento-grid>
+  </view>
+
+  <!-- 4. 精选整页实景橱窗（真正的数据可视化微缩预览） -->
+  <view class="section">
+    <x-section-header title="旗舰整页直达" actionText="全部 14 套" bind:action="goPages" />
+    <view class="feature-stack">
+      <x-card title="经营数据驾驶舱" subtitle="KPI 脉冲、迷你折线、漏斗、热力图" extra="进入 ›" pressable="{{true}}" bind:tap="openScene" data-id="analytics-dashboard-page">
+        <view class="viz-preview">
+          <x-score-ring score="{{91}}" max="{{100}}" label="健康度" size="{{112}}" tone="primary" />
+          <view class="viz-spark">
+            <x-sparkline values="{{sparkPreview}}" height="{{72}}" tone="primary" showBaseline="{{true}}" />
+          </view>
+        </view>
+      </x-card>
+
+      <view class="scene-list">
+        <view class="scene-row" hover-class="is-pressed" bindtap="openScene" data-id="ai-copilot-page">
+          <view class="scene-row-main">
+            <view class="scene-row-title">AI 智能副驾驶工作台</view>
+            <view class="scene-row-desc">对话流、思考链、工具调用、会话抽屉</view>
+          </view>
+          <x-tag text="AI" tone="primary" variant="soft" size="sm" />
+        </view>
+        <view class="scene-sep"></view>
+        <view class="scene-row" hover-class="is-pressed" bindtap="openScene" data-id="checkout-wallet-page">
+          <view class="scene-row-main">
+            <view class="scene-row-title">金融卡包与极速收银台</view>
+            <view class="scene-row-desc">黑金卡、实时算价、6 位安全码、礼花</view>
+          </view>
+          <x-tag text="支付" tone="neutral" variant="soft" size="sm" />
+        </view>
+        <view class="scene-sep"></view>
+        <view class="scene-row" hover-class="is-pressed" bindtap="openScene" data-id="multi-step-wizard-page">
+          <view class="scene-row-main">
+            <view class="scene-row-title">多步骤申请向导页</view>
+            <view class="scene-row-desc">步骤状态机、滑块选型、结果闭环</view>
+          </view>
+          <x-tag text="表单" tone="neutral" variant="soft" size="sm" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. 硬件级配色切换器（Apple Finish Picker 风格） -->
+  <view class="section">
+    <x-section-header title="外观与主题色" actionText="完整令牌" bind:action="goThemes" />
+    <view class="palette-card">
+      <view class="palette-top">
+        <text class="palette-label">外观模式</text>
+        <view class="palette-seg">
+          <x-segmented-tabs tabs="{{modeTabs}}" active="{{colorMode}}" bind:change="onModeChange" />
+        </view>
+      </view>
+      <view class="swatch-grid">
+        <view
+          wx:for="{{themeSwatches}}"
+          wx:key="key"
+          class="swatch-item {{theme === item.key ? 'is-active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onPickTheme"
+        >
+          <view class="swatch-dot" style="background: {{item.color}};"></view>
+          <text class="swatch-name">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. 极简工程门禁指令栏 -->
+  <view class="section">
+    <view class="cmd-card" hover-class="is-pressed" bindtap="copyCheckCmd">
+      <view class="cmd-head">
+        <text class="cmd-title">五重自动化门禁</text>
+        <text class="cmd-action">复制命令</text>
+      </view>
+      <view class="cmd-keys">
+        <x-kbd keys="{{cmdKeys}}" />
+      </view>
+    </view>
+  </view>
+
+  <x-toast-bar visible="{{toastVisible}}" message="{{toastMsg}}" tone="success" bind:close="closeToast" />
+</view>
+
+</view>

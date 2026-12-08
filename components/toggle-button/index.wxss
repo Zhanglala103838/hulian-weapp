@@ -1,0 +1,73 @@
+/* components/toggle-button/index.wxss — 切换态按钮 */
+:host {
+  display: inline-flex;
+}
+
+.x-tg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  border-radius: var(--radius-control, 20rpx);
+  font-weight: var(--font-medium, 500);
+  box-sizing: border-box;
+  border: 2rpx solid transparent;
+  transition: background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-tg--active {
+  transform: scale(0.96);
+}
+
+.x-tg.is-disabled {
+  opacity: 0.42;
+}
+
+.x-tg--sm {
+  height: 60rpx;
+  padding: 0 20rpx;
+  font-size: var(--font-sm, 24rpx);
+  border-radius: var(--radius-sm, 12rpx);
+}
+
+.x-tg--md {
+  height: 74rpx;
+  padding: 0 26rpx;
+  font-size: var(--font-md, 28rpx);
+}
+
+/* Soft */
+.x-tg--soft {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-tg--soft.is-pressed {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+}
+
+/* Outline */
+.x-tg--outline {
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-text-secondary, #6e6e73);
+  border-color: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-tg--outline.is-pressed {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary, #2f5ce0);
+}
+
+.x-tg__icon {
+  font-size: 26rpx;
+  line-height: 1;
+}
+
+.x-tg__label {
+  line-height: 1;
+}

@@ -1,0 +1,9 @@
+<view class="mt-root">
+  <view wx:if="{{label || showValue}}" class="mt-head">
+    <text wx:if="{{label}}" class="mt-label">{{label}}</text>
+    <text wx:if="{{showValue}}" class="mt-value">{{displayValue}}</text>
+  </view>
+  <view class="mt-track">
+    <view class="mt-fill mt-tone-{{tone}}" style="width: {{percent}}%;" />
+  </view>
+</view>

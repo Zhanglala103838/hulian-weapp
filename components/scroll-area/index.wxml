@@ -1,0 +1,17 @@
+<view class="x-scroll-area x-scroll-area--{{direction}}" style="{{direction === 'vertical' ? 'height:' + height : ''}}">
+  <scroll-view type="list"
+    class="x-scroll-area__view"
+    scroll-y="{{direction === 'vertical'}}"
+    scroll-x="{{direction === 'horizontal'}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{showScrollbar}}"
+    scroll-with-animation="{{scrollWithAnimation}}"
+    bindscroll="onScroll"
+    bindscrolltolower="onScrollToLower"
+    bindscrolltoupper="onScrollToUpper"
+   enable-flex="{{true}}">
+    <slot />
+  </scroll-view>
+  <view wx:if="{{fadeEdge && direction === 'vertical'}}" class="x-scroll-area__fade-bottom" />
+  <view wx:if="{{fadeEdge && direction === 'horizontal'}}" class="x-scroll-area__fade-right" />
+</view>

@@ -1,0 +1,192 @@
+/* styles/skeleton.wxss — 全站加载体验体系：shimmer 骨架 + 入场动效
+   源：大型项目 home/serve 的 skeleton-shimmer/stagger 体系 + 大型项目 activity 的 entrance 体系，提炼去业务化。
+   约定：颜色/间距/圆角一律走 tokens.wxss 变量；本文件不引入任何图片资源。
+   用法与时序见同目录 README-skeleton.md。main.wxss 里 @import "./skeleton.wxss"; 即可全局可用。 */
+
+/* 骨架局部变量：换肤时集中调这里 */
+page {
+  --sk-base: var(--color-border);          /* 骨架块底色 */
+  --sk-radius: var(--radius-sm);           /* 骨架块默认圆角 */
+  --sk-sweep: rgba(255, 255, 255, 0.55);   /* 流光高亮（功能性半透明白，非品牌色，不入 token） */
+  --sk-speed: 1.5s;                        /* 流光扫过周期 */
+}
+
+/* ============================================================
+   1. Shimmer 骨架基元
+   ============================================================ */
+
+/* 任意占位块加 .sk-shimmer 即获得底色 + 流光扫光 */
+.sk-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--sk-base);
+  border-radius: var(--sk-radius);
+}
+.sk-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--sk-sweep), transparent);
+  animation: skShimmer var(--sk-speed) infinite;
+}
+@keyframes skShimmer {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* 基元形状（都要和 .sk-shimmer 组合使用） */
+.sk-line { height: 28rpx; border-radius: var(--radius-sm); }
+.sk-line--title { height: 36rpx; width: 40%; }
+.sk-line--short { width: 50%; }
+.sk-line + .sk-line { margin-top: var(--space-sm); }
+.sk-circle { border-radius: var(--radius-full); }
+.sk-block { border-radius: var(--radius-md); }
+.sk-btn { height: 64rpx; width: 180rpx; border-radius: var(--radius-full); }
+
+/* 骨架容器：进入淡入 / 退场淡出缩小（可选，配合 wx:if 切换） */
+.skeleton { animation: skFadeIn 0.3s ease; }
+.skeleton--exit { animation: skFadeOut 0.35s ease forwards; }
+@keyframes skFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes skFadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.98); }
+}
+
+/* ============================================================
+   2. 预制骨架 block（列表行 / 卡片 / 宫格 / 流水）
+   ============================================================ */
+
+/* --- 列表行：左头像 + 右两行文字 --- */
+.sk-list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+}
+.sk-list-row + .sk-list-row { margin-top: var(--space-sm); }
+.sk-list-row__avatar { width: 96rpx; height: 96rpx; flex: none; }
+.sk-list-row__body { flex: 1; min-width: 0; }
+
+/* --- 卡片：顶部媒体位 + 下方文字 --- */
+.sk-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+.sk-card + .sk-card { margin-top: var(--space-sm); }
+.sk-card__media { width: 100%; height: 320rpx; margin-bottom: var(--space-md); }
+
+/* --- 宫格：--sk-grid-cols 控制列数（默认 4）--- */
+.sk-grid {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+}
+.sk-grid__cell {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  box-sizing: border-box;
+}
+.sk-grid__icon { width: 88rpx; height: 88rpx; }
+.sk-grid__label { width: 80%; height: 24rpx; }
+
+/* --- 流水（瀑布流）：双列，交错高度 --- */
+.sk-waterfall {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+}
+.sk-waterfall__col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.sk-waterfall__cell {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+}
+.sk-waterfall__thumb { width: 100%; border-radius: var(--radius-sm); margin-bottom: var(--space-sm); }
+.sk-waterfall__thumb--tall  { height: 320rpx; }
+.sk-waterfall__thumb--short { height: 220rpx; }
+
+/* ============================================================
+   3. Stagger 分步入场（--delay 驱动）
+   ============================================================ */
+
+/* 默认：下方上浮淡入。入场靠 JS 在数据 ready 后加 .stagger-enter */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(40rpx);
+  transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: var(--delay, 0s);
+}
+.stagger-item.stagger-enter { opacity: 1; transform: translateY(0); }
+
+/* 方向 / 缩放变体 */
+.stagger-item--left { transform: translateX(-60rpx); }
+.stagger-item--left.stagger-enter { transform: translateX(0); }
+.stagger-item--scale { transform: scale(0.92); }
+.stagger-item--scale.stagger-enter { transform: scale(1); }
+
+/* 预制 delay 梯度（列表用 style="--delay:{{index*0.06}}s" 更灵活；
+   固定块数时可直接挂这些 class） */
+.stagger-delay-1 { --delay: 0s; }
+.stagger-delay-2 { --delay: 0.06s; }
+.stagger-delay-3 { --delay: 0.12s; }
+.stagger-delay-4 { --delay: 0.18s; }
+.stagger-delay-5 { --delay: 0.24s; }
+.stagger-delay-6 { --delay: 0.30s; }
+.stagger-delay-7 { --delay: 0.36s; }
+.stagger-delay-8 { --delay: 0.42s; }
+
+/* ============================================================
+   4. content-ready：骨架 → 内容 blur-scale 切换
+   ============================================================ */
+
+/* 内容容器默认占位不可见，避免数据回来前的裸样式闪烁（FOUC）。
+   JS 在 setData({ contentReady:true }) 时给它加 .content-ready。 */
+.content-gate { visibility: hidden; }
+.content-gate.content-ready {
+  visibility: visible;
+  animation: blurScaleIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+/* 也可单独用作任意元素的揭示动画 */
+.blur-scale-enter { animation: blurScaleIn 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes blurScaleIn {
+  0%   { opacity: 0; transform: scale(1.04); filter: blur(8rpx); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+/* ============================================================
+   5. 按压 / hover 反馈 + 图片淡入
+   ============================================================ */
+
+/* 元素上写 hover-class="press-feedback--active" hover-stay-time="120" 即可 */
+.press-feedback { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.press-feedback--active {
+  transform: scale(0.97);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 真实图片加载淡入：image 上加 .img-fade，bindload 里补 .img-loaded */
+.img-fade { opacity: 0; transition: opacity 0.4s ease; }
+.img-fade.img-loaded { opacity: 1; }

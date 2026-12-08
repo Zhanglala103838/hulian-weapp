@@ -1,0 +1,11 @@
+<view
+  class="x-spotlight-card x-spotlight-card--{{tone}} x-spotlight-card--r-{{radius}}"
+  hover-class="x-spotlight-card--hover"
+  style="{{customStyle}}"
+>
+  <view class="x-spotlight-card__glow" />
+  <view class="x-spotlight-card__sheen" />
+  <view class="x-spotlight-card__content">
+    <slot />
+  </view>
+</view>

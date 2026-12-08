@@ -1,0 +1,24 @@
+<view class="x-dossier">
+  <view class="x-dossier-head">
+    <text class="x-dossier-title">{{title}}</text>
+    <text wx:if="{{tag}}" class="x-dossier-tag">{{tag}}</text>
+  </view>
+
+  <text wx:if="{{summary}}" class="x-dossier-summary">{{summary}}</text>
+
+  <view wx:if="{{metrics.length > 0}}" class="x-dossier-metrics">
+    <view wx:for="{{metrics}}" wx:key="index" class="x-dossier-metric">
+      <text class="x-dossier-metric-val u-tabular-nums">{{item.value}}</text>
+      <text class="x-dossier-metric-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{items.length > 0}}" class="x-dossier-items">
+    <view wx:for="{{items}}" wx:key="index" class="x-dossier-row">
+      <text class="x-dossier-key">{{item.label}}</text>
+      <text class="x-dossier-val">{{item.value}}</text>
+    </view>
+  </view>
+
+  <slot />
+</view>

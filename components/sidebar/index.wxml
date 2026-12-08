@@ -1,0 +1,20 @@
+<view class="x-sb" style="width: {{width}};">
+  <view
+    wx:if="{{barReady}}"
+    class="x-sb__bar {{barAnimated ? 'is-animated' : ''}}"
+    style="transform: translate3d(0, {{barY}}px, 0);"
+  ></view>
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="x-sb__item {{currentKey === '' + item.key ? 'is-active' : ''}} {{item.disabled ? 'is-disabled' : ''}}"
+    data-index="{{index}}"
+    bindtap="onSelect"
+  >
+    <view class="x-sb__text-wrap">
+      <text class="x-sb__label">{{item.label}}</text>
+      <view wx:if="{{item.dot}}" class="x-sb__dot"></view>
+      <view wx:elif="{{item.badge}}" class="x-sb__badge u-tabular-nums">{{item.badge}}</view>
+    </view>
+  </view>
+</view>

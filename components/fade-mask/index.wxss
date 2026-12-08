@@ -1,0 +1,40 @@
+/* components/fade-mask/index.wxss */
+.x-fade-mask {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-fade-mask__edge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.x-fade-mask__edge--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, var(--color-bg-card, #ffffff) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.x-fade-mask__edge--top {
+  left: 0;
+  right: 0;
+  top: 0;
+  background: linear-gradient(to bottom, var(--color-bg-card, #ffffff) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.x-fade-mask__edge--left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg-card, #ffffff) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.x-fade-mask__edge--right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg-card, #ffffff) 0%, rgba(255, 255, 255, 0) 100%);
+}

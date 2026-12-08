@@ -1,0 +1,32 @@
+<view class="x-dd" style="z-index: {{zIndex}};">
+  <view class="x-dd-bar">
+    <view
+      wx:for="{{displayItems}}"
+      wx:key="key"
+      class="x-dd-trigger {{openIndex === index ? 'x-dd-trigger--open' : ''}}"
+      hover-class="x-dd-trigger--hover"
+      data-index="{{index}}"
+      bindtap="onToggleCol"
+    >
+      <text class="x-dd-title">{{item.label}}</text>
+      <text class="x-dd-caret {{openIndex === index ? 'x-dd-caret--open' : ''}}">▾</text>
+    </view>
+  </view>
+
+  <view wx:if="{{panelMounted}}" class="x-dd-mask {{panelVisible ? 'is-visible' : ''}}" catchtap="onClose" catchtouchmove="noop"></view>
+
+  <view wx:if="{{panelMounted}}" class="x-dd-panel {{panelVisible ? 'is-visible' : ''}}">
+    <view
+      wx:for="{{activeOptions}}"
+      wx:key="value"
+      class="x-dd-opt {{activeValue === '' + item.value ? 'x-dd-opt--active' : ''}}"
+      style="transition-delay: {{panelVisible ? (index * 25 + 60) : 0}}ms;"
+      hover-class="x-dd-opt--hover"
+      data-index="{{index}}"
+      bindtap="onSelectOption"
+    >
+      <text class="x-dd-opt-label">{{item.label}}</text>
+      <text wx:if="{{activeValue === '' + item.value}}" class="x-dd-opt-check">✓</text>
+    </view>
+  </view>
+</view>

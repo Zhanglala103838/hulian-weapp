@@ -1,0 +1,12 @@
+<view class="par">
+  <view class="par__box {{checked ? 'is-checked' : ''}}" catch:tap="onToggle">
+    <x-icon wx:if="{{checked}}" name="success" size="10px" color="#ffffff" custom-class="par__icon" />
+  </view>
+  <view class="par__text">
+    <text class="par__prefix">{{prefix}}</text>
+    <block wx:for="{{items}}" wx:key="index">
+      <text wx:if="{{index > 0}}" class="par__sep">{{separator}}</text>
+      <text class="par__link" data-index="{{index}}" catch:tap="onLinkTap">《{{item.displayName}}》</text>
+    </block>
+  </view>
+</view>

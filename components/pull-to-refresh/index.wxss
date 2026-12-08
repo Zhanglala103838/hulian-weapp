@@ -1,0 +1,32 @@
+/* components/pull-to-refresh/index.wxss */
+.x-ptr {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-ptr__head {
+  width: 100%;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+}
+
+.x-ptr__spinner {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  border-top-color: var(--color-primary, #2f5ce0);
+  animation: x-ptr-spin 0.75s linear infinite;
+}
+
+.x-ptr__text {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+@keyframes x-ptr-spin {
+  to { transform: rotate(360deg); }
+}

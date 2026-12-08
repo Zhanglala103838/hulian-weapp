@@ -1,0 +1,35 @@
+<root-portal wx:if="{{show}}" enable="{{true}}">
+<view class="popup-ad" catchtouchmove="noop">
+  <view class="popup-ad__card">
+    <!-- 纯 CSS 关闭钮 -->
+    <view class="popup-ad__close" catchtap="onClose" aria-role="button" aria-label="关闭弹窗">
+      <text class="popup-ad__close-icon"></text>
+    </view>
+
+    <!-- 主图：有 img 走图片，无则走默认 slot（demo/clone 放占位内容） -->
+    <image
+      wx:if="{{img}}"
+      class="popup-ad__img"
+      src="{{img}}"
+      mode="aspectFill"
+      lazy-load
+      bindtap="onMainTap"
+    ></image>
+    <view wx:else class="popup-ad__img popup-ad__img--slot" bindtap="onMainTap">
+      <slot></slot>
+    </view>
+
+    <!-- 底部按钮：有 btnImg 走图片，无则走 button 具名 slot -->
+    <view class="popup-ad__btn" catchtap="onMainTap">
+      <image
+        wx:if="{{btnImg}}"
+        class="popup-ad__btn-img"
+        src="{{btnImg}}"
+        mode="aspectFill"
+        lazy-load
+      ></image>
+      <slot wx:else name="button"></slot>
+    </view>
+  </view>
+</view>
+</root-portal>

@@ -1,0 +1,47 @@
+/* components/slider-field/index.wxss — 语义滑块 */
+.x-sl {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-sl.is-disabled {
+  opacity: 0.48;
+}
+
+.x-sl__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6rpx;
+}
+
+.x-sl__label {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-sl__value {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-primary, #2f5ce0);
+  font-variant-numeric: tabular-nums;
+}
+
+.x-sl__native {
+  margin: 8rpx 6rpx;
+}
+
+.x-sl__scale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.x-sl__bound {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-page-container": "/components/page-container/index",
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-sub-tabs": "/components/sub-tabs/index",
+    "x-list-state-view": "/components/list-state-view/index",
+    "x-icon": "/components/icon/index"
+  }
+}

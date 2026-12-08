@@ -1,0 +1,16 @@
+<root-portal wx:if="{{show}}" enable="{{true}}">
+  <view class="sd-overlay" catchtouchmove="noop">
+    <view class="sd-card">
+      <!-- 顶部图：优先 image，回退成功图标 -->
+      <image wx:if="{{image}}" class="sd-hero-img" src="{{image}}" mode="aspectFill"></image>
+      <view wx:else class="sd-hero-badge">
+        <x-icon name="success" size="72rpx" color="#ffffff" />
+      </view>
+
+      <view class="sd-title">{{title}}</view>
+      <view wx:if="{{subtitle}}" class="sd-subtitle">{{subtitle}}</view>
+
+      <view class="sd-btn" bindtap="onClose">{{buttonText}}</view>
+    </view>
+  </view>
+</root-portal>

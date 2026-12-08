@@ -1,0 +1,14 @@
+<root-portal wx:if="{{ showLayer }}" enable="{{true}}">
+  <view class="rule-mask {{ isEntering ? 'is-entering' : '' }}" catch:tap="onClose" catchtouchmove="noop">
+    <!-- 阻止点击内容区冒泡到遮罩触发关闭 -->
+    <view class="rule-dialog" catch:tap>
+      <view class="rule-title">{{ title }}</view>
+      <view class="rule-main">
+        <scroll-view type="list" class="rule-scroll" scroll-y enhanced show-scrollbar="{{ false }}">
+          <rich-text nodes="{{ content }}"></rich-text>
+        </scroll-view>
+      </view>
+      <view class="rule-close" hover-class="rule-close-hover" hover-stay-time="100" catch:tap="onClose">×</view>
+    </view>
+  </view>
+</root-portal>

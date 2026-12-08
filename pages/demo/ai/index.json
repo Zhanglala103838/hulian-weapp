@@ -1,0 +1,23 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "AI 智能体组件",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-conversation": "/components/conversation/index",
+    "x-chat-message": "/components/chat-message/index",
+    "x-prompt-input": "/components/prompt-input/index",
+    "x-typing-dots": "/components/typing-dots/index",
+    "x-thinking-block": "/components/thinking-block/index",
+    "x-tool-call": "/components/tool-call/index",
+    "x-agent-plan": "/components/agent-plan/index",
+    "x-streaming-text": "/components/streaming-text/index",
+    "x-prompt-suggestions": "/components/prompt-suggestions/index",
+    "x-message-actions": "/components/message-actions/index",
+    "x-citation": "/components/citation/index",
+    "x-artifact-card": "/components/artifact-card/index",
+    "x-confirm-card": "/components/confirm-card/index",
+    "x-thread-list": "/components/thread-list/index",
+    "x-task-runner": "/components/task-runner/index",
+    "x-dossier-card": "/components/dossier-card/index"
+  }
+}

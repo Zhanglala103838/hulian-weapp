@@ -1,0 +1,18 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-section-header": "/components/section-header/index",
+    "x-segmented-tabs": "/components/segmented-tabs/index",
+    "x-tag": "/components/tag/index",
+    "x-gradient-text": "/components/gradient-text/index",
+    "x-number-ticker": "/components/number-ticker/index",
+    "x-bento-grid": "/components/bento-grid/index",
+    "x-card": "/components/card/index",
+    "x-sparkline": "/components/sparkline/index",
+    "x-score-ring": "/components/score-ring/index",
+    "x-button": "/components/button/index",
+    "x-kbd": "/components/kbd/index",
+    "x-toast-bar": "/components/toast-bar/index"
+  }
+}

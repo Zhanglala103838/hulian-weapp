@@ -1,0 +1,271 @@
+/* templates/account-profile-page/index.wxss — 账号资料页样式
+   颜色/间距/圆角/字号一律走 tokens.wxss 变量；本文件无图片资源、无 OSS 背景。
+   骨架 + 入场动画 + 按压反馈基元来自 skeleton.wxss。 */
+@import "/styles/skeleton.wxss";
+
+.main-content {
+  padding: var(--space-md);
+  box-sizing: border-box;
+}
+
+/* content-box 之间由 wxml 内的 spacer view 控制间距 */
+
+/* ---------- 头像单元格 ---------- */
+.avatar-slot {
+  display: flex;
+  align-items: center;
+}
+
+/* 原生 button 复位，仅作 chooseAvatar 授权载体 */
+.avatar-btn {
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  background: transparent;
+  border: none;
+}
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: var(--radius-full);
+  display: block;
+}
+
+.avatar-placeholder {
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 绑定手机单元格（原生 button 承接 getPhoneNumber） ---------- */
+.phone-cell {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-bg-card);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.phone-cell-title {
+  font-size: var(--font-md);
+  color: var(--color-text);
+}
+
+.phone-cell-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  line-height: 1;
+  font-size: var(--font-md);
+}
+.phone-cell-btn::after {
+  border: none;
+}
+
+.phone-cell-value {
+  color: var(--color-text-secondary);
+  margin-right: var(--space-xs);
+}
+
+/* ---------- 退出 / 注销 ---------- */
+.log-out-button {
+  padding: var(--space-lg);
+  font-size: var(--font-lg);
+  color: var(--color-text);
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.give-up {
+  padding: var(--space-lg);
+  text-align: center;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+.give-up-link {
+  text-decoration: underline;
+}
+
+/* ---------- 实名认证弹窗 ---------- */
+.auth-header {
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+}
+
+.auth-title {
+  font-size: var(--font-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+}
+
+.auth-subtitle {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+.auth-card {
+  margin: 0 var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0rpx 2rpx 6rpx 0rpx rgba(0, 0, 0, 0.05), 0rpx 8rpx 14rpx -4rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 表单 */
+.form-section {
+  padding: var(--space-md) 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+.form-section:last-of-type {
+  border-bottom: none;
+}
+
+.form-label-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-md);
+  color: var(--color-text);
+}
+
+.form-label-row .required {
+  color: var(--color-danger);
+  margin-right: 4rpx;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 80rpx;
+  padding: var(--space-md);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-md);
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+.form-input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+/* 已认证信息 */
+.auth-info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.auth-name {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-right: var(--space-sm);
+}
+
+.auth-id-card {
+  font-size: var(--font-md);
+  color: var(--color-text);
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+}
+
+.auth-tip {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-top: var(--space-md);
+}
+
+/* 弹窗底部提交按钮条 */
+.popup-bottom-btn {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-lg) var(--space-lg) calc(var(--space-xs) + env(safe-area-inset-bottom)) var(--space-lg);
+  box-shadow: 0rpx -4rpx 16rpx 0rpx rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.popup-bottom-safe {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  height: env(safe-area-inset-bottom);
+  background-color: var(--color-bg-card);
+}
+
+/* ---------- 昵称 / 微信号编辑弹窗 ---------- */
+.edit-popup {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.edit-popup-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.edit-popup-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.edit-popup-cancel {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+}
+
+.edit-popup-confirm {
+  font-size: var(--font-md);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.edit-popup-content {
+  padding: var(--space-lg);
+}
+
+.edit-input {
+  width: 100%;
+  min-height: 88rpx;
+  padding: var(--space-md);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-lg);
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+.edit-input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+.edit-tip {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-sm);
+  line-height: 1.6;
+}

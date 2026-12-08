@@ -1,0 +1,11 @@
+/* components/relative-time/index.wxss — 相对时间文本 */
+:host {
+  display: inline;
+}
+
+.rt-text {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}

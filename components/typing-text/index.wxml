@@ -1,0 +1,4 @@
+<view class="x-typing" style="{{customStyle}}">
+  <text class="x-typing-text">{{displayText}}</text>
+  <view wx:if="{{cursor}}" class="x-typing-cursor" />
+</view>

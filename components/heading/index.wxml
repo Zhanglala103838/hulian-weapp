@@ -1,0 +1,7 @@
+<view
+  class="x-heading x-heading--l{{level}} x-heading--w-{{weight}} x-heading--a-{{align}} {{truncate ? 'x-heading--truncate' : ''}}"
+  style="{{customStyle}}"
+>
+  <text wx:if="{{text}}">{{text}}</text>
+  <slot wx:else />
+</view>

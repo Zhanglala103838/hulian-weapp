@@ -1,0 +1,15 @@
+<view class="x-glitch {{active ? 'x-glitch--active' : ''}}" style="{{customStyle}}">
+  <text class="x-glitch-main">{{text}}</text>
+  <text
+    wx:if="{{active}}"
+    class="x-glitch-layer x-glitch-layer--c1"
+    style="animation-duration:{{speed}}s;"
+    aria-hidden="true"
+  >{{text}}</text>
+  <text
+    wx:if="{{active}}"
+    class="x-glitch-layer x-glitch-layer--c2"
+    style="animation-duration:{{speed * 1.25}}s;"
+    aria-hidden="true"
+  >{{text}}</text>
+</view>

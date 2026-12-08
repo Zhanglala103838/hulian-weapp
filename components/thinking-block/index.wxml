@@ -1,0 +1,15 @@
+<view class="x-think {{thinking ? 'x-think--active' : ''}}">
+  <view class="x-think-head u-pressable" hover-class="u-pressable--active" bindtap="onToggle">
+    <view class="x-think-left">
+      <view class="x-think-dot {{thinking ? 'x-think-dot--pulse' : ''}}"></view>
+      <text class="x-think-title">{{thinking ? '正在思考...' : title}}</text>
+      <text wx:if="{{!thinking && duration > 0}}" class="x-think-meta u-tabular-nums">用时 {{duration}}s</text>
+    </view>
+    <text class="x-think-arrow {{open ? 'x-think-arrow--open' : ''}}">›</text>
+  </view>
+
+  <view wx:if="{{open}}" class="x-think-body">
+    <text wx:if="{{content}}" class="x-think-text" user-select="{{true}}">{{content}}</text>
+    <slot />
+  </view>
+</view>

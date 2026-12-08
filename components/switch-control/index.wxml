@@ -1,0 +1,12 @@
+<view
+  class="x-sw x-sw--{{size}} {{checked ? 'is-checked' : ''}} {{disabled ? 'is-disabled' : ''}} {{loading ? 'is-loading' : ''}}"
+  bindtap="onToggle"
+>
+  <view class="x-sw__track">
+    <text wx:if="{{checked && checkedLabel}}" class="x-sw__label x-sw__label--on">{{checkedLabel}}</text>
+    <text wx:if="{{!checked && uncheckedLabel}}" class="x-sw__label x-sw__label--off">{{uncheckedLabel}}</text>
+    <view class="x-sw__thumb">
+      <view wx:if="{{loading}}" class="x-sw__spinner"></view>
+    </view>
+  </view>
+</view>

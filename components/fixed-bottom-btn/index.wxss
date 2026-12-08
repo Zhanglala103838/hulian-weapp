@@ -1,0 +1,280 @@
+/* components/fixed-bottom-btn/index.wxss */
+.bottom-button {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  border-radius: 32rpx 32rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 99;
+  box-sizing: border-box;
+  padding: 24rpx 36rpx calc(16rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -6rpx 24rpx rgba(29, 29, 31, 0.05);
+}
+/* ========== 协议勾选行 ========== */
+.agreement-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12rpx;
+    margin-bottom: 20rpx;
+}
+
+.agreement-checkbox {
+    width: 28rpx;
+    height: 28rpx;
+    border-radius: 50%;
+    border: 2rpx solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.agreement-checkbox.checked {
+  background: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary, #2f5ce0);
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.agreement-link {
+  color: var(--color-primary, #2f5ce0);
+}
+
+.agreement-row.shake {
+    animation: agreementShake 0.5s ease;
+}
+
+.agreement-row.shake .agreement-checkbox {
+    border-color: #E02020;
+}
+
+@keyframes agreementShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8rpx); }
+    40% { transform: translateX(8rpx); }
+    60% { transform: translateX(-6rpx); }
+    80% { transform: translateX(6rpx); }
+}
+
+/* 左右布局容器 */
+.bottom-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+}
+
+/* 左侧区域 */
+.bottom-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-right: 32rpx;
+}
+
+/* 右侧按钮区域 */
+.bottom-right {
+    flex: 1;
+}
+
+/* 图标按钮 */
+.icon-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24rpx;
+}
+.icon-btn-text {
+    font-size: 22rpx;
+    color: #666666;
+    margin-top: 4rpx;
+}
+
+/* 价格区域 */
+.price-area {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+.price-symbol {
+  font-size: 26rpx;
+  color: var(--color-text, #1d1d1f);
+  font-weight: 600;
+}
+.price-value {
+  font-size: 44rpx;
+  color: var(--color-text, #1d1d1f);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 8rpx;
+}
+
+/* 价格明细展开面板 */
+.price-detail-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background: #fafafa;
+    border-radius: 16rpx;
+    margin-bottom: 0;
+    padding: 0 24rpx;
+}
+
+.price-detail-panel.expanded {
+    max-height: 400rpx;
+    padding: 24rpx;
+    margin-bottom: 24rpx;
+}
+
+.price-detail-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12rpx 0;
+}
+
+.price-detail-label {
+    font-size: 28rpx;
+    color: var(--color-text-secondary, #6e6e73);
+}
+
+.price-detail-value {
+    font-size: 28rpx;
+    color: var(--color-text, #1d1d1f);
+}
+
+.price-detail-discount {
+    font-size: 28rpx;
+    color: var(--color-primary, #2f5ce0);
+}
+
+.price-detail-divider {
+    height: 1rpx;
+    background: #eee;
+    margin: 12rpx 0;
+}
+
+.price-detail-total {
+    font-size: 32rpx;
+    color: #E02020;
+    font-weight: 600;
+}
+
+/* 双按钮布局 */
+.dual-button-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: 24rpx;
+}
+
+.secondary-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+  background: var(--color-bg-subtle, #f2f1ee);
+  border-radius: 9999rpx;
+}
+
+.primary-btn-wrap {
+  flex: 2;
+}
+
+.primary-btn-wrap.full {
+  flex: 1;
+}
+
+/* ==================== Button State Morphing 按钮状态动画 ==================== */
+.state-btn {
+  height: 88rpx;
+  border-radius: 9999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-text, #1d1d1f);
+  transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.state-btn.normal {
+  width: 100%;
+}
+
+.state-btn.loading {
+  width: 88rpx;
+  margin-left: auto;
+  opacity: 0.85;
+}
+
+.state-btn.success {
+  width: 88rpx;
+  margin-left: auto;
+  background: var(--color-success, #16a34a);
+}
+
+.state-btn.error {
+  width: 88rpx;
+  margin-left: auto;
+  background: var(--color-danger, #dc2626);
+}
+
+.state-btn-text {
+    font-size: 32rpx;
+    color: var(--color-primary-foreground, #ffffff);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.state-btn-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.state-btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: iconPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    width: 40rpx;
+    height: 40rpx;
+    border: 4rpx solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes iconPop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

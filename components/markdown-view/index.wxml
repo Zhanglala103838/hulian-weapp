@@ -1,0 +1,71 @@
+<view class="x-md" style="{{customStyle}}">
+  <block wx:for="{{blocks}}" wx:key="index">
+    <view wx:if="{{item.type === 'h1' || item.type === 'h2' || item.type === 'h3'}}" class="x-md-{{item.type}}">
+      <text
+        wx:for="{{item.tokens}}"
+        wx:for-item="tk"
+        wx:for-index="ti"
+        wx:key="ti"
+        class="x-md-tk x-md-tk--{{tk.type}}"
+      >{{tk.text}}</text>
+    </view>
+
+    <view wx:elif="{{item.type === 'paragraph'}}" class="x-md-p">
+      <text
+        wx:for="{{item.tokens}}"
+        wx:for-item="tk"
+        wx:for-index="ti"
+        wx:key="ti"
+        class="x-md-tk x-md-tk--{{tk.type}}"
+        user-select="{{true}}"
+      >{{tk.text}}</text>
+    </view>
+
+    <view wx:elif="{{item.type === 'quote'}}" class="x-md-quote">
+      <text
+        wx:for="{{item.tokens}}"
+        wx:for-item="tk"
+        wx:for-index="ti"
+        wx:key="ti"
+        class="x-md-tk x-md-tk--{{tk.type}}"
+        user-select="{{true}}"
+      >{{tk.text}}</text>
+    </view>
+
+    <view wx:elif="{{item.type === 'list'}}" class="x-md-list">
+      <view wx:for="{{item.items}}" wx:for-item="li" wx:for-index="liIdx" wx:key="liIdx" class="x-md-li">
+        <text class="x-md-bullet">•</text>
+        <view class="x-md-li-body">
+          <text
+            wx:for="{{li}}"
+            wx:for-item="tk"
+            wx:for-index="ti"
+            wx:key="ti"
+            class="x-md-tk x-md-tk--{{tk.type}}"
+            user-select="{{true}}"
+          >{{tk.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{item.type === 'code'}}" class="x-md-code">
+      <view class="x-md-code-head">
+        <text class="x-md-code-lang">{{item.language}}</text>
+        <view
+          class="x-md-code-copy {{copiedIndex === index ? 'x-md-code-copy--done' : ''}}"
+          hover-class="u-pressable--active"
+          data-code="{{item.code}}"
+          data-index="{{index}}"
+          bindtap="onCopyCode"
+        >
+          <text>{{copiedIndex === index ? '已复制' : '复制'}}</text>
+        </view>
+      </view>
+      <scroll-view type="list" class="x-md-code-scroll" scroll-x="{{true}}" enable-flex="{{true}}">
+        <text class="x-md-code-body" user-select="{{true}}" space="nbsp">{{item.code}}</text>
+      </scroll-view>
+    </view>
+
+    <view wx:elif="{{item.type === 'hr'}}" class="x-md-hr" />
+  </block>
+</view>

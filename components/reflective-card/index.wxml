@@ -1,0 +1,6 @@
+<view class="rc-card rc-theme--{{theme}}" style="{{tiltStyle}}">
+  <view class="rc-glare" style="{{glareStyle}}"></view>
+  <view class="rc-content">
+    <slot></slot>
+  </view>
+</view>

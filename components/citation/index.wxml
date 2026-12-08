@@ -1,0 +1,32 @@
+<view class="x-cite">
+  <view wx:if="{{title}}" class="x-cite-header">
+    <text class="x-cite-heading">{{title}}</text>
+    <text class="x-cite-count u-tabular-nums">{{items.length}} 条</text>
+  </view>
+
+  <view class="x-cite-chips">
+    <view
+      wx:for="{{items}}"
+      wx:key="index"
+      class="x-cite-chip {{activeIdx === index ? 'x-cite-chip--active' : ''}} u-pressable"
+      hover-class="u-pressable--active"
+      data-index="{{index}}"
+      bindtap="onChipTap"
+    >
+      <text class="x-cite-badge u-tabular-nums">{{item.index || (index + 1)}}</text>
+      <text class="x-cite-source">{{item.source || item.title}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{activeItem}}" class="x-cite-detail">
+    <view class="x-cite-detail-top">
+      <text class="x-cite-detail-title">{{activeItem.title}}</text>
+      <text wx:if="{{activeItem.source}}" class="x-cite-detail-source">{{activeItem.source}}</text>
+    </view>
+    <text wx:if="{{activeItem.snippet}}" class="x-cite-detail-snippet">{{activeItem.snippet}}</text>
+    <view wx:if="{{activeItem.url}}" class="x-cite-detail-foot">
+      <text class="x-cite-url font-mono">{{activeItem.url}}</text>
+      <text class="x-cite-copy u-pressable" bindtap="onCopyUrl">复制链接</text>
+    </view>
+  </view>
+</view>

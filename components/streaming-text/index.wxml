@@ -1,0 +1,4 @@
+<view class="x-stream">
+  <text class="x-stream-text" user-select="{{selectable}}">{{text}}</text>
+  <text wx:if="{{streaming}}" class="x-stream-cursor">{{cursorChar}}</text>
+</view>

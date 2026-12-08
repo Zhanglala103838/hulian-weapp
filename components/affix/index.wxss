@@ -1,0 +1,6 @@
+/* components/affix/index.wxss — 吸顶固钉容器 */
+.x-affix {
+  position: sticky;
+  width: 100%;
+  box-sizing: border-box;
+}

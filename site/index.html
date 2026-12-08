@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hulian-weapp · 瑚琏微信小程序组件库与脚手架</title>
+</head>
+<body>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1f2937;
+    --text-2: #6b7280;
+    --text-3: #9ca3af;
+    --border: #e5e7eb;
+    --primary: #3b82f6;
+    --primary-ink: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --code-bg: #111827;
+    --code-text: #e5e7eb;
+    --radius: 12px;
+    --radius-lg: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220;
+      --card: #151e31;
+      --text: #e2e8f0;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+      --border: #24304a;
+      --primary: #60a5fa;
+      --primary-ink: #93c5fd;
+      --primary-soft: #172344;
+      --code-bg: #0f172a;
+      --code-text: #cbd5e1;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1220; --card: #151e31; --text: #e2e8f0; --text-2: #94a3b8; --text-3: #64748b;
+    --border: #24304a; --primary: #60a5fa; --primary-ink: #93c5fd; --primary-soft: #172344;
+    --code-bg: #0f172a; --code-text: #cbd5e1;
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f8fa; --card: #ffffff; --text: #1f2937; --text-2: #6b7280; --text-3: #9ca3af;
+    --border: #e5e7eb; --primary: #3b82f6; --primary-ink: #1d4ed8; --primary-soft: #eff6ff;
+    --code-bg: #111827; --code-text: #e5e7eb;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  code, pre, .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* ── hero ── */
+  .hero { padding: 72px 0 40px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--primary-ink);
+    background: var(--primary-soft);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 .mono { color: var(--primary); }
+  .lede { max-width: 40em; color: var(--text-2); font-size: 17px; margin: 0; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 20px;
+  }
+  .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; color: var(--text-2); }
+
+  /* ── section ── */
+  section { padding: 36px 0; }
+  h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--text-2); margin: 0 0 24px; font-size: 14px; }
+
+  /* ── quickstart ── */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; counter-reset: step; }
+  .step {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; counter-increment: step;
+  }
+  .step::before {
+    content: counter(step, decimal-leading-zero);
+    font-size: 12px; color: var(--primary); font-weight: 600;
+    font-family: ui-monospace, Menlo, monospace;
+    display: block; margin-bottom: 6px;
+  }
+  .step b { display: block; margin-bottom: 2px; font-size: 14px; }
+  .step p { margin: 0; font-size: 13px; color: var(--text-2); }
+  .step code { font-size: 12px; background: var(--primary-soft); color: var(--primary-ink); padding: 1px 6px; border-radius: 6px; }
+
+  pre.shell {
+    background: var(--code-bg); color: var(--code-text);
+    border-radius: var(--radius); padding: 18px 22px;
+    overflow-x: auto; font-size: 13px; line-height: 1.9; margin: 18px 0 0;
+  }
+  pre.shell .c { color: #6b7f99; }
+
+  /* ── catalog ── */
+  .cat { margin-bottom: 28px; }
+  .cat-head {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 10px 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .cat-head h3 { margin: 0; font-size: 17px; }
+  .cat-head .count { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .cat-head .hint { margin-left: auto; font-size: 12px; color: var(--text-3); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 8px;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--primary); }
+  .card-top { display: flex; align-items: baseline; gap: 10px; }
+  .card-top .name { font-weight: 600; font-size: 14px; font-family: ui-monospace, Menlo, monospace; }
+  .card-top .src { margin-left: auto; font-size: 11px; color: var(--text-3); white-space: nowrap; }
+  .card p { margin: 0; font-size: 13px; color: var(--text-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .chip {
+    font-size: 11px; font-family: ui-monospace, Menlo, monospace;
+    background: var(--primary-soft); color: var(--primary-ink);
+    padding: 1px 8px; border-radius: 999px;
+  }
+  .chip.fix { background: transparent; border: 1px dashed var(--border); color: var(--text-3); }
+
+  /* ── principles ── */
+  .prin { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .prin .card b { font-size: 14px; }
+  .prin .card p { font-size: 13px; }
+  .prin .card code { font-size: 12px; background: var(--primary-soft); color: var(--primary-ink); padding: 1px 6px; border-radius: 6px; }
+
+  /* ── lineage ── */
+  .lineage {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 24px 28px; overflow-x: auto;
+  }
+  .lineage pre { margin: 0; font-size: 13px; line-height: 1.9; color: var(--text-2); }
+  .lineage .em { color: var(--primary); font-weight: 600; }
+  .lineage .dead { color: var(--text-3); text-decoration: line-through; }
+
+  footer { padding: 40px 0 64px; color: var(--text-3); font-size: 13px; }
+  footer .wrap { border-top: 1px solid var(--border); padding-top: 24px; }
+  a { color: var(--primary); text-decoration: none; }
+  a:focus-visible, .card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+  <span class="eyebrow">微信小程序 · 原生优先组件库与工程基座</span>
+    <h1><span class="mono">hulian-weapp</span><br>开箱即用的小程序组件生态与开发底座</h1>
+    <p class="lede">内置登录流程骨架、双后端请求层、mobx 全局状态、184 个原生组件（分 15 类）、6 组高频业务区块、6 套开箱页面模板、25 个工具与 6 个行为——全部零业务耦合、内置微信实战踩坑修复、配齐类型声明与按需取用 CLI，支持新项目整仓起步或老项目按需拷入。</p>
+    <div class="stats">
+      <div class="stat"><b>184</b><span>内置组件</span></div>
+      <div class="stat"><b>15</b><span>组件类目</span></div>
+      <div class="stat"><b>6</b><span>页面模板</span></div>
+      <div class="stat"><b>30<span style="font-size:14px">min</span></b><span>新项目上手</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="quickstart">
+  <div class="wrap">
+    <h2>快速开始</h2>
+    <p class="sub">流程即 README checklist——十步里最关键的六步。</p>
+    <div class="steps">
+      <div class="step"><b>复制仓库</b><p>不共享 git 历史：<code>cp -r</code> 后 <code>rm -rf .git &amp;&amp; git init</code></p></div>
+      <div class="step"><b>改工程配置</b><p><code>project.config.json</code> 里替换 appid 与项目名</p></div>
+      <div class="step"><b>改后端域名</b><p><code>config/index.js</code> 三环境地址；单后端删 subHttp 即可</p></div>
+      <div class="step"><b>装依赖</b><p><code>npm install</code>，勿删 package-lock.json</p></div>
+      <div class="step"><b>构建 npm</b><p>微信开发者工具 → 工具 → 构建 npm → 编译</p></div>
+      <div class="step"><b>走查 demo / 按需取用</b><p>demo 索引页覆盖 15 大类目 184 个组件与四层工作台；老项目可用 <code>npm run add</code> 按需拷入</p></div>
+    </div>
+    <pre class="shell"><span class="c"># 本地三检：防污染守卫 / 静态检查 / 纯函数单测</span>
+npm run check   <span class="c"># pages/ 与 api/modules/ 白名单守卫</span>
+npm run lint    <span class="c"># ESLint</span>
+npm test        <span class="c"># node:test（utils 纯函数）</span></pre>
+  </div>
+</section>
+
+<section id="components">
+  <div class="wrap">
+    <h2>组件目录</h2>
+    <p class="sub">与小程序内 demo 页同构：每个组件在 demo 页有活示例，这里是它们的索引。</p>
+
+    <div class="cat">
+      <div class="cat-head"><h3>基础</h3><span class="count">6</span><span class="hint">单元格 · 空态 · 列表状态 · 区块卡片</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">base-cell</span><span class="src">内置</span></div>
+          <p>van-cell 增强封装：多插槽（title/icon/label/value/avatar）+ 外部样式类透传。</p>
+          <div class="chips"><span class="chip">title / value / required</span><span class="chip">bind:click</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">empty</span><span class="src">内置</span></div>
+          <p>空态占位。原版 OSS 插图已换 van-icon，clone 项目可替换为自己的空态插画。</p>
+          <div class="chips"><span class="chip">text</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">list-status</span><span class="src">内置</span></div>
+          <p>列表底部三态：加载中 / 上滑加载更多 / 没有更多；无数据时自动切空态。</p>
+          <div class="chips"><span class="chip">hasData / isLoading / hasMore</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">list-state-view</span><span class="src">内置</span></div>
+          <p>列表五态统一视图：loading / error / empty / nomore / more，error 态点击重试事件化。</p>
+          <div class="chips"><span class="chip">status</span><span class="chip">bind:retry</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">content-box</span><span class="src">内置</span></div>
+          <p>通用区块卡片容器：标题 + 查看全部 + loading 态 + 默认 slot，首页/详情页区块通吃。</p>
+          <div class="chips"><span class="chip">title / moreText / showMore / loading</span><span class="chip">bind:more</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">empty-state</span><span class="src">内置</span></div>
+          <p>插画空态增强变体：标题 + 副标题 + 可选 action 按钮，纯 CSS 零图片，empty 的富形态。</p>
+          <div class="chips"><span class="chip">title / subtitle / actionText</span><span class="chip">bind:action</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>表单</h3><span class="count">5</span><span class="hint">品牌按钮 · 图片上传 · 地区/时间选择 · 协议</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">brand-button</span><span class="src">内置</span></div>
+          <p>品牌按钮：主色/描边两型 + mini/normal/full 三档尺寸；品牌色由 token 驱动，getPhoneNumber 授权透传。</p>
+          <div class="chips"><span class="chip">size / type / disabled / openType</span><span class="chip">bind:tap · bind:getphonenumber</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">image-upload-grid</span><span class="src">内置</span></div>
+          <p>图片上传九宫格：缩略图 + 删除 + 达上限隐藏添加位 + previewImage 预览。与上传接口事件解耦（配 utils/uploadHelper）。</p>
+          <div class="chips"><span class="chip">list / maxCount / disabled</span><span class="chip">bind:choose · bind:remove · bind:change</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">area-picker-popup</span><span class="src">内置</span></div>
+          <p>省市区三级联动 picker 弹窗：取消/确定头 + 三列联动，行政区划数据自包含，confirm 回传省市区+code。</p>
+          <div class="chips"><span class="chip">show / province / city / area</span><span class="chip">bind:confirm · bind:cancel</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">time-slot-picker</span><span class="src">内置</span></div>
+          <p>预约时间弹窗：横滚日期 + 网格时段 + 当日已过时段禁用，日期/禁用计算自包含。上门/到店通用。</p>
+          <div class="chips"><span class="chip">show / slots / days / advanceMinutes</span><span class="chip">bind:confirm · bind:close</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">protocol-agree-row</span><span class="src">内置</span></div>
+          <p>协议勾选行：自绘 checkbox + 《协议名》链接，协议内容注入，勾选/点链接事件化。</p>
+          <div class="chips"><span class="chip">checked / protocols / prefix</span><span class="chip">bind:change · bind:linktap</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>导航</h3><span class="count">5</span><span class="hint">宫格 · 两级 Tab · 页内 tabbar · 排序栏 · 吸顶搜索</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">grid-nav</span><span class="src">内置</span></div>
+          <p>数据驱动宫格导航：icon（van-icon 名或图片自动识别）/label/badge 配置渲染，列数可配，点击事件化。</p>
+          <div class="chips"><span class="chip">items / columns / title</span><span class="chip">bind:itemtap</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">sub-tabs</span><span class="src">内置</span></div>
+          <p>两级 Tab：一级带 99+ 徽标 + 二级子筛选，activeColor 可配，纯 props/events 零依赖。</p>
+          <div class="chips"><span class="chip">tabs / active / subTabs / subActive</span><span class="chip">bind:change · bind:subchange</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">virtual-tab-bar</span><span class="src">内置</span></div>
+          <p>页内受控底部 tabbar：list 全外部传入、vant/图片图标、中间凸起 logo；安全区自算，跳转事件化。</p>
+          <div class="chips"><span class="chip">list / current / showLogo</span><span class="chip">bind:change</span><span class="chip fix">改造：mobx→组件内自算</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">sort-tabs</span><span class="src">内置</span></div>
+          <p>商品列表排序栏：综合 / 销量 / 价格（升降序三态）+ CSS 箭头，排序键名参数化。</p>
+          <div class="chips"><span class="chip">value / order / keys</span><span class="chip">bind:change</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">sticky-search-tabs</span><span class="src">内置</span></div>
+          <p>滚动吸顶搜索栏 + pill tabs：正常流与 fixed 双份渲染切换（规避 scroll-view 内 sticky 失效），刘海屏适配内置。</p>
+          <div class="chips"><span class="chip">tabs / activeIndex / placeholder</span><span class="chip">bind:tabchange · bind:searchtap</span><span class="chip">slot:search/header/footer</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>数据展示</h3><span class="count">12</span><span class="hint">瀑布流 · 轮播 · 表格 · 时间线 · 统计 · 明细 · 卡片 · 优惠券 · 商品卡 · 保障条</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">media-banner</span><span class="src">内置</span></div>
+          <p>图片/视频混排轮播：list 统一 {type,url,poster} 数据模型，指示点 + 页码角标，点击事件化。OSS 默认图已剥离。</p>
+          <div class="chips"><span class="chip">list / autoplay / showPage</span><span class="chip">bind:itemtap · bind:change</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">water-fall</span><span class="src">内置</span></div>
+          <p>双列瀑布流：两列高度均衡分配、OSS 压缩参数、图片骨架屏、mock 占位。点赞与跳转事件化。</p>
+          <div class="chips"><span class="chip">datas / typeChange / mock</span><span class="chip">bind:itemtap · bind:praise</span><span class="chip fix">修复：分页重复加载 / 数组头插</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">count-down</span><span class="src">内置</span></div>
+          <p>天时分秒倒计时，前后插槽自定义文案。接受毫秒时间戳或日期字符串。</p>
+          <div class="chips"><span class="chip">endTime</span><span class="chip">bind:finish</span><span class="chip fix">修复：iOS 日期连字符</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">calendar</span><span class="src">内置</span></div>
+          <p>月视图日历，翻月 + 日期标记外部化——签到、预约、排期语义由使用方决定。</p>
+          <div class="chips"><span class="chip">markedDates / minDate / maxDate</span><span class="chip">bind:select · bind:monthchange</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">table</span><span class="src">内置</span></div>
+          <p>纯 wxml/wxss 表格：列配置化（key/title/width/align/hidden）+ 触底加载 + 行展开嵌套子表 + externalClasses 换肤。</p>
+          <div class="chips"><span class="chip">columns / data / childColumns / showHandle</span><span class="chip">bind:getMore · bind:expand · bind:handletap</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">progress-timeline</span><span class="src">内置</span></div>
+          <p>纵向步骤进度时间线：done/active 双态圆点 + 连接线染色 + 当前步图标。物流/审核/提现任意进度通用。</p>
+          <div class="chips"><span class="chip">steps / current</span><span class="chip">bind:steptap</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">stats-panel</span><span class="src">内置</span></div>
+          <p>N 列统计面板：数值 + 标签 + 竖分隔线，items 数组驱动，关注/粉丝/获赞类数据行通用。</p>
+          <div class="chips"><span class="chip">items</span><span class="chip">bind:itemtap</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">price-breakdown-list</span><span class="src">内置</span></div>
+          <p>费用明细区块：多行 label/value（可条件隐藏/强调）+ 分割线 + 合计高亮行，任何订单/结算明细通用。</p>
+          <div class="chips"><span class="chip">items / total</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">media-card</span><span class="src">内置</span></div>
+          <p>图片卡片：封面 lazy-load 淡入 + 右上角标（badgeText）+ countdown 具名插槽 + 点击事件化。OSS 默认图已剥离。</p>
+          <div class="chips"><span class="chip">cover / badgeText</span><span class="chip">bind:tap</span><span class="chip">slot:countdown</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">coupon-card</span><span class="src">内置</span></div>
+          <p>优惠券卡：满减/折扣双形态 + available/used/expired 三态整卡置灰 + 可配 action 按钮（领取/使用/已领完）。</p>
+          <div class="chips"><span class="chip">amount / couponType / status / actionText</span><span class="chip">bind:action</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">product-card</span><span class="src">内置</span></div>
+          <p>商品/服务卡：封面 + 标题 + 价格（单位/划线价）+ 五星评分，瀑布流/列表双 mode，OSS 星星换 van-icon。</p>
+          <div class="chips"><span class="chip">mode / cover / price / originPrice / rate</span><span class="chip">bind:tap</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">guarantee-bar</span><span class="src">内置</span></div>
+          <p>服务保障/信任条：勾选图标 + 短文案横排，items 数组驱动，iconColor 走 token，详情页转化组件。</p>
+          <div class="chips"><span class="chip">items / iconColor</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>反馈与浮层</h3><span class="count">10</span><span class="hint">弹窗 · 登录 · 守卫 · 悬浮 · 协议 · 成功 · 规则 · 注册 · 媒体查看 · 广告</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">policy-agreement-popup</span><span class="src">内置</span></div>
+          <p>协议阅读并同意弹窗：多协议 tab 切换 + 强制阅读 + 同意/关闭事件化。协议内容由 protocols 注入。</p>
+          <div class="chips"><span class="chip">show / protocols / closeable</span><span class="chip">bind:agree · bind:close</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">base-popup</span><span class="src">内置</span></div>
+          <p>van-popup 增强壳：root-portal 脱离层级、标题栏、高度百分比、tabbar 安全距离。</p>
+          <div class="chips"><span class="chip">show / position / round / title</span><span class="chip fix">内置：锁滚动四件套</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">login-popup</span><span class="src">内置</span></div>
+          <p>手机号快捷登录半屏弹窗。logo 走 slot，slogan 属性化，成功后写 store 并抛事件。</p>
+          <div class="chips"><span class="chip">show / title / subtitle</span><span class="chip">bind:success · bind:close</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">page-access-guard</span><span class="src">内置</span></div>
+          <p>页面访问守卫：login/none 两档 + 封禁拦截，响应式读 store，包住页面根节点即生效。</p>
+          <div class="chips"><span class="chip">require="login|none"</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">float-menu</span><span class="src">内置</span></div>
+          <p>可拖拽悬浮按钮，松手左右吸边；外观完全由 slot 决定。</p>
+          <div class="chips"><span class="chip">slot</span><span class="chip">bind:tap</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">success-dialog</span><span class="src">内置</span></div>
+          <p>操作成功弹窗：标题 + 副标题 + 按钮文字，背景图 image 可空回退成功图标，业务默认文案已中性化。</p>
+          <div class="chips"><span class="chip">show / title / subtitle / buttonText / image</span><span class="chip">bind:close</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">rule-dialog</span><span class="src">内置</span></div>
+          <p>规则/协议弹窗：原生 rich-text 富文本内滚 + catchtouchmove 锁背景，wxParse 依赖已换原生。</p>
+          <div class="chips"><span class="chip">show / title / content</span><span class="chip">bind:close</span><span class="chip fix">改造：wxParse→rich-text</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">register-form-popup</span><span class="src">内置</span></div>
+          <p>会员注册弹窗：getPhoneNumber 一键授权 + 姓名 + 生日 picker + 协议勾选，孤儿组件补写 js 事件化。</p>
+          <div class="chips"><span class="chip">show / phone / defaultName</span><span class="chip">bind:submit · bind:close</span><span class="chip">slot:logo</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">media-viewer</span><span class="src">内置</span></div>
+          <p>图片/视频全屏浏览浮层：swiper 翻页 + movable-view 双指缩放 + 长按保存 + 页码，比 previewImage 多视频与缩放。</p>
+          <div class="chips"><span class="chip">show / list / current</span><span class="chip">bind:change · bind:close</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">popup-ad</span><span class="src">内置</span></div>
+          <p>首页弹窗广告：全屏遮罩 + 主图 + 按钮 + 纯 CSS 关闭钮，自取数与「仅弹一次」去重上移页面。</p>
+          <div class="chips"><span class="chip">show / img / btnImg</span><span class="chip">bind:click · bind:close</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>页面级</h3><span class="count">5</span><span class="hint">导航 · 容器 · 底栏 · tabbar · 工作台顶栏</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">nav-bar</span><span class="src">内置</span></div>
+          <p>沉浸式自定义导航：状态栏占位、滚动变色、深浅两模式、右侧插槽。</p>
+          <div class="chips"><span class="chip">title / mode / bgColor / isScrolled</span><span class="chip">slot:right</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">page-container</span><span class="src">内置</span></div>
+          <p>页面滚动容器：背景层（色/图）、IntersectionObserver 滚动侦测、下拉刷新、触底事件，与 nav-bar 配套。</p>
+          <div class="chips"><span class="chip">bgMode / refresherEnabled</span><span class="chip">bind:scrolltolower</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">fixed-bottom-btn</span><span class="src">内置</span></div>
+          <p>底部固定操作栏四模式：纯按钮 / 图标+按钮 / 价格明细+按钮 / 双按钮，可选协议勾选行。</p>
+          <div class="chips"><span class="chip">mode / text / price / agreementText</span><span class="chip fix">内置：iPhone 安全区</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">custom-tab-bar</span><span class="src">内置</span></div>
+          <p>自定义 tabbar：选中态唯一来源是 store，由各 tab 页 onShow 写入——从机制上杜绝闪烁。</p>
+          <div class="chips"><span class="chip">store.tabbarSelected</span><span class="chip fix">修复：切换闪烁 / switchTab 失效</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">role-nav-bar</span><span class="src">内置</span></div>
+          <p>角色工作台顶栏：状态栏占位自适应 + 端名 + 昵称 + right/extra 双 slot，与 nav-bar 定位互补（非返回导航头）。</p>
+          <div class="chips"><span class="chip">title / nickname / showRight</span><span class="chip">slot:right · slot:extra</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>生成</h3><span class="count">2</span><span class="hint">海报 · 分享海报壳</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">poster</span><span class="src">内置</span></div>
+          <p>Canvas 海报生成，painter JSON 绘制协议：文本、图片、二维码、渐变，分享图刚需。</p>
+          <div class="chips"><span class="chip">palette</span><span class="chip">bind:imgOK · bind:imgErr</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">share-poster</span><span class="src">内置</span></div>
+          <p>painter 上层海报壳（内部用 poster 绘制）：layout 开关拼 palette + 浮层预览 + 相册授权保存(openSetting 兜底) + 分享方式弹窗。</p>
+          <div class="chips"><span class="chip">show / layout / data</span><span class="chip">bind:saved · bind:close</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="templates">
+  <div class="wrap">
+    <h2>页面模板</h2>
+    <p class="sub">整页脚手架落在 <code>templates/</code>，不注册 app.json（规避纯度守卫）。组合库内组件 + 骨架体系，业务请求点以 <code>// TODO 接后端处</code> 标注——复制目录到 pages/ 接上接口即用。</p>
+
+    <div class="cat">
+      <div class="cat-head"><h3>6 套开箱模板</h3><span class="count">6</span><span class="hint">登录 · 首页 · 列表 · 个人中心 · 资料 · 反馈</span></div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span class="name">auth-login-page</span><span class="src">内置</span></div>
+          <p>登录授权页：头像授权 + 手机号授权两步面板 + 再逛逛降级。组合 brand-button / policy-agreement-popup。</p>
+          <div class="chips"><span class="chip">微信授权两步</span><span class="chip">TODO：登录换 token</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">home-portal-page</span><span class="src">内置</span></div>
+          <p>C 端首页门户：城市 + 胶囊搜索顶栏 + 骨架屏 + 金刚区 + 配置驱动 banner 四布局 + 推荐列表。</p>
+          <div class="chips"><span class="chip">banner 四布局 schema</span><span class="chip">grid-nav · skeleton</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">tab-list-page</span><span class="src">内置</span></div>
+          <p>通用「状态 Tab + 分页列表 + 空态」页：下拉刷新 + 触底加载 + 骨架 + stagger 入场，行级 loading 变体。</p>
+          <div class="chips"><span class="chip">list / currpage / hasMore</span><span class="chip">sub-tabs · list-state-view</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">user-center-page</span><span class="src">内置</span></div>
+          <p>个人中心：用户信息卡 + 消息栏 + 订单 tab 预览 + 多组功能宫格（配置数组渲染）+ 骨架屏。</p>
+          <div class="chips"><span class="chip">宫格配置化</span><span class="chip">content-box · grid-nav</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">account-profile-page</span><span class="src">内置</span></div>
+          <p>账号资料页：chooseAvatar / nickname / getPhoneNumber 微信授权三件套 + 性别生日 + 退出/注销。</p>
+          <div class="chips"><span class="chip">授权三件套</span><span class="chip">base-cell · policy 弹窗</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="name">feedback-form-page</span><span class="src">内置</span></div>
+          <p>意见反馈：类型宫格单选 + textarea 字数校验 + 图片九宫格 + 联系方式 + 反馈记录弹窗（含官方回复）。</p>
+          <div class="chips"><span class="chip">image-upload-grid</span><span class="chip">base-popup · fixed-bottom-btn</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub" style="margin-top:24px">另配 <code>styles/skeleton.wxss</code> 全站骨架/入场体系（<code>.sk-*</code> 四种预制块 + <code>.stagger-*</code> 分步入场 + <code>.content-gate</code> 揭示，全 token 化）与 <code>utils/uploadHelper.js</code> 注入式单文件上传——模板与组件共享的横切资产。</p>
+  </div>
+</section>
+
+<section id="utils">
+  <div class="wrap">
+    <h2>工具与行为</h2>
+    <p class="sub">无 UI 的横切能力：全部零/极少依赖、注入式解耦，可单测。业务接口/身份/埋点一律由调用方注入。</p>
+
+    <div class="cat">
+      <div class="cat-head"><h3>utils</h3><span class="count">25</span><span class="hint">纯函数 · 网络 · 缓存 · 校时 · 导航 · 媒体 · 链路</span></div>
+      <div class="cards">
+        <div class="card"><div class="card-top"><span class="name">util.js</span><span class="src">内置</span></div><p>8 个纯函数：formatTime(斜杠分隔)/padZero/uuid/isPhone/trimInvisible/debounce/throttle/rpx2px，带 node:test 单测。</p></div>
+        <div class="card"><div class="card-top"><span class="name">http.js / normalize.js</span><span class="src">内置</span></div><p>零依赖 createHttp 工厂（注入 token/401 兜底）+ 多后端响应归一（{err:0}/{code:200}/{code:1}）。</p></div>
+        <div class="card"><div class="card-top"><span class="name">waitFor.js</span><span class="src">内置</span></div><p>条件等待器：waitFor(predicate,{interval,timeout})，登录就绪等异步门槛通用。</p></div>
+        <div class="card"><div class="card-top"><span class="name">errorHooks.js</span><span class="src">内置</span></div><p>全局错误兜底：onUnhandledRejection/onError 静默捕获，网络错误跳兜底页。</p></div>
+        <div class="card"><div class="card-top"><span class="name">tracking.js</span><span class="src">内置</span></div><p>埋点骨架：内存队列 + 批量/定时 flush + 失败落盘重试 + 设备预置属性 + 页面自动埋点 behavior，transport 全注入。</p></div>
+        <div class="card"><div class="card-top"><span class="name">uploadHelper.js</span><span class="src">内置</span></div><p>注入式单文件上传：endpoint/token/onTrack 注入，Promise 化，ossurl/ossUrl/url 多字段兼容。</p></div>
+        <div class="card"><div class="card-top"><span class="name">prefetch.js</span><span class="src">内置</span></div><p>启动预取 SWR：prefetchToStorage(key,fetcher)，读缓存秒开 + 后台刷新 + _cacheTime + 失败兜底重试。</p></div>
+        <div class="card"><div class="card-top"><span class="name">remoteSiteConfig.js</span><span class="src">内置</span></div><p>远端静态配置加载：CDN 拉 JSON（破缓存）+ storage 缓存 + 失败本地兜底，免发版调站点开关。</p></div>
+        <div class="card"><div class="card-top"><span class="name">referralCapture.js</span><span class="src">内置</span></div><p>分享回流参数捕获：可配 referralKeys 抓邀请人/渠道/门店，落库前不可见字符防御，场景上报注入。</p></div>
+        <div class="card"><div class="card-top"><span class="name">qrcode.js / base64ToPath.js</span><span class="src">内置</span></div><p>本地二维码生成（qrcode.js 移植，无需后端）+ base64 写临时文件返回本地路径（零依赖），构成本地码/海报保存链路。</p></div>
+        <div class="card"><div class="card-top"><span class="name">regionFormat.wxs</span><span class="src">内置</span></div><p>省市区格式化 WXS：fmtCity/fmtArea/fmtFullArea 处理直辖市「市辖区/县」占位降级。</p></div>
+        <div class="card"><div class="card-top"><span class="name">wxHelpers.js / scrollLock.js</span><span class="src">内置</span></div><p>myShowToast（300ms 防被 hideLoading 吞 + 回调链）/copyText + 弹窗背景锁滚动四件套。</p></div>
+        <div class="card"><div class="card-top"><span class="name">fileViewer.js</span><span class="src">内置</span></div><p>文件查看：URL 剥参辨型 → 图片 previewImage / 文档 downloadFile + openDocument（显式 fileType 规避带参 URL 识别失败）。</p></div>
+        <div class="card"><div class="card-top"><span class="name">tracing.js</span><span class="src">内置</span></div><p>TraceId 生成器：32 位 hex + W3C traceparent，请求打 X-Trace-Id 做全栈链路关联（一个用户动作一个 traceId）。</p></div>
+        <div class="card"><div class="card-top"><span class="name">chatWebSocket.js</span><span class="src">内置</span></div><p>WebSocket 连接管理器：心跳 + 指数重连 + 快断熔断 + 离线队列 + on/off 事件总线，业务消息方法调用方注入。</p></div>
+      </div>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><h3>behaviors</h3><span class="count">6</span><span class="hint">守卫 · 分页 · 转发 · 倒计时 · 主题 · 聚焦</span></div>
+      <div class="cards">
+        <div class="card"><div class="card-top"><span class="name">authGuard.js</span><span class="src">内置</span></div><p>访问守卫 behavior：响应式读 store 登录态，页面混入即拦截未登录/封禁。</p></div>
+        <div class="card"><div class="card-top"><span class="name">listLoader.js</span><span class="src">内置</span></div><p>分页状态机 behavior：list/currpage/hasMore 全站约定 + mapItem 注入 + 下拉刷新/触底加载。</p></div>
+        <div class="card"><div class="card-top"><span class="name">share.js</span><span class="src">内置</span></div><p>转发 behavior：onShareAppMessage/onShareTimeline 统一，带邀请人参数拼接。</p></div>
+        <div class="card"><div class="card-top"><span class="name">payCountdown.js</span><span class="src">内置</span></div><p>支付倒计时 behavior（逻辑层，与 count-down UI 互补）：expireTime + iOS 日期兼容 + HH:mm:ss + expired 事件。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>架构与原则</h2>
+    <p class="sub">模板的价值一半在组件，一半在这些被一代模板用血泪换来的约束。</p>
+    <div class="prin">
+      <div class="card">
+        <b>防污染三规矩 + 脚本守卫</b>
+        <p>母版只沉淀通用底座与无业务耦合组件：模板永不写业务、组件新增须登记 demo 活示例、demo 是唯一功能展示页。<code>npm run check</code> 机械守卫白名单与文档数字同步。</p>
+      </div>
+      <div class="card">
+        <b>三层登录态</b>
+        <p><code>isLogin</code>（有 openid）→ <code>isBindMobile</code>（绑手机号）→ <code>isPerfectInfo</code>（资料完善）。登录流程写死在骨架里，后端接口是 TODO 挂点，authGuard 页面守卫开箱即用。</p>
+      </div>
+      <div class="card">
+        <b>零依赖请求工厂</b>
+        <p><code>createHttp(baseUrl, opts)</code> 注入 token 与 401 回调，不 import 任何模块。双后端（PHP + Java）是常态：mainHttp / subHttp 两实例，单后端删一行。</p>
+      </div>
+      <div class="card">
+        <b>Token 化主题</b>
+        <p>色板、间距、圆角、字号全部收敛在 <code>styles/tokens.wxss</code>，组件禁止硬编码色值。换主题改一个文件——本页面用的就是同一套 token。</p>
+      </div>
+      <div class="card">
+        <b>出厂即带踩坑修复</b>
+        <p>tabbar 防闪烁、弹窗锁滚动四件套、scroll-view 高度链、iOS 日期斜杠、URL 参数不可见字符清洗……组件迁入时逐条核对 60+ 个生产踩坑记录。</p>
+      </div>
+      <div class="card">
+        <b>AI-first 文档</b>
+        <p>CLAUDE.md 完整描述目录约定、store 绑定范式、组件索引与平台陷阱清单，AI 接手新项目零口播上下文；README 面向人类，十步 checklist 实测计时。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <h2>四层资产架构</h2>
+    <p class="sub">从设计变量到整页脚手架自下而上分层解耦，既可整仓克隆起步，也可通过 CLI 按需拉取任意子集。</p>
+    <div class="lineage">
+<pre><span class="em">Themes &amp; Tokens</span>   styles/tokens.wxss · themes.wxss       10 维度语义令牌 · 4 套皮肤 × 亮暗双模式
+       ↓
+<span class="em">Components</span>        components/* (184 个原生组件 · 15 类)   零第三方 UI 依赖 · 全量 .d.ts 类型声明
+       ↓
+<span class="em">Blocks &amp; Pages</span>    6 组高频业务区块 · 6 套整页模板         hulian-weapp add 按需递归解析依赖闭包
+       ↓
+<span class="em">Core Runtime</span>      api · store · 25 utils · 6 behaviors   双后端请求层 · 单飞登录 · 五道自动化门禁</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    hulian-weapp · 瑚琏微信小程序原生优先组件库与脚手架模板<br>
+    本页随仓库分发（site/index.html），样式即模板 tokens.wxss 的 Web 映射。
+  </div>
+</footer>
+
+</body>
+</html>

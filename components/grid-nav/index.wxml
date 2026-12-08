@@ -1,0 +1,32 @@
+<view class="grid-nav">
+  <view wx:if="{{title}}" class="grid-nav__title">{{title}}</view>
+  <view class="grid-nav__grid">
+    <view
+      class="grid-nav__item"
+      style="width: {{100 / columns}}%;"
+      wx:for="{{list}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="onItemTap"
+      hover-class="grid-nav__item--hover"
+    >
+      <view class="grid-nav__icon-wrap">
+        <image
+          wx:if="{{item.isImage}}"
+          class="grid-nav__icon-img"
+          src="{{item.icon}}"
+          mode="aspectFit"
+        />
+        <x-icon
+          wx:else
+          name="{{item.icon}}"
+          size="48rpx"
+          color="var(--color-primary, #2f5ce0)"
+          custom-class="grid-nav__icon-font"
+        />
+        <view wx:if="{{item.badge}}" class="grid-nav__badge">{{item.badge}}</view>
+      </view>
+      <view class="grid-nav__label">{{item.label}}</view>
+    </view>
+  </view>
+</view>

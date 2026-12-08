@@ -1,0 +1,21 @@
+<scroll-view type="list"
+  class="x-ptr"
+  style="height: {{height}};"
+  scroll-y="{{true}}"
+  enhanced="{{true}}"
+  refresher-enabled="{{true}}"
+  refresher-default-style="none"
+  refresher-threshold="{{threshold}}"
+  refresher-triggered="{{refreshing}}"
+  bindrefresherpulling="onPulling"
+  bindrefresherrefresh="onRefresh"
+  bindrefresherrestore="onRestore"
+>
+  <view slot="refresher" class="x-ptr__head">
+    <view wx:if="{{pullState === 'loading' || refreshing}}" class="x-ptr__spinner" />
+    <text class="x-ptr__text">
+      {{(pullState === 'loading' || refreshing) ? loadingText : (pullState === 'ready' ? releaseText : pullText)}}
+    </text>
+  </view>
+  <slot />
+</scroll-view>

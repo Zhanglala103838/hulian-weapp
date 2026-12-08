@@ -1,0 +1,276 @@
+<view class="page-main {{showPopup ? 'push-back' : ''}}">
+  <view class="bg-gradient"></view>
+
+  <!-- ========== 骨架屏（styles/skeleton.wxss 基元）========== -->
+  <view class="skeleton" wx:if="{{isLoading}}" style="padding-top: {{statusBarHeight}}px;">
+    <!-- 顶栏骨架 -->
+    <view class="sk-top-bar">
+      <view class="sk-line sk-line--short sk-shimmer" style="width: 120rpx;"></view>
+      <view class="sk-block sk-shimmer sk-top-search"></view>
+    </view>
+    <!-- 管家卡骨架 -->
+    <view class="sk-block sk-shimmer sk-steward"></view>
+    <!-- 金刚区骨架 -->
+    <view class="sk-line sk-line--title sk-shimmer sk-section-title"></view>
+    <view class="sk-grid" style="--sk-grid-cols: 5">
+      <view class="sk-grid__cell" wx:for="{{10}}" wx:key="index">
+        <view class="sk-grid__icon sk-circle sk-shimmer"></view>
+        <view class="sk-grid__label sk-shimmer"></view>
+      </view>
+    </view>
+    <!-- Banner 骨架 -->
+    <view class="sk-block sk-shimmer sk-banner"></view>
+    <!-- 推荐卡骨架 -->
+    <view class="sk-line sk-line--title sk-shimmer sk-section-title"></view>
+    <view class="sk-reco-row">
+      <view class="sk-card" wx:for="{{2}}" wx:key="index">
+        <view class="sk-card__media sk-block sk-shimmer"></view>
+        <view class="sk-line sk-line--title sk-shimmer"></view>
+        <view class="sk-line sk-line--short sk-shimmer"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 真实内容（分步入场）========== -->
+  <view class="content-wrapper {{isLoading ? 'is-hidden' : 'is-visible'}}">
+    <!-- 顶栏：城市 + 胶囊搜索 -->
+    <view
+      class="top-bar stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+      style="--delay: 0s; padding-top: {{statusBarHeight}}px;"
+    >
+      <view class="city-name" catch:tap="onOpenCityChoose">{{uiConfig.currentCity}}</view>
+      <x-icon name="location-o" size="32rpx" color="var(--color-primary)" custom-class="location-icon" />
+      <view class="search-box" catch:tap="goSearch">
+        <x-icon name="search" size="26rpx" color="var(--color-text-secondary)" />
+        <view class="search-placeholder-text">{{uiConfig.placeholder}}</view>
+      </view>
+    </view>
+
+    <!-- 管家卡（可选业务块，接后端回填 showStewardCard） -->
+    <view
+      class="steward-info stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+      style="--delay: 0.06s;"
+      wx:if="{{showStewardCard}}"
+    >
+      <view class="steward-info-text-area">
+        <view class="steward-greeting">{{uiConfig.greeting}}</view>
+        <view class="steward-status">{{uiConfig.noStewardStatus}}</view>
+        <view class="steward-info-subtext">{{uiConfig.stewardDesc}}</view>
+        <view class="steward-info-subtext2" wx:if="{{!hasSteward && uiConfig.recommendTitle}}">
+          {{uiConfig.recommendTitle}}
+          <text class="steward-highlight">{{uiConfig.recommendStewardType}}</text>
+        </view>
+        <view class="steward-tags-row" wx:if="{{hasSteward && stewardCard.tags.length > 0}}">
+          <view class="steward-tag-chip" wx:for="{{stewardCard.tags}}" wx:key="index">{{item.text}}</view>
+        </view>
+      </view>
+      <view class="steward-person">
+        <!-- 头像占位：接后端后可替换为注入的 image -->
+        <view class="steward-person-headimg">
+          <x-icon name="manager-o" size="72rpx" color="var(--color-text-disabled)" />
+        </view>
+        <view catch:tap="onStewardBind" class="steward-person-connect">{{uiConfig.bindStewardBtn}}</view>
+      </view>
+    </view>
+
+    <!-- 金刚区（并入 x-grid-nav） -->
+    <view
+      class="service-category stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+      style="--delay: 0.12s;"
+      wx:if="{{serviceItems.length > 0}}"
+    >
+      <view class="section-title">{{uiConfig.serviceTitle}}</view>
+      <view class="service-category-card">
+        <x-grid-nav items="{{serviceItems}}" columns="{{5}}" bind:itemtap="onServiceItemTap" />
+      </view>
+    </view>
+
+    <!-- ========== Banner 区块（配置驱动四布局，wxml 原样搬）========== -->
+    <block wx:for="{{bannerBlocks}}" wx:key="id" wx:for-index="blockIndex">
+      <!-- 轮播 type=1 → x-media-banner -->
+      <view
+        wx:if="{{item.type === '1'}}"
+        class="banner-section stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+        style="--delay: {{(3 + blockIndex) * 0.06}}s;"
+      >
+        <x-media-banner
+          list="{{mediaBanners[item.id]}}"
+          height="{{224}}"
+          show-dots="{{true}}"
+          dot-small="{{true}}"
+          bind:itemtap="onMediaBannerTap"
+        />
+      </view>
+      <!-- 左1右1 type=2 -->
+      <view
+        wx:elif="{{item.type === '2'}}"
+        class="banner-section-mode-1 stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+        style="--delay: {{(3 + blockIndex) * 0.06}}s;"
+      >
+        <view class="banner-section-mode-1-item-left" wx:if="{{item.banners[0]}}" catch:tap="onBannerTap" data-banner="{{item.banners[0]}}">
+          <image wx:if="{{item.banners[0].image}}" class="banner-image" src="{{item.banners[0].image}}" mode="aspectFill" />
+          <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="48rpx" color="var(--color-text-disabled)" /></view>
+        </view>
+        <view class="banner-section-mode-1-item-right" wx:if="{{item.banners[1]}}" catch:tap="onBannerTap" data-banner="{{item.banners[1]}}">
+          <image wx:if="{{item.banners[1].image}}" class="banner-image" src="{{item.banners[1].image}}" mode="aspectFill" />
+          <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="48rpx" color="var(--color-text-disabled)" /></view>
+        </view>
+      </view>
+      <!-- 左2右1 type=3 -->
+      <view
+        wx:elif="{{item.type === '3'}}"
+        class="banner-section-mode-2 stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+        style="--delay: {{(3 + blockIndex) * 0.06}}s;"
+      >
+        <view class="banner-section-mode-2-item-left">
+          <view wx:if="{{item.banners[0]}}" class="banner-cell" catch:tap="onBannerTap" data-banner="{{item.banners[0]}}">
+            <image wx:if="{{item.banners[0].image}}" class="banner-image" src="{{item.banners[0].image}}" mode="aspectFill" />
+            <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="40rpx" color="var(--color-text-disabled)" /></view>
+          </view>
+          <view wx:if="{{item.banners[1]}}" class="banner-cell" catch:tap="onBannerTap" data-banner="{{item.banners[1]}}">
+            <image wx:if="{{item.banners[1].image}}" class="banner-image" src="{{item.banners[1].image}}" mode="aspectFill" />
+            <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="40rpx" color="var(--color-text-disabled)" /></view>
+          </view>
+        </view>
+        <view class="banner-section-mode-2-item-right" wx:if="{{item.banners[2]}}" catch:tap="onBannerTap" data-banner="{{item.banners[2]}}">
+          <image wx:if="{{item.banners[2].image}}" class="banner-image" src="{{item.banners[2].image}}" mode="aspectFill" />
+          <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="48rpx" color="var(--color-text-disabled)" /></view>
+        </view>
+      </view>
+      <!-- 左1右2 type=4 -->
+      <view
+        wx:elif="{{item.type === '4'}}"
+        class="banner-section-mode-3 stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+        style="--delay: {{(3 + blockIndex) * 0.06}}s;"
+      >
+        <view class="banner-section-mode-3-item-left" wx:if="{{item.banners[0]}}" catch:tap="onBannerTap" data-banner="{{item.banners[0]}}">
+          <image wx:if="{{item.banners[0].image}}" class="banner-image" src="{{item.banners[0].image}}" mode="aspectFill" />
+          <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="48rpx" color="var(--color-text-disabled)" /></view>
+        </view>
+        <view class="banner-section-mode-3-item-right">
+          <view wx:if="{{item.banners[1]}}" class="banner-cell" catch:tap="onBannerTap" data-banner="{{item.banners[1]}}">
+            <image wx:if="{{item.banners[1].image}}" class="banner-image" src="{{item.banners[1].image}}" mode="aspectFill" />
+            <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="40rpx" color="var(--color-text-disabled)" /></view>
+          </view>
+          <view wx:if="{{item.banners[2]}}" class="banner-cell" catch:tap="onBannerTap" data-banner="{{item.banners[2]}}">
+            <image wx:if="{{item.banners[2].image}}" class="banner-image" src="{{item.banners[2].image}}" mode="aspectFill" />
+            <view wx:else class="banner-placeholder"><x-icon name="photo-o" size="40rpx" color="var(--color-text-disabled)" /></view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 智能推荐（x-content-box 区块头 + 内联卡片） -->
+    <view class="section-block stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: {{afterBannerDelay * 0.06}}s;">
+      <x-content-box
+        title="{{uiConfig.intelligentRecommendTitle}}"
+        more-text="{{uiConfig.viewAll}}"
+        show-more="{{true}}"
+        bind:more="goServeIndex"
+      >
+        <view class="reco-list" wx:if="{{recommendList.length > 0}}">
+          <view
+            class="reco-item press-feedback"
+            hover-class="press-feedback--active"
+            hover-stay-time="120"
+            wx:for="{{recommendList}}"
+            wx:key="id"
+            catch:tap="onRecommendTap"
+            data-id="{{item.id}}"
+          >
+            <image wx:if="{{item.image}}" class="reco-cover" src="{{item.image}}" mode="aspectFill" />
+            <view wx:else class="reco-cover reco-cover-placeholder"><x-icon name="photo-o" size="56rpx" color="var(--color-text-disabled)" /></view>
+            <view class="reco-title">{{item.title}}</view>
+            <view class="reco-price-row">
+              <text class="reco-price">¥{{item.price}}</text>
+              <text class="reco-unit" wx:if="{{item.unit}}">/{{item.unit}}</text>
+              <text class="reco-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="reco-empty">暂无推荐服务</view>
+      </x-content-box>
+    </view>
+
+    <!-- VIP 权益卡（可选业务块，接后端回填 showVipBox） -->
+    <view class="vip-box stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: {{(afterBannerDelay + 1) * 0.06}}s;" wx:if="{{showVipBox}}">
+      <view class="vip-box-head">
+        <view class="vip-box-title">{{uiConfig.vipTitle}}</view>
+        <view class="vip-box-subtitle">{{uiConfig.vipSubtitle}}</view>
+      </view>
+      <view class="vip-rights-list">
+        <view class="vip-rights-item" wx:for="{{vipRightsList}}" wx:key="name">
+          <x-icon name="{{item.icon}}" size="44rpx" color="var(--color-warning)" />
+          <view class="vip-rights-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 生活小帖士（x-content-box 区块头 + 内联卡片） -->
+    <view class="section-block stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: {{(afterBannerDelay + 2) * 0.06}}s;">
+      <x-content-box
+        title="{{uiConfig.noteTitle}}"
+        more-text="{{uiConfig.viewAll}}"
+        show-more="{{true}}"
+        bind:more="goNoteCenter"
+      >
+        <view class="note-list">
+          <view class="note-item press-feedback" hover-class="press-feedback--active" hover-stay-time="120" wx:for="{{noteList}}" wx:key="id" catch:tap="onNoteTap" data-id="{{item.id}}">
+            <view class="note-item-title">{{item.title}}</view>
+            <view class="note-item-info">{{item.desc}}</view>
+            <view class="note-item-more">
+              {{uiConfig.readMore}}
+              <x-icon name="arrow" size="22rpx" color="var(--color-primary)" />
+            </view>
+          </view>
+        </view>
+      </x-content-box>
+    </view>
+
+    <!-- 品牌信息 footer 占位（原 brand-info 业务组件，接后端 / 品牌资产时替换） -->
+    <view class="brand-footer stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: {{(afterBannerDelay + 3) * 0.06}}s;">
+      <!-- TODO 接后端处（clone 项目实现）：品牌信息 / 联系方式 / 社媒入口 -->
+    </view>
+  </view>
+</view>
+
+<!-- 城市选择弹窗（x-base-popup，带 push-back 联动） -->
+<x-base-popup
+  show="{{showCityChoose}}"
+  position="bottom"
+  round
+  title="{{uiConfig.cityPopupTitle}}"
+  height="{{60}}"
+  safe-area-tab-bar="{{true}}"
+  bind:close="onCloseCityChoose"
+  bind:before-enter="onPopupBeforeEnter"
+  bind:after-leave="onPopupAfterLeave"
+>
+  <view class="city-popup-container" catchtouchmove="preventTouchMove">
+    <view class="city-content-wrapper">
+      <scroll-view class="city-scroll-view" scroll-y="true" scroll-into-view="{{currentInitial}}">
+        <block wx:if="{{cityList.length > 0}}">
+          <block wx:for="{{cityList}}" wx:key="initial">
+            <view class="city-group-title" id="initial-{{item.initial}}">{{item.initial}}</view>
+            <view class="city-group-list">
+              <view
+                class="city-item {{city.cityId === currentCityId ? 'city-item-active' : ''}}"
+                wx:for="{{item.list}}"
+                wx:key="cityId"
+                wx:for-item="city"
+                bindtap="onSelectCity"
+                data-city="{{city}}"
+              >{{city.name}}</view>
+            </view>
+            <view style="height:24rpx;"></view>
+          </block>
+        </block>
+        <view wx:else class="city-empty-tip">加载中...</view>
+        <view style="height:88rpx;"></view>
+      </scroll-view>
+      <view class="city-index-bar">
+        <view class="index-item" wx:for="{{cityList}}" wx:key="initial" catchtap="scrollToInitial" data-initial="initial-{{item.initial}}">{{item.initial}}</view>
+      </view>
+    </view>
+  </view>
+</x-base-popup>

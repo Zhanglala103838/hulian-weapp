@@ -1,0 +1,47 @@
+/* components/section-header/index.wxss */
+.sh-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  padding: 8rpx 4rpx 20rpx;
+}
+
+.sh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.sh-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text, #1d1d1f);
+  letter-spacing: -0.3rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sh-sub {
+  font-size: 22rpx;
+  line-height: 1.45;
+  color: var(--color-text-tertiary, #86868b);
+  word-break: break-all;
+}
+
+.sh-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  flex-shrink: 0;
+}
+
+.sh-action--hover {
+  opacity: 0.65;
+}

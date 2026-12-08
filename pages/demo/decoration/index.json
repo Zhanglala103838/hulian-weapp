@@ -1,0 +1,19 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "装饰与微交互",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-dot-pattern": "/components/dot-pattern/index",
+    "x-grid-pattern": "/components/grid-pattern/index",
+    "x-striped-pattern": "/components/striped-pattern/index",
+    "x-aurora-bg": "/components/aurora-bg/index",
+    "x-border-beam": "/components/border-beam/index",
+    "x-ripple-rings": "/components/ripple-rings/index",
+    "x-meteors": "/components/meteors/index",
+    "x-glass-surface": "/components/glass-surface/index",
+    "x-spotlight-card": "/components/spotlight-card/index",
+    "x-fade-mask": "/components/fade-mask/index",
+    "x-orbit-ring": "/components/orbit-ring/index",
+    "x-confetti-burst": "/components/confetti-burst/index"
+  }
+}

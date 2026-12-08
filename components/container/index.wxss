@@ -1,0 +1,12 @@
+/* components/container/index.wxss */
+.x-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.x-container--sm { max-width: 600rpx; }
+.x-container--md { max-width: 750rpx; }
+.x-container--lg { max-width: var(--container-max-w, 1120rpx); }
+.x-container--full { max-width: 100%; }

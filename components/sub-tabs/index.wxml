@@ -1,0 +1,34 @@
+<view class="sub-tabs">
+  <!-- 一级 Tab -->
+  <view class="tab-list {{subTabs.length > 0 ? 'has-sub-tabs' : ''}}">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="index"
+      class="tab-item {{active === index ? 'tab-item-active' : ''}}"
+      style="{{active === index && activeColor ? 'color:' + activeColor : ''}}"
+      catch:tap="handleTap"
+      data-index="{{index}}"
+    >
+      <view class="tab-text-wrap">
+        <text>{{item.name || item}}</text>
+        <view wx:if="{{item.badge > 0}}" class="tab-badge">{{item.badge > 99 ? '99+' : item.badge}}</view>
+      </view>
+      <view class="tab-line" wx:if="{{active === index}}" style="{{activeColor ? 'background:' + activeColor : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 二级 Tab -->
+  <view class="sub-tab-list" wx:if="{{subTabs.length > 0}}">
+    <view
+      wx:for="{{subTabs}}"
+      wx:key="index"
+      class="sub-tab-item {{subActive === index ? 'sub-tab-item-active' : ''}}"
+      style="{{subActive === index && activeColor ? 'color:' + activeColor : ''}}"
+      catch:tap="handleSubTap"
+      data-index="{{index}}"
+    >
+      <text>{{item.name || item}}</text>
+      <view class="sub-tab-line" wx:if="{{subActive === index}}" style="{{activeColor ? 'background:' + activeColor : ''}}"></view>
+    </view>
+  </view>
+</view>

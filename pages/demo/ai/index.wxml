@@ -1,0 +1,389 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || 'AI 智能体组件'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">AI 智能体</view>
+    <view class="demo-header-sub">16 个原生组件，对话流 / 思考链 / 工具调用 / 执行计划 / 引用工件 / 人工确认 / 后台任务</view>
+  </view>
+
+  <!-- 1. conversation -->
+  <view wx:if="{{!focusComp || focusComp === 'conversation'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">conversation</view>
+      <view class="demo-card-desc">对话流滚动容器，支持新消息自动滚底与回底按钮</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互式对话流</view>
+        <view class="ai-demo-stack">
+          <x-conversation height="520rpx" scrollTrigger="{{scrollTrigger}}">
+            <block wx:for="{{messages}}" wx:key="id">
+              <x-chat-message
+                role="{{item.role || 'assistant'}}"
+                name="{{item.name || ''}}"
+                time="{{item.time || ''}}"
+                content="{{item.content || ''}}"
+                status="{{item.status || 'done'}}"
+              />
+            </block>
+            <x-chat-message wx:if="{{promptSending}}" role="assistant" name="AI 助手" streaming="{{false}}">
+              <x-typing-dots label="正在生成回复..." size="md" tone="primary" />
+            </x-chat-message>
+          </x-conversation>
+          <x-prompt-input
+            value="{{promptValue}}"
+            sending="{{promptSending}}"
+            placeholder="发送一条消息体验自动滚底..."
+            bind:input="onPromptInput"
+            bind:send="onPromptSend"
+            bind:stop="onPromptStop"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. chat-message -->
+  <view wx:if="{{!focusComp || focusComp === 'chat-message'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">chat-message</view>
+      <view class="demo-card-desc">多角色对话气泡，支持用户、助手与系统态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">用户与助手消息</view>
+        <view class="v-box ai-demo-stack">
+          <x-chat-message role="user" name="我" time="10:21" content="帮我汇总本周的转化率变化，并标出主要影响因素。" status="done" />
+          <x-chat-message role="assistant" name="AI 助手" time="10:21" content="本周整体转化率提升 3.4%，核心增量来自晚间 20:00-22:00 的拼团入口优化。" status="done" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">生成中状态</view>
+        <view class="v-box">
+          <x-chat-message role="assistant" name="AI 助手" streaming="{{false}}">
+            <x-typing-dots label="正在生成回复..." size="md" tone="primary" />
+          </x-chat-message>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. prompt-input -->
+  <view wx:if="{{!focusComp || focusComp === 'prompt-input'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">prompt-input</view>
+      <view class="demo-card-desc">自适应提示词输入框，支持发送与停止生成切换</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">输入与发送交互</view>
+        <view class="ai-demo-stack">
+          <x-prompt-input
+            value="{{promptValue}}"
+            sending="{{promptSending}}"
+            placeholder="试试输入问题或点击发送..."
+            bind:input="onPromptInput"
+            bind:send="onPromptSend"
+            bind:stop="onPromptStop"
+          />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">生成中（可停止）状态</view>
+        <x-prompt-input
+          value=""
+          sending="{{true}}"
+          placeholder="正在回答中..."
+          bind:stop="onPromptStop"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. typing-dots -->
+  <view wx:if="{{!focusComp || focusComp === 'typing-dots'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">typing-dots</view>
+      <view class="demo-card-desc">三点弹跳输入指示器，多尺寸与文案组合</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">尺寸与色调</view>
+        <view class="v-box">
+          <view class="ai-demo-row">
+            <x-typing-dots size="sm" tone="muted" label="思考中" />
+            <x-typing-dots size="md" tone="primary" label="生成中" />
+            <x-typing-dots size="lg" tone="primary" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. prompt-suggestions -->
+  <view wx:if="{{!focusComp || focusComp === 'prompt-suggestions'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">prompt-suggestions</view>
+      <view class="demo-card-desc">推荐提问芯片组，支持折行胶囊与带描述列表双形态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">胶囊折行模式</view>
+        <x-prompt-suggestions items="{{suggestionsWrap}}" layout="wrap" bind:select="onSuggestionSelect" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">带副文案列表模式</view>
+        <x-prompt-suggestions items="{{suggestionsList}}" layout="list" bind:select="onSuggestionSelect" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. thinking-block -->
+  <view wx:if="{{!focusComp || focusComp === 'thinking-block'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">thinking-block</view>
+      <view class="demo-card-desc">深度思考折叠链，支持思考中呼吸态与完成耗时展示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">已完成（默认展开）</view>
+        <x-thinking-block
+          title="已完成深度推理"
+          content="{{thinkingContent}}"
+          duration="{{4.2}}"
+          defaultOpen="{{true}}"
+        />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">正在思考态</view>
+        <x-thinking-block title="深度思考" thinking="{{true}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. streaming-text -->
+  <view wx:if="{{!focusComp || focusComp === 'streaming-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">streaming-text</view>
+      <view class="demo-card-desc">流式文本渲染与末尾脉冲光标</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">流式输出预览</view>
+        <view class="ai-demo-stack">
+          <view class="ai-demo-stream-box">
+            <x-streaming-text text="{{streamText}}" streaming="{{streamRunning}}" />
+          </view>
+          <view class="ai-demo-reset-wrap">
+            <view class="ai-demo-mini-btn u-pressable" hover-class="u-pressable--active" bindtap="onReplayStream">
+              <text>重播流式输出</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. message-actions -->
+  <view wx:if="{{!focusComp || focusComp === 'message-actions'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">message-actions</view>
+      <view class="demo-card-desc">消息底部操作条，支持一键复制、赞踩反馈与重新生成</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">操作条交互</view>
+        <view class="v-box">
+          <x-message-actions
+            copyText="{{streamText}}"
+            liked="{{actionLiked}}"
+            bind:feedback="onActionFeedback"
+            bind:regenerate="onActionRegenerate"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. tool-call -->
+  <view wx:if="{{!focusComp || focusComp === 'tool-call'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">tool-call</view>
+      <view class="demo-card-desc">工具调用状态卡（成功 / 运行中 / 失败），可展开入参与返回摘要</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">三种执行状态</view>
+        <view class="ai-demo-stack">
+          <x-tool-call
+            name="query_order_metrics"
+            status="success"
+            duration="284ms"
+            inputSummary='{"range":"7d","groupBy":"hour"}'
+            outputSummary='{"rows":168,"peakHour":"21:00","cvrDelta":"+3.4%"}'
+            defaultOpen="{{true}}"
+          />
+          <x-tool-call
+            name="fetch_gateway_logs"
+            status="running"
+            inputSummary='{"service":"pay-gateway","level":"warn"}'
+          />
+          <x-tool-call
+            name="export_bi_snapshot"
+            status="error"
+            duration="3.0s"
+            inputSummary='{"boardId":"weekly_kpi"}'
+            outputSummary="Error 504: upstream analytics service timeout"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. agent-plan -->
+  <view wx:if="{{!focusComp || focusComp === 'agent-plan'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">agent-plan</view>
+      <view class="demo-card-desc">多步执行计划列表，自动统计完成进度并支持折叠</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">任务拆解与进度</view>
+        <x-agent-plan title="周报自动分析计划" steps="{{planSteps}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. citation -->
+  <view wx:if="{{!focusComp || focusComp === 'citation'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">citation</view>
+      <view class="demo-card-desc">引用来源角标，点击可展开参考文档摘要</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">来源角标与展开卡片</view>
+        <view class="v-box">
+          <x-citation items="{{citations}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. artifact-card -->
+  <view wx:if="{{!focusComp || focusComp === 'artifact-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">artifact-card</view>
+      <view class="demo-card-desc">4 类 AI 产出工件卡片（代码 / 文档 / 图表 / 预览）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">四种工件类型</view>
+        <view class="ai-demo-stack">
+          <x-artifact-card title="funnel_report.sql" type="code" subtitle="PostgreSQL、48 行、含小时切片" badge="SQL" bind:open="onArtifactOpen" />
+          <x-artifact-card title="本周核心指标复盘报告" type="doc" subtitle="Markdown / 1,420 字，3 张附表" badge="文档" bind:open="onArtifactOpen" />
+          <x-artifact-card title="7 日转化率趋势图" type="chart" subtitle="交互折线图，含晚间峰值标注" bind:open="onArtifactOpen" />
+          <x-artifact-card title="营销弹窗落地页预览" type="preview" subtitle="小程序页面草稿，实时可交互" bind:open="onArtifactOpen" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. confirm-card -->
+  <view wx:if="{{!focusComp || focusComp === 'confirm-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">confirm-card</view>
+      <view class="demo-card-desc">敏感操作人工确认卡，批准或拒绝后自动收敛状态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">审批与状态重置</view>
+        <view class="ai-demo-stack">
+          <x-confirm-card
+            title="批量发放定向满减券"
+            description="该操作将直接触发线上营销触达，请核对目标范围与券面金额后再批准执行。"
+            fields="{{confirmFields}}"
+            status="{{confirmStatus}}"
+            bind:confirm="onConfirmApprove"
+            bind:cancel="onConfirmReject"
+          />
+          <view wx:if="{{confirmStatus !== 'pending'}}" class="ai-demo-reset-wrap">
+            <view class="ai-demo-mini-btn u-pressable" hover-class="u-pressable--active" bindtap="onConfirmReset">
+              <text>重置为待确认</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. thread-list -->
+  <view wx:if="{{!focusComp || focusComp === 'thread-list'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">thread-list</view>
+      <view class="demo-card-desc">会话历史列表，支持置顶标记、未读角标、切换与左滑删除</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">会话列表（可点击切换、左滑删除）</view>
+        <x-thread-list
+          items="{{threads}}"
+          activeId="{{activeThreadId}}"
+          bind:select="onThreadSelect"
+          bind:delete="onThreadDelete"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 15. task-runner -->
+  <view wx:if="{{!focusComp || focusComp === 'task-runner'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">task-runner</view>
+      <view class="demo-card-desc">后台长任务执行卡，含进度条、滚动日志与取消控制</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">执行进度与实时日志</view>
+        <view class="ai-demo-stack">
+          <x-task-runner
+            title="重建知识库语义索引"
+            status="{{taskStatus}}"
+            progress="{{taskProgress}}"
+            logs="{{taskLogs}}"
+            cancellable="{{true}}"
+            bind:cancel="onTaskCancel"
+          />
+          <view class="ai-demo-reset-wrap">
+            <view class="ai-demo-mini-btn u-pressable" hover-class="u-pressable--active" bindtap="onTaskStart">
+              <text>模拟运行任务</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 16. dossier-card -->
+  <view wx:if="{{!focusComp || focusComp === 'dossier-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">dossier-card</view>
+      <view class="demo-card-desc">结构化案卷摘要卡，聚合摘要、核心指标与明细键值</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">经营健康度案卷</view>
+        <x-dossier-card
+          title="2026 W49 交易健康度案卷"
+          tag="自动归档"
+          summary="本周核心链路整体平稳，支付转化与活跃度双增；周三短时超时已通过熔断阈值调优消除。"
+          metrics="{{dossierMetrics}}"
+          items="{{dossierItems}}"
+        />
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

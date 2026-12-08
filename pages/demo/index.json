@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-search-bar": "/components/search-bar/index",
+    "x-chip-bar": "/components/chip-bar/index",
+    "x-empty-state": "/components/empty-state/index",
+    "x-tag": "/components/tag/index",
+    "x-icon": "/components/icon/index"
+  }
+}

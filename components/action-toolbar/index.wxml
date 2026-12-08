@@ -1,0 +1,18 @@
+<view class="x-tb-wrap x-tb-wrap--{{variant}}">
+  <view class="x-tb x-tb--{{variant}} {{safeArea ? 'x-tb--safe' : ''}}">
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="x-tb-item {{item.active ? 'x-tb-item--active' : ''}} {{item.disabled ? 'x-tb-item--disabled' : ''}}"
+      hover-class="{{item.disabled ? '' : 'x-tb-item--hover'}}"
+      data-index="{{index}}"
+      bindtap="onItemTap"
+    >
+      <view class="x-tb-icon-wrap">
+        <text wx:if="{{item.icon}}" class="x-tb-icon">{{item.icon}}</text>
+        <view wx:if="{{item.badge}}" class="x-tb-badge">{{item.badge}}</view>
+      </view>
+      <text class="x-tb-label">{{item.label}}</text>
+    </view>
+  </view>
+</view>

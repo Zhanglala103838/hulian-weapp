@@ -1,0 +1,197 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="我的" showBack="{{false}}" compact="{{navCompact}}" />
+<view class="my-page">
+
+  <!-- 1. 身份名片 + 登录/退出操作 -->
+  <view class="my-profile-wrap">
+    <x-user-card
+      name="{{userInfo.nickname || (isLogin ? '已登录开发者' : '未登录用户')}}"
+      subtitle="{{(deviceModel || '运行环境') + ' ' + (xcxVersion || 'develop')}}"
+      avatarText="{{isLogin ? '开' : '客'}}"
+      badge="{{isLogin ? '已登录' : '游客态'}}"
+      status="{{isLogin ? 'online' : 'offline'}}"
+    />
+    <view class="my-auth-row">
+      <x-button
+        text="{{isLogin ? '退出登录' : '登录'}}"
+        variant="{{isLogin ? 'outline' : 'solid'}}"
+        tone="{{isLogin ? 'neutral' : 'primary'}}"
+        size="sm"
+        round="{{true}}"
+        bind:tap="{{isLogin ? 'onMockLogout' : 'goLogin'}}"
+      />
+      <x-button
+        text="设备诊断"
+        variant="soft"
+        tone="primary"
+        size="sm"
+        round="{{true}}"
+        bind:tap="openDiagSheet"
+      />
+    </view>
+  </view>
+
+  <!-- 2. 黑金开发者通行卡 -->
+  <view class="mt-lg">
+    <x-credit-card
+      bankName="HULIAN DEVELOPER"
+      cardNumber="2026 0176 0018 0014"
+      holder="{{userInfo.nickname || 'HULIAN GUEST'}}"
+      expiry="12/29"
+      tier="dark"
+      badge="v2.4 PRO"
+    />
+  </view>
+
+  <!-- 3. 极细发丝资产指标带 -->
+  <view class="my-asset-strip mt-lg">
+    <view class="my-asset-cell" hover-class="is-pressed" bindtap="goTab" data-url="/pages/demo/index">
+      <view class="my-asset-val u-tabular-nums"><x-number-ticker value="{{184}}" decimals="{{0}}" /></view>
+      <text class="my-asset-key">原生组件</text>
+    </view>
+    <view class="my-asset-sep"></view>
+    <view class="my-asset-cell" hover-class="is-pressed" bindtap="goTab" data-url="/pages/demo/blocks/index">
+      <view class="my-asset-val u-tabular-nums"><x-number-ticker value="{{18}}" decimals="{{0}}" /></view>
+      <text class="my-asset-key">现代区块</text>
+    </view>
+    <view class="my-asset-sep"></view>
+    <view class="my-asset-cell" hover-class="is-pressed" bindtap="goTab" data-url="/pages/demo/pages/index">
+      <view class="my-asset-val u-tabular-nums"><x-number-ticker value="{{14}}" decimals="{{0}}" /></view>
+      <text class="my-asset-key">整页场景</text>
+    </view>
+    <view class="my-asset-sep"></view>
+    <view class="my-asset-cell" hover-class="is-pressed" bindtap="openDiagSheet">
+      <view class="my-asset-val u-tabular-nums"><x-number-ticker value="{{79}}" decimals="{{0}}" /></view>
+      <text class="my-asset-key">通过单测</text>
+    </view>
+  </view>
+
+  <!-- 4. 工程健康评分卡 -->
+  <view class="mt-xl">
+    <x-section-header title="工程健康度" subtitle="五重自动化门禁实时状态" actionText="参数详情" bind:action="openDiagSheet" />
+    <x-card>
+      <view class="my-health-row">
+        <x-score-ring score="{{98}}" max="{{100}}" label="优秀" size="{{136}}" tone="primary" />
+        <view class="my-health-meters">
+          <x-meter value="{{100}}" max="{{100}}" label="组件健康检查" showValue="{{true}}" tone="success" />
+          <view class="mt-sm"><x-meter value="{{100}}" max="{{100}}" label="亮暗双模适配" showValue="{{true}}" tone="primary" /></view>
+          <view class="mt-sm"><x-meter value="{{100}}" max="{{100}}" label="单测覆盖通过" showValue="{{true}}" tone="success" /></view>
+        </view>
+      </view>
+    </x-card>
+  </view>
+
+  <!-- 5. 偏好与边界态控制 -->
+  <view class="mt-xl">
+    <x-section-header title="偏好设置" />
+    <x-card>
+      <view class="my-ctrl-stack">
+        <view class="my-ctrl-row">
+          <text class="my-ctrl-label">外观模式</text>
+          <view class="my-ctrl-seg">
+            <x-segmented-tabs tabs="{{modeTabs}}" active="{{colorMode}}" bind:change="onModeChange" />
+          </view>
+        </view>
+        <view class="my-ctrl-sep"></view>
+        <view class="my-ctrl-row">
+          <view>
+            <view class="my-ctrl-label">模拟已登录态</view>
+          </view>
+          <x-switch-control checked="{{isLogin}}" bind:change="onToggleLoginSwitch" />
+        </view>
+        <view class="my-ctrl-sep"></view>
+        <view class="my-ctrl-row">
+          <view>
+            <view class="my-ctrl-label">触感反馈</view>
+          </view>
+          <x-switch-control checked="{{hapticOn}}" bind:change="onToggleHaptic" />
+        </view>
+        <view class="my-ctrl-sep"></view>
+        <view class="my-ctrl-row">
+          <view>
+            <view class="my-ctrl-label">重置本地偏好</view>
+            <view class="my-ctrl-sub">恢复默认主题与登录态</view>
+          </view>
+          <x-popconfirm
+            title="确定重置主题偏好与演示缓存吗？"
+            confirmText="确认重置"
+            cancelText="取消"
+            danger="{{true}}"
+            bind:confirm="onResetPrefs"
+          >
+            <x-button text="重置" variant="outline" tone="danger" size="sm" />
+          </x-popconfirm>
+        </view>
+      </view>
+    </x-card>
+  </view>
+
+  <!-- 6. 开发工具与预览 Bento -->
+  <view class="mt-xl">
+    <x-section-header title="开发工具与骨架预览" />
+    <x-bento-grid columns="{{2}}" gap="{{16}}">
+      <view class="my-tool-tile" hover-class="is-pressed" data-url="/pages/demo/themes/index" bindtap="goPage">
+        <view class="my-tool-top">
+          <text class="my-tool-idx u-tabular-nums">01</text>
+          <text class="my-tool-arrow">↗</text>
+        </view>
+        <view class="my-tool-name">主题实验室</view>
+        <view class="my-tool-sub">4 套品牌色与亮暗双模</view>
+      </view>
+
+      <view class="my-tool-tile" hover-class="is-pressed" data-url="/pages/demo/scaffold/index" bindtap="goPage">
+        <view class="my-tool-top">
+          <text class="my-tool-idx u-tabular-nums">02</text>
+          <text class="my-tool-arrow">↗</text>
+        </view>
+        <view class="my-tool-name">二级页脚手架</view>
+        <view class="my-tool-sub">胶囊对齐与骨架时序</view>
+      </view>
+
+      <view class="my-tool-tile" hover-class="is-pressed" data-url="/pages/login/index" bindtap="goPage">
+        <view class="my-tool-top">
+          <text class="my-tool-idx u-tabular-nums">03</text>
+          <text class="my-tool-arrow">↗</text>
+        </view>
+        <view class="my-tool-name">登录页骨架</view>
+        <view class="my-tool-sub">微信一键与手机号绑定</view>
+      </view>
+
+      <view class="my-tool-tile" hover-class="is-pressed" data-url="/pages/network-error/index" bindtap="goPage">
+        <view class="my-tool-top">
+          <text class="my-tool-idx u-tabular-nums">04</text>
+          <text class="my-tool-arrow">↗</text>
+        </view>
+        <view class="my-tool-name">断网兜底页</view>
+        <view class="my-tool-sub">全局异常拦截与重试</view>
+      </view>
+    </x-bento-grid>
+  </view>
+
+  <!-- 7. 近 8 周组件迭代热力 + 协作成员 -->
+  <view class="mt-xl">
+    <x-section-header title="近期迭代活跃度" subtitle="近 56 天提交与评审记录" />
+    <x-card>
+      <x-heatmap-grid cells="{{heatmapCells}}" columns="{{14}}" label="近 8 周" />
+      <view class="my-team-row mt-md">
+        <x-avatar-group items="{{teamAvatars}}" max="{{5}}" size="sm" />
+        <x-badge text="6 位协作者" tone="primary" standalone="{{true}}" />
+      </view>
+    </x-card>
+  </view>
+
+  <!-- 8. 常见运行与接入说明 -->
+  <view class="mt-xl">
+    <x-section-header title="接入与运行说明" />
+    <x-accordion items="{{myFaq}}" value="{{faqVal}}" bordered="{{true}}" bind:change="onFaqChange" />
+  </view>
+
+  <!-- 设备与运行态诊断半屏 -->
+  <x-draggable-sheet show="{{diagShow}}" title="设备与运行态诊断" bind:close="closeDiagSheet">
+    <x-descriptions items="{{diagDesc}}" columns="{{1}}" bordered="{{true}}" />
+  </x-draggable-sheet>
+
+  <x-toast-bar visible="{{toastVisible}}" message="{{toastMsg}}" tone="success" bind:close="closeToast" />
+</view>
+
+</view>

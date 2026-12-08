@@ -1,0 +1,5 @@
+<view class="x-ticker" style="{{customStyle}}">
+  <text wx:if="{{prefix}}" class="x-ticker-affix">{{prefix}}</text>
+  <text class="x-ticker-num">{{formatted}}</text>
+  <text wx:if="{{suffix}}" class="x-ticker-affix">{{suffix}}</text>
+</view>

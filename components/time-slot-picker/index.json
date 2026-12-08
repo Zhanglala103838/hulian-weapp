@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "x-base-popup": "/components/base-popup/index",
+    "x-brand-button": "/components/brand-button/index"
+  }
+}

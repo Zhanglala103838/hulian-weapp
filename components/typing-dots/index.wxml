@@ -1,0 +1,8 @@
+<view class="x-typing x-typing--{{size}} x-typing--{{tone}}">
+  <view class="x-typing-dots">
+    <view class="x-typing-dot x-typing-dot--1"></view>
+    <view class="x-typing-dot x-typing-dot--2"></view>
+    <view class="x-typing-dot x-typing-dot--3"></view>
+  </view>
+  <text wx:if="{{label}}" class="x-typing-label">{{label}}</text>
+</view>

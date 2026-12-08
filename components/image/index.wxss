@@ -1,0 +1,78 @@
+/* components/image/index.wxss — 增强图片（骨架占位 + 淡入 + 错误兜底） */
+.x-img {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  background: var(--color-bg-subtle, #f2f1ee);
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.x-img--r-none { border-radius: 0; }
+.x-img--r-sm { border-radius: var(--radius-sm, 12rpx); }
+.x-img--r-md { border-radius: var(--radius-control, 20rpx); }
+.x-img--r-lg { border-radius: var(--radius-container, 28rpx); }
+.x-img--r-xl { border-radius: var(--radius-xl, 32rpx); }
+.x-img--r-full { border-radius: var(--radius-full, 9999rpx); }
+
+.x-img__el {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.x-img__el.is-loaded {
+  opacity: 1;
+}
+
+.x-img__placeholder,
+.x-img__error {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.x-img__shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle, #f2f1ee) 25%,
+    var(--color-border, rgba(29, 29, 31, 0.08)) 50%,
+    var(--color-bg-subtle, #f2f1ee) 75%
+  );
+  background-size: 200% 100%;
+  animation: x-img-shimmer 1.4s ease-in-out infinite;
+}
+
+.x-img__err-icon {
+  font-size: 36rpx;
+  color: var(--color-text-tertiary, #86868b);
+  line-height: 1;
+}
+
+.x-img__err-text {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+@keyframes x-img-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-img__shimmer {
+    animation: none;
+  }
+  .x-img__el {
+    transition: opacity 0.15s ease;
+  }
+}

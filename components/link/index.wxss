@@ -1,0 +1,40 @@
+/* components/link/index.wxss — 语义链接组件 */
+.x-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  line-height: 1.4;
+  transition: opacity 150ms ease;
+}
+
+.x-link--primary {
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-link--neutral {
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-link--danger {
+  color: var(--color-danger, #dc2626);
+}
+
+.x-link--underline .x-link-text {
+  text-decoration: underline;
+}
+
+.x-link--hover {
+  opacity: 0.68;
+}
+
+.x-link--disabled {
+  color: var(--color-text-disabled, #aeaeb2);
+  opacity: 0.65;
+}
+
+.x-link-arrow {
+  font-size: var(--font-xs, 22rpx);
+  line-height: 1;
+}

@@ -1,0 +1,119 @@
+/* pages/demo/feedback/index.wxss — 反馈与浮层演示页样式 */
+@import "../shared.wxss";
+
+.fb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.fb-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.fb-popover-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20rpx;
+  padding: 20rpx 0;
+}
+
+.fb-card-overflow {
+  overflow: visible;
+}
+
+.demo-page--focus .fb-upward-row {
+  padding-top: 136rpx;
+}
+
+.demo-page--focus .fb-popconfirm-upward-row {
+  padding-top: 210rpx;
+  padding-left: 24rpx;
+}
+
+.fb-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 28rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.fb-pill-primary {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.fb-pill-danger {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+}
+
+.fb-pill-btn--hover {
+  transform: scale(0.96);
+  opacity: 0.85;
+}
+
+.fb-divider {
+  height: 1rpx;
+  background: var(--color-border, rgba(29, 29, 31, 0.07));
+  margin: 24rpx 0;
+}
+
+.fb-mb {
+  margin-bottom: 20rpx;
+}
+
+.fb-mt {
+  margin-top: 24rpx;
+}
+
+.fb-spinner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 16rpx 0 28rpx;
+}
+
+.fb-overlay-box {
+  position: relative;
+  padding: 36rpx 28rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  overflow: hidden;
+}
+
+.fb-overlay-text {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  text-align: center;
+}
+
+.fb-drawer-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.fb-drawer-item {
+  padding: 22rpx 24rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.5;
+}

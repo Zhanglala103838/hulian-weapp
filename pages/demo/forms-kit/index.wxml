@@ -1,0 +1,491 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '表单控件套件'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">表单控件套件</view>
+    <view class="demo-header-sub">18 个纯原生微信小程序表单组件、零三方依赖、统一消费设计令牌</view>
+  </view>
+
+  <!-- 1. button -->
+  <view wx:if="{{!focusComp || focusComp === 'button'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">1. button</view>
+      <view class="demo-card-desc">语义按钮，5 变体 × 5 语义色 × 3 尺寸 + loading / shimmer / openType</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">按钮类型</view>
+        <view class="v-row">
+          <x-button text="主要按钮" variant="solid" tone="primary" data-label="主要按钮" bind:click="onBtnClick" />
+          <x-button text="成功按钮" variant="solid" tone="success" data-label="成功按钮" bind:click="onBtnClick" />
+          <x-button text="默认按钮" variant="solid" tone="neutral" data-label="默认按钮" bind:click="onBtnClick" />
+          <x-button text="危险按钮" variant="solid" tone="danger" data-label="危险按钮" bind:click="onBtnClick" />
+          <x-button text="警告按钮" variant="solid" tone="warning" data-label="警告按钮" bind:click="onBtnClick" />
+        </view>
+      </view>
+
+      <view class="v-sec">
+        <view class="v-title">柔和与描边按钮</view>
+        <view class="v-row">
+          <x-button text="柔和主色" variant="soft" tone="primary" data-label="柔和主色" bind:click="onBtnClick" />
+          <x-button text="柔和成功" variant="soft" tone="success" data-label="柔和成功" bind:click="onBtnClick" />
+          <x-button text="描边按钮" variant="outline" tone="primary" data-label="描边按钮" bind:click="onBtnClick" />
+          <x-button text="危险描边" variant="outline" tone="danger" data-label="危险描边" bind:click="onBtnClick" />
+          <x-button text="幽灵按钮" variant="ghost" tone="primary" data-label="幽灵按钮" bind:click="onBtnClick" />
+        </view>
+      </view>
+
+      <view class="v-sec">
+        <view class="v-title">禁用状态</view>
+        <view class="v-row">
+          <x-button text="禁用状态" variant="solid" tone="primary" disabled="{{true}}" />
+          <x-button text="禁用状态" variant="soft" tone="primary" disabled="{{true}}" />
+          <x-button text="禁用状态" variant="outline" tone="neutral" disabled="{{true}}" />
+        </view>
+      </view>
+
+      <view class="v-sec">
+        <view class="v-title">加载状态</view>
+        <view class="v-row">
+          <x-button text="加载中..." variant="solid" tone="primary" loading="{{true}}" />
+          <x-button text="点我演示加载" variant="soft" tone="primary" loading="{{btnLoading}}" bind:click="onTriggerLoadingBtn" />
+        </view>
+      </view>
+
+      <view class="v-sec">
+        <view class="v-title">按钮形状与尺寸</view>
+        <view class="v-row">
+          <x-button text="小号按钮" variant="solid" tone="primary" size="sm" />
+          <x-button text="常规按钮" variant="solid" tone="primary" size="md" />
+          <x-button text="大号胶囊" variant="solid" tone="primary" size="lg" round="{{true}}" />
+        </view>
+      </view>
+
+      <view class="v-sec">
+        <view class="v-title">块级与流光主操作</view>
+        <view class="v-stack">
+          <x-button text="通栏主要按钮" variant="solid" tone="primary" block="{{true}}" round="{{true}}" data-label="通栏主要按钮" bind:click="onBtnClick" />
+          <x-button text="Shimmer 流光主操作" variant="shimmer" tone="primary" size="lg" block="{{true}}" round="{{true}}" loading="{{btnLoading}}" bind:click="onTriggerLoadingBtn" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. button-group -->
+  <view wx:if="{{!focusComp || focusComp === 'button-group'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">2. button-group</view>
+      <view class="demo-card-desc">连体 / 并排按钮组，支持横向与纵向排列</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">连体分段按钮组</view>
+        <x-button-group connected="{{true}}" direction="row">
+          <x-button text="全部" variant="solid" tone="primary" size="sm" />
+          <x-button text="进行中" variant="ghost" tone="neutral" size="sm" />
+          <x-button text="已完成" variant="ghost" tone="neutral" size="sm" />
+        </x-button-group>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">并排双操作按钮组</view>
+        <x-button-group direction="row">
+          <x-button text="保存草稿" variant="outline" tone="neutral" size="md" />
+          <x-button text="立即发布" variant="solid" tone="primary" size="md" />
+        </x-button-group>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">纵向堆叠按钮组</view>
+        <x-button-group direction="column">
+          <x-button text="确认并继续" variant="solid" tone="primary" block="{{true}}" />
+          <x-button text="暂不提交" variant="outline" tone="neutral" block="{{true}}" />
+        </x-button-group>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. input-field -->
+  <view wx:if="{{!focusComp || focusComp === 'input-field'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">3. input-field</view>
+      <view class="demo-card-desc">语义输入框，清除按钮、密码显隐、前后缀与校验提示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础与清除按钮</view>
+        <x-input-field
+          label="用户名"
+          required="{{true}}"
+          value="{{username}}"
+          placeholder="请输入用户名"
+          clearable="{{true}}"
+          helper="支持中英文与数字，长度 2-20 位"
+          bind:input="onUsernameInput"
+        />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">密码显隐与前后缀</view>
+        <view class="v-stack">
+          <x-input-field
+            label="登录密码"
+            value="{{password}}"
+            placeholder="请输入密码"
+            password="{{true}}"
+            passwordToggle="{{true}}"
+            clearable="{{true}}"
+            bind:input="onPasswordInput"
+          />
+          <x-input-field
+            label="结算金额"
+            type="digit"
+            value="{{amount}}"
+            prefix="¥"
+            suffix="CNY"
+            bind:input="onAmountInput"
+          />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">错误校验与禁用态</view>
+        <view class="v-stack">
+          <x-input-field label="手机号校验态" value="1380013" error="{{phoneError}}" />
+          <x-input-field label="只读账号" value="hulian_dev" disabled="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. textarea-field -->
+  <view wx:if="{{!focusComp || focusComp === 'textarea-field'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">4. textarea-field</view>
+      <view class="demo-card-desc">多行文本域，实时字数统计与自适应高度</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带字数统计与必填标记</view>
+        <x-textarea-field
+          label="需求备注"
+          required="{{true}}"
+          value="{{remark}}"
+          placeholder="请描述您的具体诉求、期望交付时间或补充说明..."
+          maxLength="{{120}}"
+          showCount="{{true}}"
+          bind:input="onRemarkInput"
+        />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">错误态与禁用态</view>
+        <view class="v-stack">
+          <x-textarea-field label="审核意见" value="内容过短" error="请至少输入 10 个字" maxLength="{{80}}" showCount="{{true}}" />
+          <x-textarea-field label="归档说明" value="该条记录已锁定，不可编辑。" disabled="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. checkbox -->
+  <view wx:if="{{!focusComp || focusComp === 'checkbox'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">5. checkbox</view>
+      <view class="demo-card-desc">复选框，方形/圆形、半选态 indeterminate 与描述文案</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-checkbox
+          checked="{{agreeChecked}}"
+          label="同意《用户服务协议》与隐私条款"
+          desc="勾选后即可开启自动同步与云端备份"
+          bind:change="onAgreeChange"
+        />
+        <x-checkbox
+          checked="{{partialChecked}}"
+          indeterminate="{{partialIndeterminate}}"
+          shape="round"
+          label="全选（当前为半选态）"
+          bind:change="onPartialChange"
+        />
+        <x-checkbox checked="{{true}}" disabled="{{true}}" label="系统必选项（禁用态）" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. checkbox-group -->
+  <view wx:if="{{!focusComp || focusComp === 'checkbox-group'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">6. checkbox-group</view>
+      <view class="demo-card-desc">复选框组，支持最大可选数限制（最多选 2 项）</view>
+    </view>
+    <view class="demo-card-body">
+      <x-checkbox-group
+        options="{{channelOptions}}"
+        value="{{channelValues}}"
+        max="{{2}}"
+        bind:change="onChannelChange"
+      />
+      <view class="fk-caption">已选值：{{channelValues.length}} 项</view>
+    </view>
+  </view>
+
+  <!-- 7. radio-group -->
+  <view wx:if="{{!focusComp || focusComp === 'radio-group'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">7. radio-group</view>
+      <view class="demo-card-desc">单选框组，配送方式选择</view>
+    </view>
+    <view class="demo-card-body">
+      <x-radio-group
+        options="{{deliveryOptions}}"
+        value="{{deliveryValue}}"
+        bind:change="onDeliveryChange"
+      />
+    </view>
+  </view>
+
+  <!-- 8. switch-control -->
+  <view wx:if="{{!focusComp || focusComp === 'switch-control'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">8. switch-control</view>
+      <view class="demo-card-desc">开关控件，轻触震动反馈、内置文案与异步加载态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础与内置文案</view>
+        <view class="v-box" style="padding: 8rpx 28rpx;">
+          <view class="fk-switch-row">
+            <text class="fk-switch-label">消息推送（带文字标签）</text>
+            <x-switch-control checked="{{notifyEnabled}}" checkedLabel="开" uncheckedLabel="关" bind:change="onNotifySwitch" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">加载态与禁用态</view>
+        <view class="v-box" style="padding: 8rpx 28rpx;">
+          <view class="fk-switch-row">
+            <text class="fk-switch-label">异步切换（加载态演示）</text>
+            <x-switch-control checked="{{darkPreview}}" loading="{{syncLoading}}" size="sm" bind:change="onAsyncSwitch" />
+          </view>
+          <view class="fk-switch-row">
+            <text class="fk-switch-label">禁用开启</text>
+            <x-switch-control checked="{{true}}" disabled="{{true}}" />
+          </view>
+          <view class="fk-switch-row">
+            <text class="fk-switch-label">禁用关闭</text>
+            <x-switch-control checked="{{false}}" disabled="{{true}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. toggle-button -->
+  <view wx:if="{{!focusComp || focusComp === 'toggle-button'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">9. toggle-button</view>
+      <view class="demo-card-desc">切换态按钮，soft / outline 双变体</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-row">
+        <x-toggle-button pressed="{{toggleBold}}" icon="B" label="加粗" variant="soft" data-field="toggleBold" bind:change="onToggleBtn" />
+        <x-toggle-button pressed="{{toggleItalic}}" icon="I" label="斜体" variant="outline" data-field="toggleItalic" bind:change="onToggleBtn" />
+        <x-toggle-button pressed="{{togglePin}}" icon="★" label="置顶" variant="outline" size="sm" data-field="togglePin" bind:change="onToggleBtn" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. stepper-input -->
+  <view wx:if="{{!focusComp || focusComp === 'stepper-input'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">10. stepper-input</view>
+      <view class="demo-card-desc">数字步进器，整数/小数步长与边界禁用</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-switch-list">
+        <view class="fk-switch-row">
+          <text class="fk-switch-label">购买数量（1 ~ 10）</text>
+          <x-stepper-input value="{{qty}}" min="{{1}}" max="{{10}}" step="{{1}}" bind:change="onQtyChange" />
+        </view>
+        <view class="fk-switch-row">
+          <text class="fk-switch-label">倍率调节（步长 0.5）</text>
+          <x-stepper-input value="{{priceStep}}" min="{{0.5}}" max="{{5}}" step="{{0.5}}" size="sm" bind:change="onPriceStepChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. slider-field -->
+  <view wx:if="{{!focusComp || focusComp === 'slider-field'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">11. slider-field</view>
+      <view class="demo-card-desc">语义滑块，基于原生 slider，支持实时数值与单位显示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-slider-field label="提醒音量" value="{{volume}}" min="{{0}}" max="{{100}}" unit="%" bind:change="onVolumeChange" />
+        <x-slider-field label="日预算上限" value="{{budget}}" min="{{100}}" max="{{1000}}" step="{{50}}" unit=" 元" bind:change="onBudgetChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. rating -->
+  <view wx:if="{{!focusComp || focusComp === 'rating'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">12. rating</view>
+      <view class="demo-card-desc">星级评分，可交互与只读展示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-rating value="{{score}}" showText="{{true}}" bind:change="onRatingChange" />
+        <view class="fk-row fk-align-center">
+          <text class="fk-switch-label">只读展示：</text>
+          <x-rating value="{{5}}" size="sm" readonly="{{true}}" showText="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. input-otp -->
+  <view wx:if="{{!focusComp || focusComp === 'input-otp'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">13. input-otp</view>
+      <view class="demo-card-desc">验证码 / PIN 格子输入，点击格子唤起键盘，支持掩码</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <view class="fk-sub-label">6 位短信验证码</view>
+        <x-input-otp length="{{6}}" value="{{otpCode}}" bind:change="onOtpChange" bind:complete="onOtpComplete" />
+        <view class="fk-sub-label fk-mt">4 位支付密码（掩码模式）</view>
+        <x-input-otp length="{{4}}" value="{{pinCode}}" mask="{{true}}" bind:change="onPinChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. choicebox -->
+  <view wx:if="{{!focusComp || focusComp === 'choicebox'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">14. choicebox</view>
+      <view class="demo-card-desc">卡片式单选与双列多选</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-choicebox options="{{planOptions}}" value="{{planValue}}" bind:change="onPlanChange" />
+        <view class="fk-sub-label fk-mt">增值能力（双列多选）</view>
+        <x-choicebox options="{{featureOptions}}" value="{{featureValues}}" multiple="{{true}}" columns="{{2}}" bind:change="onFeatureChange" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 15. color-swatch -->
+  <view wx:if="{{!focusComp || focusComp === 'color-swatch'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">15. color-swatch</view>
+      <view class="demo-card-desc">预设色块单选器，圆形与圆角方形</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-color-swatch colors="{{themeColors}}" value="{{selectedColor}}" shape="circle" bind:change="onColorChange" />
+        <x-color-swatch colors="{{themeColors}}" value="{{selectedColor}}" shape="square" size="sm" bind:change="onColorChange" />
+        <view class="fk-caption">当前主色：{{selectedColor}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 16. select-field -->
+  <view wx:if="{{!focusComp || focusComp === 'select-field'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">16. select-field</view>
+      <view class="demo-card-desc">原生选择器输入行，selector / date / time 三模式</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-select-field
+          mode="selector"
+          label="所属部门"
+          required="{{true}}"
+          options="{{deptOptions}}"
+          value="{{deptValue}}"
+          bind:change="onDeptChange"
+        />
+        <x-select-field
+          mode="date"
+          label="预约日期"
+          value="{{dateValue}}"
+          bind:change="onDateChange"
+        />
+        <x-select-field
+          mode="time"
+          label="期望时段"
+          value="{{timeValue}}"
+          bind:change="onTimeChange"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 17. cascader -->
+  <view wx:if="{{!focusComp || focusComp === 'cascader'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">17. cascader</view>
+      <view class="demo-card-desc">多级联动级联选择器，底部弹层与内联面板</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="fk-stack">
+        <x-cascader
+          title="选择所在地区"
+          placeholder="请选择省 / 市 / 区"
+          options="{{regionOptions}}"
+          value="{{regionValue}}"
+          bind:change="onCascaderChange"
+        />
+        <view class="fk-caption">已选路径：{{regionText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 18. voice-record -->
+  <view wx:if="{{!focusComp || focusComp === 'voice-record'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">18. voice-record</view>
+      <view class="demo-card-desc">按住说话语音录制，实时计时、声波动画与上滑取消</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互录制（按住并可上滑取消）</view>
+        <x-voice-record
+          bind:start="onVoiceStart"
+          bind:stop="onVoiceStop"
+          bind:cancel="onVoiceCancel"
+        />
+        <view class="fk-caption">{{voiceStatus}}</view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">禁用态</view>
+        <x-voice-record disabled="{{true}}" idleText="当前无录音权限" />
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!focusComp || focusComp === 'datetime-picker'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">datetime-picker</view>
+      <view class="demo-card-desc">自定义滚轮选择器，日期 / 年月 / 时间三模式示例</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">选择年月日</view>
+        <x-datetime-picker type="date" value="{{dtpValue}}" title="选择年月日" bind:confirm="onDtpConfirm" />
+        <view class="fk-caption">当前已选日期：{{dtpValue}}</view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">选择时间（时:分）</view>
+        <x-datetime-picker type="time" value="14:30" title="选择时间" bind:confirm="onDtpConfirm" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">选择年月</view>
+        <x-datetime-picker type="year-month" value="2026-12" title="选择年月" bind:confirm="onDtpConfirm" />
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

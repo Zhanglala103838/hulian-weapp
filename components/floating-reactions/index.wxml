@@ -1,0 +1,31 @@
+<view class="fr-root">
+  <view class="fr-stage">
+    <view
+      wx:for="{{particles}}"
+      wx:key="id"
+      class="fr-particle"
+      style="{{item.style}}"
+    >
+      {{item.emoji}}
+    </view>
+  </view>
+  <view class="fr-bar">
+    <view class="fr-trigger" hover-class="fr-trigger--hover" bindtap="onTapTrigger">
+      <text class="fr-trigger-icon">{{emojis[0] || '❤️'}}</text>
+      <text class="fr-trigger-label">点赞</text>
+      <text class="fr-trigger-count">{{innerCount}}</text>
+    </view>
+    <view class="fr-picker">
+      <view
+        wx:for="{{emojis}}"
+        wx:key="index"
+        class="fr-emoji-btn"
+        hover-class="fr-emoji-btn--hover"
+        data-emoji="{{item}}"
+        bindtap="onTapEmoji"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+</view>

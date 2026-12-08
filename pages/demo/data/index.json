@@ -1,0 +1,22 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "数据展示",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-water-fall": "/components/water-fall/index",
+    "x-count-down": "/components/count-down/index",
+    "x-calendar": "/components/calendar/index",
+    "x-media-banner": "/components/media-banner/index",
+    "x-media-card": "/components/media-card/index",
+    "x-stats-panel": "/components/stats-panel/index",
+    "x-price-breakdown-list": "/components/price-breakdown-list/index",
+    "x-progress-timeline": "/components/progress-timeline/index",
+    "x-table": "/components/table/index",
+    "x-coupon-card": "/components/coupon-card/index",
+    "x-product-card": "/components/product-card/index",
+    "x-editorial-card": "/components/editorial-card/index",
+    "x-guarantee-bar": "/components/guarantee-bar/index",
+    "x-submit-bar": "/components/submit-bar/index",
+    "x-goods-action": "/components/goods-action/index"
+  }
+}

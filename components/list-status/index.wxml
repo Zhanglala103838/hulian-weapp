@@ -1,0 +1,23 @@
+<!-- 列表状态组件 -->
+<!-- 有数据时：始终显示底部状态 -->
+<block wx:if="{{hasData}}">
+    <view class="list-status-wrap">
+        <view class="list-status-line">
+            <view class="line"></view>
+            <text class="text">{{isLoading ? loadingText : (hasMore ? moreText : noMoreText)}}</text>
+            <view class="line"></view>
+        </view>
+    </view>
+</block>
+
+<!-- 无数据时：显示空状态或加载中 -->
+<block wx:else>
+    <empty-box wx:if="{{!isLoading}}" text="{{emptyText}}"></empty-box>
+    <view wx:else class="list-status-wrap list-status-empty-loading">
+        <view class="list-status-line">
+            <view class="line"></view>
+            <text class="text">{{loadingText}}</text>
+            <view class="line"></view>
+        </view>
+    </view>
+</block>

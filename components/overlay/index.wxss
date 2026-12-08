@@ -1,0 +1,46 @@
+/* components/overlay/index.wxss — 独立通用遮罩层 */
+.x-ovl {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(29, 29, 31, 0.36);
+  opacity: 0;
+  transition: opacity 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+  box-sizing: border-box;
+}
+
+.x-ovl--blur {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.x-ovl.is-visible {
+  opacity: 1;
+  transition-duration: 0.3s;
+}
+
+.x-ovl__inner {
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+}
+
+.x-ovl.is-visible .x-ovl__inner {
+  transform: scale(1);
+  opacity: 1;
+  transition-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-ovl,
+  .x-ovl__inner,
+  .x-ovl.is-visible .x-ovl__inner {
+    transform: none !important;
+    transition: opacity 0.15s ease !important;
+  }
+}

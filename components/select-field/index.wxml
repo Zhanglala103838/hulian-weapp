@@ -1,0 +1,45 @@
+<view class="x-sf {{disabled ? 'is-disabled' : ''}}">
+  <view wx:if="{{label}}" class="x-sf__label-row">
+    <text class="x-sf__label">{{label}}</text>
+    <text wx:if="{{required}}" class="x-sf__required">*</text>
+  </view>
+
+  <picker
+    wx:if="{{mode === 'selector'}}"
+    mode="selector"
+    range="{{rangeLabels}}"
+    value="{{pickerIndex}}"
+    disabled="{{disabled}}"
+    bindchange="onSelectorChange"
+  >
+    <view
+      class="x-sf__control {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}"
+      hover-class="{{disabled ? 'none' : 'x-sf__control--active'}}"
+      hover-stay-time="60"
+    >
+      <text class="x-sf__value {{displayText ? '' : 'is-placeholder'}}">{{displayText || placeholder}}</text>
+      <text class="x-sf__arrow">▾</text>
+    </view>
+  </picker>
+
+  <picker
+    wx:else
+    mode="{{mode}}"
+    value="{{value}}"
+    start="{{start}}"
+    end="{{end}}"
+    disabled="{{disabled}}"
+    bindchange="onNativeChange"
+  >
+    <view
+      class="x-sf__control {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}"
+      hover-class="{{disabled ? 'none' : 'x-sf__control--active'}}"
+      hover-stay-time="60"
+    >
+      <text class="x-sf__value {{displayText ? '' : 'is-placeholder'}}">{{displayText || placeholder}}</text>
+      <text class="x-sf__arrow">▾</text>
+    </view>
+  </picker>
+
+  <view wx:if="{{error}}" class="x-sf__error">{{error}}</view>
+</view>

@@ -1,0 +1,26 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-section-header": "/components/section-header/index",
+    "x-segmented-tabs": "/components/segmented-tabs/index",
+    "x-tag": "/components/tag/index",
+    "x-user-card": "/components/user-card/index",
+    "x-credit-card": "/components/credit-card/index",
+    "x-number-ticker": "/components/number-ticker/index",
+    "x-card": "/components/card/index",
+    "x-score-ring": "/components/score-ring/index",
+    "x-meter": "/components/meter/index",
+    "x-switch-control": "/components/switch-control/index",
+    "x-popconfirm": "/components/popconfirm/index",
+    "x-button": "/components/button/index",
+    "x-bento-grid": "/components/bento-grid/index",
+    "x-heatmap-grid": "/components/heatmap-grid/index",
+    "x-avatar-group": "/components/avatar-group/index",
+    "x-badge": "/components/badge/index",
+    "x-accordion": "/components/accordion/index",
+    "x-descriptions": "/components/descriptions/index",
+    "x-draggable-sheet": "/components/draggable-sheet/index",
+    "x-toast-bar": "/components/toast-bar/index"
+  }
+}

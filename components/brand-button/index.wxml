@@ -1,0 +1,9 @@
+<button
+  class="brand-btn brand-btn-{{size}} brand-btn-{{type}} {{disabled ? 'is-disabled' : ''}}"
+  open-type="{{openType}}"
+  bindgetphonenumber="onGetPhoneNumber"
+  catchtap="onTap"
+  hover-class="none"
+>
+  {{text}}
+</button>

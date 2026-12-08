@@ -1,0 +1,11 @@
+<view
+  class="wm-root"
+  style="opacity: {{opacity}};"
+>
+  <view wx:for="{{cells}}" wx:key="*this" class="wm-cell" style="width: {{100 / cols}}%;">
+    <view class="wm-stamp">
+      <text wx:if="{{text}}" class="wm-text">{{text}}</text>
+      <text wx:if="{{subText}}" class="wm-sub">{{subText}}</text>
+    </view>
+  </view>
+</view>

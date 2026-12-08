@@ -1,0 +1,52 @@
+/* components/message-actions/index.wxss */
+.x-mact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.x-mact-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.x-mact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  height: 52rpx;
+  padding: 0 18rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: var(--font-xs, 22rpx);
+  line-height: 1;
+  box-sizing: border-box;
+}
+
+.x-mact-btn--active {
+  background: var(--color-success-soft, #ecfdf3);
+  color: var(--color-success, #16a34a);
+}
+
+.x-mact-btn--up {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-mact-btn--down {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+}
+
+.x-mact-icon {
+  font-size: var(--font-2xs, 20rpx);
+  line-height: 1;
+}
+
+.x-mact-text {
+  font-size: var(--font-xs, 22rpx);
+  line-height: 1;
+}

@@ -1,0 +1,336 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '布局与移动交互'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">布局与移动交互</view>
+    <view class="demo-header-sub">13 个组件，弹性堆叠 / 间距 / 栅格 / 容器 / 分隔线 / 比例容器 / 局部换肤 / 安全区 / 悬浮钮 / 滑动操作</view>
+  </view>
+
+  <!-- 1. stack -->
+  <view wx:if="{{!focusComp || focusComp === 'stack'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">stack</view>
+      <view class="demo-card-desc">弹性堆叠布局，支持横纵排布、对齐与自动换行</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">横向排布与撑开对齐</view>
+        <view class="v-box">
+          <x-stack direction="row" gap="{{16}}" align="center">
+            <view class="layout-pill">A</view>
+            <view class="layout-pill">B</view>
+            <x-spacer grow="{{true}}" />
+            <view class="layout-pill">靠右 C</view>
+          </x-stack>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">纵向堆叠</view>
+        <view class="v-box">
+          <x-stack direction="column" gap="{{12}}">
+            <view class="layout-pill">纵向项 1</view>
+            <view class="layout-pill">纵向项 2</view>
+            <view class="layout-pill">纵向项 3</view>
+          </x-stack>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. spacer -->
+  <view wx:if="{{!focusComp || focusComp === 'spacer'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">spacer</view>
+      <view class="demo-card-desc">语义间距占位与弹性撑开组件</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">弹性撑开（grow）</view>
+        <view class="v-box">
+          <x-stack direction="row" align="center">
+            <view class="layout-pill">左侧</view>
+            <x-spacer grow="{{true}}" />
+            <view class="layout-pill">右侧</view>
+          </x-stack>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">固定高度留白（32rpx）</view>
+        <view class="v-box">
+          <view class="layout-pill">上方区块</view>
+          <x-spacer size="{{32}}" />
+          <view class="layout-pill">下方区块</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. grid -->
+  <view wx:if="{{!focusComp || focusComp === 'grid'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">grid</view>
+      <view class="demo-card-desc">等宽多列栅格，自定义列数与间距</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">三列等宽栅格</view>
+        <view class="v-box">
+          <x-grid columns="{{3}}" gap="{{16}}">
+            <view class="layout-pill">1</view>
+            <view class="layout-pill">2</view>
+            <view class="layout-pill">3</view>
+            <view class="layout-pill">4</view>
+            <view class="layout-pill">5</view>
+            <view class="layout-pill">6</view>
+          </x-grid>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">四列紧凑栅格</view>
+        <view class="v-box">
+          <x-grid columns="{{4}}" gap="{{12}}">
+            <view class="layout-pill">A</view>
+            <view class="layout-pill">B</view>
+            <view class="layout-pill">C</view>
+            <view class="layout-pill">D</view>
+          </x-grid>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. container -->
+  <view wx:if="{{!focusComp || focusComp === 'container'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">container</view>
+      <view class="demo-card-desc">页面级安全留白内容容器</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">默认水平边距</view>
+        <view class="v-box">
+          <x-container paddingX="{{24}}">
+            <view class="layout-pill">容器内部安全区内容</view>
+          </x-container>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">零边距嵌套栅格</view>
+        <view class="v-box">
+          <x-container paddingX="{{0}}">
+            <x-grid columns="{{2}}" gap="{{16}}">
+              <view class="layout-pill">左列</view>
+              <view class="layout-pill">右列</view>
+            </x-grid>
+          </x-container>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. divider -->
+  <view wx:if="{{!focusComp || focusComp === 'divider'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">divider</view>
+      <view class="demo-card-desc">水平/垂直分隔线，支持文字对齐与虚线样式</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础与带文案分隔线</view>
+        <view class="v-box">
+          <x-divider />
+          <x-divider text="居中标题" />
+          <x-divider text="左对齐虚线" orientation="left" dashed="{{true}}" />
+          <x-divider text="右对齐" orientation="right" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">行内垂直分隔线</view>
+        <view class="v-box">
+          <view class="demo-row">
+            <text>首页</text>
+            <x-divider direction="vertical" margin="{{16}}" />
+            <text>发现</text>
+            <x-divider direction="vertical" margin="{{16}}" />
+            <text>我的</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. aspect-ratio -->
+  <view wx:if="{{!focusComp || focusComp === 'aspect-ratio'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">aspect-ratio</view>
+      <view class="demo-card-desc">锁定宽高比容器，适配视频封面与商品图</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">16 : 9 宽屏比例</view>
+        <x-aspect-ratio ratio="{{1.7778}}">
+          <view class="layout-ratio-box">16 : 9 封面容器</view>
+        </x-aspect-ratio>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">4 : 3 经典比例</view>
+        <x-aspect-ratio ratio="{{1.3333}}">
+          <view class="layout-ratio-box">4 : 3 图文卡片容器</view>
+        </x-aspect-ratio>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. accent-scope -->
+  <view wx:if="{{!focusComp || focusComp === 'accent-scope'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">accent-scope</view>
+      <view class="demo-card-desc">区块级局部换肤，不影响全局主题</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">多主题预设局部覆盖</view>
+        <view class="v-box">
+          <x-stack direction="row" gap="{{16}}" wrap="{{true}}">
+            <x-accent-scope preset="emerald"><x-tag text="青玉绿" tone="primary" variant="solid" /></x-accent-scope>
+            <x-accent-scope preset="violet"><x-tag text="紫檀紫" tone="primary" variant="solid" /></x-accent-scope>
+            <x-accent-scope preset="coral"><x-tag text="珊瑚红" tone="primary" variant="solid" /></x-accent-scope>
+            <x-accent-scope preset="amber"><x-tag text="琥珀橙" tone="primary" variant="solid" /></x-accent-scope>
+          </x-stack>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. scroll-area -->
+  <view wx:if="{{!focusComp || focusComp === 'scroll-area'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">scroll-area</view>
+      <view class="demo-card-desc">带底部渐隐边缘提示的局部滚动容器</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">定高滚动与渐隐遮罩</view>
+        <view class="v-box">
+          <x-scroll-area height="220rpx">
+            <view class="layout-row">滚动内容项 01</view>
+            <view class="layout-row">滚动内容项 02</view>
+            <view class="layout-row">滚动内容项 03</view>
+            <view class="layout-row">滚动内容项 04</view>
+            <view class="layout-row">滚动内容项 05</view>
+            <view class="layout-row">滚动内容项 06</view>
+          </x-scroll-area>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. swipe-action -->
+  <view wx:if="{{!focusComp || focusComp === 'swipe-action'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">swipe-action</view>
+      <view class="demo-card-desc">左右滑动操作项，释放自动吸附</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">双向滑动（右滑置顶 / 左滑归档删除）</view>
+        <view class="v-box">
+          <x-swipe-action left="{{swipeLeft}}" right="{{swipeRight}}" bind:action="onSwipeAction">
+            <view class="layout-swipe-row">
+              <text>会话消息，向左或向右滑试试</text>
+              <text class="layout-swipe-time">14:32</text>
+            </view>
+          </x-swipe-action>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">仅右侧操作</view>
+        <view class="v-box">
+          <x-swipe-action right="{{swipeRight}}" bind:action="onSwipeAction">
+            <view class="layout-swipe-row">
+              <text>系统通知，向左滑动展开操作按钮</text>
+              <text class="layout-swipe-time">昨天</text>
+            </view>
+          </x-swipe-action>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. pull-to-refresh -->
+  <view wx:if="{{!focusComp || focusComp === 'pull-to-refresh'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">pull-to-refresh</view>
+      <view class="demo-card-desc">原生下拉刷新容器，向下拖拽触发更新</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">下拉刷新列表</view>
+        <view class="v-box">
+          <x-pull-to-refresh height="280rpx" refreshing="{{ptrRefreshing}}" bind:refresh="onPullRefresh">
+            <view wx:for="{{ptrItems}}" wx:key="index" class="layout-row">{{item}}</view>
+          </x-pull-to-refresh>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. wheel-picker -->
+  <view wx:if="{{!focusComp || focusComp === 'wheel-picker'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">wheel-picker</view>
+      <view class="demo-card-desc">多列原生滚轮选择器，支持工具栏与实时回调</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">多列预约选择（当前：{{pickerResult}}）</view>
+        <x-wheel-picker
+          columns="{{pickerColumns}}"
+          value="{{pickerValue}}"
+          showToolbar="{{true}}"
+          title="选择预约时间"
+          height="{{300}}"
+          bind:change="onPickerChange"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. fab -->
+  <view wx:if="{{!focusComp || focusComp === 'fab'}}" class="demo-card demo-card--overflow">
+    <view class="demo-card-head">
+      <view class="demo-card-name">fab</view>
+      <view class="demo-card-desc">悬浮操作按钮，点击可展开多动作子菜单</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">可展开动作菜单</view>
+        <view class="layout-fab-stage">
+          <text class="layout-stage-tip">点击右下角 + 展开子菜单</text>
+          <x-fab fixed="{{false}}" offsetBottom="{{24}}" actions="{{fabActions}}" bind:select="onFabSelect" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. safe-area -->
+  <view wx:if="{{!focusComp || focusComp === 'safe-area'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">safe-area</view>
+      <view class="demo-card-desc">顶部与底部安全区占位，自动适配全面屏指示条</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">底部安全区占位</view>
+        <view class="v-box">
+          <x-safe-area position="bottom" minHeight="{{48}}" background="var(--color-primary-soft, #eef3fd)">
+            <view class="layout-safe-tip">底部安全区占位容器（自动叠加指示条高度）</view>
+          </x-safe-area>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

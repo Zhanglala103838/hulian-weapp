@@ -1,0 +1,37 @@
+/* components/typing-text/index.wxss */
+.x-typing {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44rpx;
+  font-family: var(--font-sans);
+  font-size: var(--font-lg, 32rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.4;
+}
+
+.x-typing-text {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.x-typing-cursor {
+  display: inline-flex;
+  width: 4rpx;
+  height: 32rpx;
+  margin-left: 6rpx;
+  border-radius: 2rpx;
+  background: var(--color-primary, #2f5ce0);
+  animation: x-typing-blink 0.9s step-end infinite;
+}
+
+@keyframes x-typing-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,25 @@
+// components/grid/index.js — 栅格布局容器（源自 Hulian UI Grid）
+Component({
+  options: {
+    virtualHost: true,
+    styleIsolation: 'apply-shared',
+  },
+  properties: {
+    columns: { type: Number, value: 2 },
+    gap: { type: Number, value: 16 },
+    rowGap: { type: Number, value: -1 },
+    colGap: { type: Number, value: -1 },
+    customStyle: { type: String, value: '' },
+  },
+  data: {
+    gridStyle: '',
+  },
+  observers: {
+    'gap, rowGap, customStyle': function (gap, rowGap, customStyle) {
+      const rg = rowGap >= 0 ? rowGap : gap
+      this.setData({
+        gridStyle: `row-gap: ${rg}rpx; ${customStyle || ''}`,
+      })
+    },
+  },
+})

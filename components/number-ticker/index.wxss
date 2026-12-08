@@ -1,0 +1,22 @@
+/* components/number-ticker/index.wxss */
+.x-ticker {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-size: var(--font-2xl, 44rpx);
+  font-weight: var(--font-bold, 700);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.2;
+  letter-spacing: -0.5rpx;
+}
+
+.x-ticker-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.x-ticker-affix {
+  font-size: 28rpx;
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text-secondary, #6e6e73);
+  margin: 0 4rpx;
+}

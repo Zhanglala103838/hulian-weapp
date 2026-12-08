@@ -1,0 +1,43 @@
+<x-popup
+  show="{{ show }}"
+  bare="{{ true }}"
+  position="bottom"
+  round="{{ true }}"
+  z-index="200"
+  custom-style="height: 70%;"
+  overlay="{{ true }}"
+  close-on-click-overlay="{{ true }}"
+  safe-area-inset-bottom="{{ true }}"
+  lock-scroll="{{ true }}"
+  bind:close="onClose"
+>
+  <view class="login-popup-content" catchtouchmove="noop">
+    <view class="login-popup-header">
+      <view class="login-close-btn" catchtap="onClose">
+        <x-icon name="x" size="20px" color="#999" />
+      </view>
+    </view>
+
+    <!-- 去业务化：原 大型项目 版此处为 <brand-logo>，模板改 slot，clone 项目放自己的 logo -->
+    <view class="brand-logo-box">
+      <slot name="logo" />
+    </view>
+
+    <view style="height:32rpx;"></view>
+    <view class="brand-slogan">{{title}}</view>
+    <view wx:if="{{subtitle}}" class="brand-slogan">{{subtitle}}</view>
+
+    <view style="height:110rpx;"></view>
+
+    <button
+      class="getPhoneButton {{isLoading ? 'getPhoneButton--disabled' : ''}}"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onGetPhone"
+      loading="{{isLoading}}"
+      disabled="{{isLoading}}"
+    >手机号一键登录</button>
+
+    <view style="height:48rpx;"></view>
+    <view class="giveup-text" bindtap="onClose">暂不登录</view>
+  </view>
+</x-popup>

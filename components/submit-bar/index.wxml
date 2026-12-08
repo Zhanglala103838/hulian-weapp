@@ -1,0 +1,30 @@
+<view class="x-sbar {{fixed ? 'x-sbar--fixed' : ''}} {{fixed && safeArea ? 'x-sbar--safe' : ''}}">
+  <view wx:if="{{tip}}" class="x-sbar__tip">
+    <text class="x-sbar__tip-text">{{tip}}</text>
+  </view>
+  <view class="x-sbar__main">
+    <view class="x-sbar__left">
+      <slot name="left" />
+    </view>
+    <view class="x-sbar__price-wrap">
+      <text class="x-sbar__label">{{label}}</text>
+      <view class="x-sbar__price u-tabular-nums">
+        <text class="x-sbar__currency">{{currency}}</text>
+        <text class="x-sbar__int">{{intPart}}</text>
+        <text class="x-sbar__dec">{{decPart}}</text>
+      </view>
+      <text wx:if="{{originPrice}}" class="x-sbar__origin u-tabular-nums">{{currency}}{{originPrice}}</text>
+    </view>
+    <view class="x-sbar__btn">
+      <x-button
+        text="{{buttonText}}"
+        variant="solid"
+        tone="primary"
+        round="{{true}}"
+        disabled="{{disabled}}"
+        loading="{{loading}}"
+        bind:tap="onSubmit"
+      />
+    </view>
+  </view>
+</view>

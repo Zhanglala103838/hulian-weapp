@@ -1,0 +1,65 @@
+/* components/marquee/index.wxss — 无缝跑马灯滚动条 */
+:host {
+  display: block;
+}
+
+.mq-root {
+  width: 100%;
+  overflow: hidden;
+  padding: 16rpx 0;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+}
+
+.mq-track {
+  display: flex;
+  width: max-content;
+  animation-name: mq-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.mq-paused {
+  animation-play-state: paused;
+}
+
+.mq-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mq-item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.mq-text {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-medium, 500);
+  padding: 0 18rpx;
+}
+
+.mq-sep {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+@keyframes mq-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-track {
+    animation: none;
+  }
+}

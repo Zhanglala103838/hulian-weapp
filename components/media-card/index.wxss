@@ -1,0 +1,66 @@
+.media-card {
+  position: relative;
+  width: 100%;
+}
+
+.media-card__cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.media-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.media-card__img.is-loaded {
+  opacity: 1;
+}
+
+/* 无封面占位：中性渐变底 + 图标（图标色继承此处的禁用文字色） */
+.media-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-disabled);
+  background-image: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-card) 100%);
+}
+
+/* 右上角标：主色底白字，媒体遮罩层惯用半透明阴影（无对应主题 token） */
+.media-card__badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  max-width: 60%;
+  height: 42rpx;
+  line-height: 42rpx;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  box-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  font-size: var(--font-xs);
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.media-card__badge.is-muted {
+  background-color: rgba(0, 0, 0, 0.45);
+  box-shadow: none;
+}
+
+/* 倒计时叠层：默认左下角 */
+.media-card__countdown {
+  position: absolute;
+  left: var(--space-sm);
+  bottom: var(--space-sm);
+}

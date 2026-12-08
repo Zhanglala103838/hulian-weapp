@@ -1,0 +1,13 @@
+<view
+  class="x-aurora-bg x-aurora-bg--{{variant}} x-aurora-bg--r-{{radius}} {{animated ? 'x-aurora-bg--animated' : ''}}"
+  style="{{customStyle}}"
+>
+  <view class="x-aurora-bg__layer">
+    <view class="x-aurora-bg__blob x-aurora-bg__blob--1" />
+    <view class="x-aurora-bg__blob x-aurora-bg__blob--2" />
+    <view class="x-aurora-bg__blob x-aurora-bg__blob--3" />
+  </view>
+  <view class="x-aurora-bg__content">
+    <slot />
+  </view>
+</view>

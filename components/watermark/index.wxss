@@ -1,0 +1,49 @@
+/* components/watermark/index.wxss — 水印叠加层 */
+:host {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.wm-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.wm-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.wm-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  transform: rotate(-22deg);
+  white-space: nowrap;
+}
+
+.wm-text {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  letter-spacing: 2rpx;
+}
+
+.wm-sub {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  font-variant-numeric: tabular-nums;
+}

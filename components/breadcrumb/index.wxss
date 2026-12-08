@@ -1,0 +1,42 @@
+/* components/breadcrumb/index.wxss — 面包屑导航 */
+.x-bc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-bc-entry {
+  display: inline-flex;
+  align-items: center;
+}
+
+.x-bc-label {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.4;
+}
+
+.x-bc-label--link {
+  color: var(--color-text-secondary, #6e6e73);
+  transition: opacity 150ms ease;
+}
+
+.x-bc-label--link:active {
+  opacity: 0.65;
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-bc-label--current {
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-bc-sep {
+  margin: 0 12rpx;
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-disabled, #aeaeb2);
+  line-height: 1;
+}

@@ -1,0 +1,16 @@
+<view class="breakdown">
+  <block wx:for="{{items}}" wx:key="index" wx:for-item="row">
+    <view class="breakdown__row" wx:if="{{!row.hidden}}">
+      <text class="breakdown__label">{{row.label}}</text>
+      <text class="breakdown__value {{row.highlight ? 'breakdown__value--highlight' : ''}}">{{row.value}}</text>
+    </view>
+  </block>
+
+  <block wx:if="{{total}}">
+    <view class="breakdown__divider"></view>
+    <view class="breakdown__row breakdown__row--total">
+      <text class="breakdown__label">{{total.label}}</text>
+      <text class="breakdown__value breakdown__value--total">{{total.value}}</text>
+    </view>
+  </block>
+</view>

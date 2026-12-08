@@ -1,0 +1,20 @@
+<view class="tv-root">
+  <view
+    wx:for="{{flatNodes}}"
+    wx:key="key"
+    class="tv-row {{activeKey === item.key ? 'tv-row-active' : ''}}"
+    hover-class="tv-row-hover"
+    hover-stay-time="80"
+    style="padding-left: {{24 + item.indentRpx}}rpx;"
+    data-key="{{item.key}}"
+    data-has-children="{{item.hasChildren}}"
+    bindtap="onRowTap"
+  >
+    <view class="tv-caret-wrap">
+      <text wx:if="{{item.hasChildren}}" class="tv-caret">{{item.expanded ? '▾' : '▸'}}</text>
+      <view wx:else class="tv-leaf-dot" />
+    </view>
+    <text class="tv-label">{{item.label}}</text>
+    <text wx:if="{{item.badge}}" class="tv-badge">{{item.badge}}</text>
+  </view>
+</view>

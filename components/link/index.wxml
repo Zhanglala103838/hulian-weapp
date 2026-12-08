@@ -1,0 +1,8 @@
+<view
+  class="x-link x-link--{{tone}} {{underline ? 'x-link--underline' : ''}} {{disabled ? 'x-link--disabled' : ''}}"
+  hover-class="{{disabled ? '' : 'x-link--hover'}}"
+  bindtap="onTap"
+>
+  <text class="x-link-text">{{text}}</text>
+  <text wx:if="{{showArrow}}" class="x-link-arrow">{{openType === 'copy' ? '⧉' : '↗'}}</text>
+</view>

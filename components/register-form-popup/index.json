@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "x-popup": "/components/base-popup/index",
+    "x-icon": "/components/icon/index",
+    "x-datetime-picker": "/components/datetime-picker/index",
+    "x-rule-dialog": "/components/rule-dialog/index"
+  }
+}

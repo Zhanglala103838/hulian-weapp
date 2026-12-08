@@ -1,0 +1,180 @@
+/* styles/themes.wxss — 运行时多主题与暗色模式令牌覆写（支持页面级与任意子树就地作用域） */
+
+/* ===== 亮色模式显式作用域（用于在 .mode-dark 页面内局部嵌套强制亮色卡片） ===== */
+.mode-light {
+  --color-bg: #fafaf9;
+  --color-bg-card: #ffffff;
+  --color-surface-hover: #f2f1ee;
+  --color-track: #ebeae6;
+  --color-bg-subtle: #f2f1ee;
+  --color-bg-mask: rgba(15, 23, 42, 0.42);
+  --color-border: rgba(29, 29, 31, 0.07);
+  --color-border-strong: rgba(29, 29, 31, 0.14);
+  --color-hairline: transparent;
+
+  --color-text: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #86868b;
+  --color-text-disabled: #aeaeb2;
+  --color-text-inverse: #ffffff;
+
+  --color-primary-foreground: #ffffff;
+  --color-success: #16a34a;
+  --color-success-soft: #ecfdf3;
+  --color-success-border: #bbf7d0;
+  --color-success-foreground: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-foreground: #ffffff;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-foreground: #ffffff;
+
+  --shadow-xs: 0 1rpx 4rpx rgba(29, 29, 31, 0.04);
+  --shadow-sm: 0 2rpx 8rpx rgba(29, 29, 31, 0.04);
+  --shadow-md: 0 10rpx 30rpx rgba(29, 29, 31, 0.06);
+}
+
+/* ===== 4 套品牌皮肤（亮色） ===== */
+/* 1. 默认：Apple 暖白 + 克制蓝 */
+.theme-default {
+  --color-primary: #2f5ce0;
+  --color-primary-hover: #254cc2;
+  --color-primary-soft: #eef3fd;
+  --color-primary-border: #c7d7fa;
+  --color-ring: rgba(47, 92, 224, 0.36);
+  --color-bg: #fafaf9;
+  --color-bg-card: #ffffff;
+  --color-bg-subtle: #f2f1ee;
+  --color-track: #ebeae6;
+}
+
+/* 2. 高定香槟金（适合美妆/会员/轻奢品牌） */
+.theme-champagne {
+  --color-primary: #9a7448;
+  --color-primary-hover: #7f5e39;
+  --color-primary-soft: #f7f1e8;
+  --color-primary-border: #e4d4be;
+  --color-ring: rgba(154, 116, 72, 0.34);
+  --color-bg: #faf9f7;
+  --color-bg-card: #ffffff;
+  --color-bg-subtle: #f3efe9;
+  --color-track: #eae4dc;
+}
+
+/* 3. 极简森绿（适合健康/生活服务/出行） */
+.theme-forest {
+  --color-primary: #15803d;
+  --color-primary-hover: #166534;
+  --color-primary-soft: #ecfdf3;
+  --color-primary-border: #bbf7d0;
+  --color-ring: rgba(21, 128, 61, 0.34);
+  --color-bg: #f8faf8;
+  --color-bg-card: #ffffff;
+  --color-bg-subtle: #eef2ee;
+  --color-track: #e4eae4;
+}
+
+/* 4. 暖陶橙（适合本地生活/餐饮/营销活动） */
+.theme-terracotta {
+  --color-primary: #c2410c;
+  --color-primary-hover: #9a3412;
+  --color-primary-soft: #fff3ed;
+  --color-primary-border: #fed7aa;
+  --color-ring: rgba(194, 65, 12, 0.34);
+  --color-bg: #fbf9f7;
+  --color-bg-card: #ffffff;
+  --color-bg-subtle: #f5efeb;
+  --color-track: #ede5df;
+}
+
+/* ===== 暗色模式作用域（可挂页面根容器，也可挂任意局部子树实现同屏明暗对比） ===== */
+.mode-dark {
+  --color-bg: #0c0c0e;
+  --color-bg-card: #161619;
+  --color-surface-hover: #222227;
+  /* 暗色下轨道比卡片更沉，确保浮起药丸始终更亮、更靠近观察者 */
+  --color-track: #09090b;
+  --color-bg-subtle: #202024;
+  --color-bg-mask: rgba(0, 0, 0, 0.68);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  /* 暗色下投影变弱，发丝边框显形以勾勒卡片轮廓 */
+  --color-hairline: rgba(255, 255, 255, 0.12);
+
+  --color-text: #f5f5f7;
+  --color-text-secondary: #a1a1aa;
+  --color-text-tertiary: #71717a;
+  --color-text-disabled: #52525b;
+  --color-text-inverse: #0c0c0e;
+
+  /* 暗色下语义色提亮一档；浅底改为把语义色掺入深色表面，而非提亮 */
+  --color-primary: #6b93ff;
+  --color-primary-hover: #527df5;
+  --color-primary-soft: rgba(107, 147, 255, 0.16);
+  --color-primary-border: rgba(107, 147, 255, 0.34);
+  --color-primary-foreground: #0c0c0e;
+  --color-ring: rgba(107, 147, 255, 0.45);
+
+  --color-success: #4ade80;
+  --color-success-hover: #22c55e;
+  --color-success-soft: rgba(74, 222, 128, 0.16);
+  --color-success-border: rgba(74, 222, 128, 0.34);
+  --color-success-foreground: #052e16;
+
+  --color-warning: #fbbf24;
+  --color-warning-hover: #f59e0b;
+  --color-warning-soft: rgba(251, 191, 36, 0.16);
+  --color-warning-border: rgba(251, 191, 36, 0.34);
+  --color-warning-foreground: #451a03;
+
+  --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
+  --color-danger-soft: rgba(248, 113, 113, 0.16);
+  --color-danger-border: rgba(248, 113, 113, 0.34);
+  --color-danger-foreground: #450a0a;
+
+  /* 暗色下阴影自然减弱，由 hairline 接管层次 */
+  --shadow-xs: 0 1rpx 4rpx rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2rpx 10rpx rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8rpx 28rpx rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 14rpx 44rpx rgba(0, 0, 0, 0.52);
+  --shadow-xl: 0 22rpx 60rpx rgba(0, 0, 0, 0.62);
+  --shadow-2xl: 0 32rpx 84rpx rgba(0, 0, 0, 0.72);
+
+  /* Vant Weapp 底层组件暗色令牌映射（cell / field / picker / button 等自动暗色） */
+  --cell-background-color: #161619;
+  --cell-text-color: #f5f5f7;
+  --cell-value-color: #a1a1aa;
+  --cell-border-color: rgba(255, 255, 255, 0.09);
+  --cell-active-color: #222227;
+  --cell-label-color: #71717a;
+  --field-input-text-color: #f5f5f7;
+  --field-placeholder-text-color: #71717a;
+  --picker-background-color: #161619;
+  --picker-option-text-color: #f5f5f7;
+}
+
+/* 4 套皮肤 × 暗色模式专属强调色适配 */
+.theme-champagne.mode-dark {
+  --color-primary: #d4b082;
+  --color-primary-hover: #c39a68;
+  --color-primary-soft: rgba(212, 176, 130, 0.16);
+  --color-primary-border: rgba(212, 176, 130, 0.34);
+}
+
+.theme-forest.mode-dark {
+  --color-primary: #4ade80;
+  --color-primary-hover: #22c55e;
+  --color-primary-soft: rgba(74, 222, 128, 0.16);
+  --color-primary-border: rgba(74, 222, 128, 0.34);
+}
+
+.theme-terracotta.mode-dark {
+  --color-primary: #fb923c;
+  --color-primary-hover: #f97316;
+  --color-primary-soft: rgba(251, 146, 60, 0.16);
+  --color-primary-border: rgba(251, 146, 60, 0.34);
+}

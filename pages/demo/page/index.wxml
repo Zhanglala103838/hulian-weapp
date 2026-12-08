@@ -1,0 +1,104 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '页面级'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">页面级</view>
+    <view class="demo-header-sub">顶部导航 / 页面容器 / 底部操作栏 / 工作台顶栏 / 页面脚手架</view>
+  </view>
+
+  <!-- 1. fixed-bottom-btn -->
+  <view wx:if="{{!focusComp || focusComp === 'fixed-bottom-btn'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">fixed-bottom-btn</view>
+      <view class="demo-card-desc">底部固定按钮，支持协议勾选与全面屏安全区</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">底部栏预览</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="toggleBottomBar">{{showBottomBar ? '隐藏' : '显示'}}底部操作栏</button>
+          <view class="demo-note mt-sm">开启后常驻页面底部，支持先勾选协议再点击主按钮。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. role-nav-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'role-nav-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">role-nav-bar</view>
+      <view class="demo-card-desc">角色工作台顶栏，支持端名、昵称与右侧扩展插槽</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">完整工作台顶栏</view>
+        <x-role-nav-bar title="管理工作台" nickname="{{roleNavName}}" show-right>
+          <x-icon slot="right" name="setting-o" size="22px" color="var(--color-text-secondary)" />
+          <view slot="extra" class="demo-note">扩展插槽区域：可放子标签或统计条</view>
+        </x-role-nav-bar>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. nav-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'nav-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">nav-bar</view>
+      <view class="demo-card-desc">自定义顶部导航栏，支持返回、回首页与滚动紧凑态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">实时效果</view>
+        <view class="v-box">
+          <view class="demo-note">当前页面顶部即为自定义导航栏，支持自动适配状态栏与胶囊高度，向上滚动可切换紧凑态。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. page-container -->
+  <view wx:if="{{!focusComp || focusComp === 'page-container'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">page-container</view>
+      <view class="demo-card-desc">页面级沉浸式滚动容器，与自定义导航栏配套使用</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">脚手架整页体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openScaffold">打开完整页面示例</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. custom-tab-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'custom-tab-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">custom-tab-bar</view>
+      <view class="demo-card-desc">自定义底部标签栏，支持平滑滑块与安全区避让</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">全局底栏说明</view>
+        <view class="v-box">
+          <view class="demo-note">可在首页、组件、区块、我的四个主标签页底部直接体验自定义标签栏的选中滑块过渡。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮层实例区 -->
+  <x-fixed-bottom-btn
+    wx:if="{{showBottomBar}}"
+    text="底部按钮（含安全区）"
+    agreementText="我已阅读并同意"
+    agreementLinks="{{['《用户协议》']}}"
+    isAgreed="{{agreed}}"
+    bind:click="onBottomBtnTap"
+    bind:agree-change="onAgreeChange"
+  />
+</view>
+
+</view>

@@ -1,0 +1,37 @@
+<view class="x-plan">
+  <view
+    class="x-plan-head {{collapsible ? 'u-pressable' : ''}}"
+    hover-class="{{collapsible ? 'u-pressable--active' : ''}}"
+    bindtap="onToggle"
+  >
+    <view class="x-plan-head-left">
+      <text class="x-plan-title">{{title}}</text>
+      <text class="x-plan-progress u-tabular-nums">{{doneCount}}/{{totalCount}}</text>
+    </view>
+    <text wx:if="{{collapsible}}" class="x-plan-arrow {{open ? 'x-plan-arrow--open' : ''}}">›</text>
+  </view>
+
+  <view wx:if="{{open}}" class="x-plan-list">
+    <view
+      wx:for="{{steps}}"
+      wx:key="id"
+      class="x-plan-item"
+      data-index="{{index}}"
+      bindtap="onStepTap"
+    >
+      <view class="x-plan-rail">
+        <view class="x-plan-node x-plan-node--{{item.status || 'pending'}}">
+          <text wx:if="{{item.status === 'done'}}">✓</text>
+          <text wx:elif="{{item.status === 'failed'}}">×</text>
+          <view wx:elif="{{item.status === 'running'}}" class="x-plan-node-pulse"></view>
+        </view>
+        <view wx:if="{{index < steps.length - 1}}" class="x-plan-line"></view>
+      </view>
+
+      <view class="x-plan-content">
+        <text class="x-plan-label x-plan-label--{{item.status || 'pending'}}">{{item.label}}</text>
+        <text wx:if="{{item.detail}}" class="x-plan-detail">{{item.detail}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+#!/bin/sh
+# hulian-weapp · pre-commit 硬门禁
+# 防污染守卫 + ESLint + 单测，任一失败即拒绝提交——把"记得跑一下"变成真门禁。
+# 挂载方式：npm 的 prepare 脚本执行 `git config core.hooksPath .githooks`，
+# 因此 clone → npm install 后本钩子自动生效，工程纪律随模板一并传给下游项目。
+# 临时跳过（不推荐）：git commit --no-verify
+set -e
+
+echo "[pre-commit] npm run check（防污染守卫）"
+npm run check
+echo "[pre-commit] npm run lint"
+npm run lint
+echo "[pre-commit] npm test"
+npm test
+echo "[pre-commit] ✓ 三检通过"

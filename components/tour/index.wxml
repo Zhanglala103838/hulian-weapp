@@ -1,0 +1,33 @@
+<view wx:if="{{rendered}}" class="tr-root {{shown ? 'is-shown' : ''}}" catchtouchmove="noop">
+  <view class="tr-mask"></view>
+  <view wx:if="{{activeStep}}" class="tr-card">
+    <view class="tr-top">
+      <view wx:if="{{activeStep.badge}}" class="tr-badge">{{activeStep.badge}}</view>
+      <view wx:else class="tr-badge">STEP {{activeIndex + 1}} / {{total}}</view>
+      <view class="tr-skip" hover-class="tr-skip--hover" bindtap="onSkip">跳过</view>
+    </view>
+    <view class="tr-title">{{activeStep.title}}</view>
+    <view wx:if="{{activeStep.description}}" class="tr-desc">{{activeStep.description}}</view>
+    <view class="tr-dots">
+      <view
+        wx:for="{{steps}}"
+        wx:key="index"
+        class="tr-dot {{index === activeIndex ? 'is-active' : ''}}"
+      ></view>
+    </view>
+    <view class="tr-footer">
+      <view
+        wx:if="{{activeIndex > 0}}"
+        class="tr-btn tr-btn-ghost"
+        hover-class="tr-btn--hover"
+        bindtap="onPrev"
+      >
+        上一步
+      </view>
+      <view class="tr-spacer"></view>
+      <view class="tr-btn tr-btn-primary" hover-class="tr-btn--hover" bindtap="onNext">
+        {{isLast ? '完成体验' : '下一步'}}
+      </view>
+    </view>
+  </view>
+</view>

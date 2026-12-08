@@ -1,0 +1,23 @@
+<view class="x-otp {{disabled ? 'is-disabled' : ''}}" bindtap="onTapBox">
+  <input
+    class="x-otp__hidden"
+    type="{{type}}"
+    value="{{innerValue}}"
+    maxlength="{{length}}"
+    focus="{{focused}}"
+    disabled="{{disabled}}"
+    bindinput="onInput"
+    bindfocus="onFocus"
+    bindblur="onBlur"
+  />
+  <view class="x-otp__cells">
+    <view
+      wx:for="{{cells}}"
+      wx:key="index"
+      class="x-otp__cell {{item.active ? 'is-active' : ''}} {{item.filled ? 'is-filled' : ''}}"
+    >
+      <text wx:if="{{item.filled}}" class="x-otp__char">{{item.display}}</text>
+      <view wx:elif="{{item.showCursor}}" class="x-otp__cursor"></view>
+    </view>
+  </view>
+</view>

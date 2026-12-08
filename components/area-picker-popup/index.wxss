@@ -1,0 +1,41 @@
+/* components/area-picker-popup/index.wxss
+   注意：使用 <root-portal>，所有 var(--xxx, fallback) 必须带字面量 fallback */
+.area-picker-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+}
+
+.area-picker-cancel {
+  font-size: 28rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  padding: 8rpx 16rpx;
+}
+
+.area-picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+}
+
+.area-picker-confirm {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-primary, #2f5ce0);
+  padding: 8rpx 16rpx;
+}
+
+.area-picker-view {
+  height: 480rpx;
+}
+
+.area-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--color-text, #1d1d1f);
+}

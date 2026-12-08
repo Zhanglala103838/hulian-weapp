@@ -1,0 +1,34 @@
+<view class="x-pg">
+  <view class="x-pg-controls">
+    <view
+      class="x-pg-btn {{safeCurrent <= 1 ? 'x-pg-btn--disabled' : ''}}"
+      hover-class="{{safeCurrent <= 1 ? '' : 'x-pg-btn--hover'}}"
+      bindtap="onPrev"
+    >‹</view>
+
+    <view wx:if="{{simple}}" class="x-pg-simple u-tabular-nums">
+      <text class="x-pg-simple-cur">{{safeCurrent}}</text>
+      <text class="x-pg-simple-sep">/</text>
+      <text class="x-pg-simple-total">{{totalPages}}</text>
+    </view>
+
+    <view wx:else class="x-pg-pages u-tabular-nums">
+      <view
+        wx:for="{{pages}}"
+        wx:key="key"
+        class="x-pg-num {{item.type === 'ellipsis' ? 'x-pg-num--ellipsis' : ''}} {{item.value === safeCurrent ? 'x-pg-num--active' : ''}}"
+        hover-class="{{item.type === 'page' && item.value !== safeCurrent ? 'x-pg-btn--hover' : ''}}"
+        data-page="{{item.value}}"
+        bindtap="onPageTap"
+      >{{item.label}}</view>
+    </view>
+
+    <view
+      class="x-pg-btn {{safeCurrent >= totalPages ? 'x-pg-btn--disabled' : ''}}"
+      hover-class="{{safeCurrent >= totalPages ? '' : 'x-pg-btn--hover'}}"
+      bindtap="onNext"
+    >›</view>
+  </view>
+
+  <text wx:if="{{showTotal}}" class="x-pg-total u-tabular-nums">共 {{total}} 条</text>
+</view>

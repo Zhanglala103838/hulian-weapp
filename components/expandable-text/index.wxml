@@ -1,0 +1,19 @@
+<view class="x-expandable" style="{{customStyle}}">
+  <view
+    class="x-expandable-body {{!expanded ? 'x-expandable-body--clamp' : ''}}"
+    style="{{!expanded ? '-webkit-line-clamp:' + lines + ';' : ''}}"
+  >
+    <text user-select="{{true}}">{{text}}</text>
+  </view>
+  <view wx:if="{{needToggle}}" class="x-expandable-action" hover-class="u-pressable--active" bindtap="onToggle">
+    <text class="x-expandable-btn">{{expanded ? collapseText : expandText}}</text>
+  </view>
+  <view class="x-expandable-measure" aria-hidden="true">
+    <view class="x-expandable-measure-clamp x-expandable-body--clamp" style="-webkit-line-clamp:{{lines}};">
+      <text>{{text}}</text>
+    </view>
+    <view class="x-expandable-measure-full">
+      <text>{{text}}</text>
+    </view>
+  </view>
+</view>

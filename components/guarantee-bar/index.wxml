@@ -1,0 +1,6 @@
+<view class="guarantee-bar">
+  <view class="guarantee-bar__item" wx:for="{{items}}" wx:key="index">
+    <x-icon name="checked" color="{{iconColor}}" />
+    <text class="guarantee-bar__text">{{item.text}}</text>
+  </view>
+</view>

@@ -1,0 +1,320 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="主题与设计 Token" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page theme-stage">
+  <view class="demo-header">
+    <view class="demo-header-title">主题与设计 Token</view>
+    <view class="demo-header-sub">原始、语义、预设三层架构、10 大视觉与交互维度全量沉淀</view>
+  </view>
+
+  <!-- 顶部全局控制舱：4 套品牌色 + 亮/暗双模式实时切换 -->
+  <view class="card tk-control-card">
+    <view class="flex-between">
+      <text class="tk-ctrl-label">色彩模式</text>
+      <view style="width: 280rpx;">
+        <x-segmented-tabs tabs="{{modeTabs}}" active="{{colorMode}}" bind:change="onModeChange" />
+      </view>
+    </view>
+    <view class="tk-ctrl-label mt-md">品牌皮肤（全站联动持久化）</view>
+    <view class="mt-sm">
+      <x-chip-bar items="{{themes}}" active="{{theme}}" bind:change="onThemeChange" />
+    </view>
+  </view>
+
+  <!-- 10 大维度分段导览 -->
+  <view class="tk-nav-bar mt-lg">
+    <x-chip-bar items="{{sections}}" active="{{activeSection}}" bind:change="onSectionChange" />
+  </view>
+
+  <!-- ===== 01. 总览 ===== -->
+  <block wx:if="{{activeSection === 'overview'}}">
+    <x-section-header title="三层 Token 架构" subtitle="改下层影响上层，组件只消费语义层" />
+    <view class="tk-stack">
+      <view wx:for="{{layers}}" wx:key="num" class="card tk-layer-card">
+        <view class="flex-between">
+          <view class="flex-align" style="gap: 14rpx;">
+            <text class="tk-layer-num font-mono">{{item.num}}</text>
+            <text class="tk-layer-title">{{item.title}}</text>
+          </view>
+          <text class="tk-layer-file font-mono">{{item.file}}</text>
+        </view>
+        <view class="tk-layer-desc">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="mt-xl">
+      <x-section-header title="全库组件换肤实测" subtitle="实时校验 100% var(--token) 覆盖" />
+      <view class="card">
+        <x-search-bar placeholder="当前：{{theme}}，{{colorMode}}" readonly="{{true}}" bind:tap="onSearchTap" />
+        <view class="tag-row mt-md">
+          <x-tag text="主色浅底" tone="primary" variant="soft" />
+          <x-tag text="主色实心" tone="primary" variant="solid" />
+          <x-tag text="主色描边" tone="primary" variant="outline" />
+          <x-tag text="成功" tone="success" />
+          <x-tag text="警告" tone="warning" />
+          <x-tag text="危险" tone="danger" />
+        </view>
+        <view class="mt-md">
+          <x-protocol-agree-row checked="{{agreed}}" protocols="{{protocols}}" bind:change="onAgreeChange" />
+        </view>
+      </view>
+      <view class="mt-md">
+        <x-stats-panel items="{{stats}}" />
+      </view>
+      <view class="card mt-md" style="padding: 16rpx;">
+        <x-calendar markedDates="{{markedDates}}" />
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 02. 颜色 ===== -->
+  <block wx:elif="{{activeSection === 'color'}}">
+    <x-section-header title="界面与表面阶梯" subtitle="track 恒比卡片沉一档，hairline 暗色显形" />
+    <view class="card tk-swatch-grid">
+      <view wx:for="{{surfaceTokens}}" wx:key="token" class="tk-swatch-item">
+        <view class="tk-swatch-box {{item.cls}}"></view>
+        <view class="tk-swatch-name">{{item.name}}</view>
+        <view class="tk-swatch-token font-mono">{{item.token}}</view>
+      </view>
+    </view>
+
+    <view class="mt-lg">
+      <x-section-header title="状态色三形态规范" subtitle="solid 配 foreground，soft/outline 配主色防白底白字" />
+      <view class="card tk-status-list">
+        <view wx:for="{{statusTones}}" wx:key="tone" class="tk-status-row">
+          <text class="tk-status-label">{{item.label}}</text>
+          <view class="tk-status-pills">
+            <x-tag text="Solid" tone="{{item.tone}}" variant="solid" size="sm" />
+            <x-tag text="Soft" tone="{{item.tone}}" variant="soft" size="sm" />
+            <x-tag text="Outline" tone="{{item.tone}}" variant="outline" size="sm" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="mt-lg">
+      <x-section-header title="图表 5 色板" subtitle="--color-chart-1 ~ 5" />
+      <view class="card tk-chart-row">
+        <view wx:for="{{chartTokens}}" wx:key="idx" class="tk-chart-item">
+          <view class="tk-chart-dot tk-chart-dot--{{item.idx}}"></view>
+          <text class="tk-chart-code font-mono">chart-{{item.idx}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 03. 暗色模式 ===== -->
+  <block wx:elif="{{activeSection === 'dark'}}">
+    <x-section-header title="就地子树作用域" subtitle=".mode-light / .mode-dark 任意嵌套" />
+    <view class="tk-dual-grid">
+      <!-- 左侧强制亮色 -->
+      <view class="tk-scope-card mode-light theme-{{theme}}">
+        <view class="tk-scope-badge">Light</view>
+        <view class="tk-scope-title">卡片标题</view>
+        <view class="tk-scope-desc">次要描述文字自动读取 --color-text-secondary。</view>
+        <view class="tk-scope-track">
+          <view class="tk-scope-pill is-on">活跃</view>
+          <view class="tk-scope-pill">默认</view>
+        </view>
+        <view class="tk-scope-btns">
+          <view class="tk-scope-btn-pri">主按钮</view>
+          <view class="tk-scope-btn-sec">次按钮</view>
+        </view>
+      </view>
+
+      <!-- 右侧强制暗色 -->
+      <view class="tk-scope-card theme-{{theme}} mode-dark">
+        <view class="tk-scope-badge">Dark</view>
+        <view class="tk-scope-title">卡片标题</view>
+        <view class="tk-scope-desc">暗色下浅底由主色掺入深色表面，发丝边框显形。</view>
+        <view class="tk-scope-track">
+          <view class="tk-scope-pill is-on">活跃</view>
+          <view class="tk-scope-pill">默认</view>
+        </view>
+        <view class="tk-scope-btns">
+          <view class="tk-scope-btn-pri">主按钮</view>
+          <view class="tk-scope-btn-sec">次按钮</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card mt-lg">
+      <view class="tk-rule-title">暗色模式核心守则</view>
+      <view class="tk-rule-item">1. 轨道底 `--color-track` 恒比卡片表面沉一档，保证浮起药丸在亮暗两态都更靠近观察者。</view>
+      <view class="tk-rule-item">2. 浅底 `--color-*-soft` 暗色下不是提亮，而是将提亮后的语义色按 16% 掺入深色表面。</view>
+      <view class="tk-rule-item">3. 暗色下阴影减弱，由 `--color-hairline` 显形勾勒浮卡边界。</view>
+    </view>
+  </block>
+
+  <!-- ===== 04. 排版 ===== -->
+  <block wx:elif="{{activeSection === 'typography'}}">
+    <x-section-header title="8 档字号阶梯" subtitle="750rpx 设计稿基准，真实尺寸渲染" />
+    <view class="card tk-typo-list">
+      <view wx:for="{{fontSizes}}" wx:key="token" class="tk-typo-row">
+        <view class="tk-typo-sample" style="font-size: {{item.size}};">颜值与好用 Aa</view>
+        <view class="tk-typo-meta font-mono">{{item.token}}，{{item.size}}</view>
+      </view>
+    </view>
+
+    <view class="mt-lg">
+      <x-section-header title="4 档字重与等宽数字" subtitle="金额 / 积分 / 倒计时必须加 .u-tabular-nums" />
+      <view class="card tk-typo-list">
+        <view wx:for="{{fontWeights}}" wx:key="weight" class="flex-between tk-weight-row">
+          <text style="font-size: 28rpx; font-weight: {{item.weight}}; color: var(--color-text);">设计系统 Aa 123</text>
+          <text class="tk-typo-meta font-mono">{{item.label}}，{{item.weight}}</text>
+        </view>
+        <view class="tk-mono-box mt-md">
+          <view class="font-mono u-tabular-nums" style="font-size: 26rpx; color: var(--color-text);">¥ 12,480.00 00:59:42</view>
+          <view class="tk-typo-meta mt-xs">--font-mono + .u-tabular-nums 防止数字跳动</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 05. 间距 ===== -->
+  <block wx:elif="{{activeSection === 'spacing'}}">
+    <x-section-header title="8rpx 基准间距阶梯" subtitle="等价 Web 4px 基准，所有内外边距取其倍数" />
+    <view class="card tk-space-list">
+      <view wx:for="{{spacings}}" wx:key="token" class="tk-space-row">
+        <text class="tk-space-token font-mono">{{item.token}}</text>
+        <view class="tk-space-bar-wrap">
+          <view class="tk-space-bar" style="width: {{item.rpx}};"></view>
+        </view>
+        <text class="tk-space-val font-mono u-tabular-nums">{{item.rpx}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 06. 断点（终端视口） ===== -->
+  <block wx:elif="{{activeSection === 'breakpoints'}}">
+    <x-section-header title="小程序终端视口档位" subtitle="实时读取 screenWidth 并高亮当前命中档位" />
+    <view class="card">
+      <view class="flex-between">
+        <text class="tk-bp-now-label">当前设备视口宽度</text>
+        <text class="tk-bp-now-val font-mono u-tabular-nums">{{screenWidth || 375}} px</text>
+      </view>
+      <view class="tk-bp-list mt-md">
+        <view
+          wx:for="{{breakpoints}}"
+          wx:key="key"
+          class="tk-bp-row {{activeBreakpoint === item.key ? 'is-hit' : ''}}"
+        >
+          <view class="flex-align" style="gap: 12rpx;">
+            <text class="tk-bp-key font-mono">{{item.key}}</text>
+            <text class="tk-bp-device">{{item.device}}</text>
+          </view>
+          <text class="tk-bp-range font-mono u-tabular-nums">{{item.range}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 07. 圆角 ===== -->
+  <block wx:elif="{{activeSection === 'radius'}}">
+    <x-section-header title="两档圆角角色（同心法则）" subtitle="控件比容器收一档，嵌套时不出现尖锐割裂" />
+    <view class="card tk-concentric-demo">
+      <view class="tk-concentric-outer">
+        <view class="tk-concentric-label font-mono">容器 --radius-container (28rpx)</view>
+        <view class="tk-concentric-inner">
+          <text class="font-mono">控件 --radius-control (20rpx)</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="mt-lg">
+      <x-section-header title="7 档完整曲率阶梯" subtitle="按真实曲率绘制" />
+      <view class="card tk-radius-grid">
+        <view wx:for="{{radii}}" wx:key="token" class="tk-radius-item">
+          <view class="tk-radius-box" style="border-radius: {{item.val}};"></view>
+          <view class="tk-swatch-name font-mono">{{item.label}}</view>
+          <view class="tk-swatch-token font-mono">{{item.val}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 08. 阴影 ===== -->
+  <block wx:elif="{{activeSection === 'shadows'}}">
+    <x-section-header title="6 档层级投影阶梯" subtitle="离页面越远投影越大；暗色模式下自动收敛" />
+    <view class="tk-shadow-grid">
+      <view wx:for="{{shadows}}" wx:key="level" class="tk-shadow-card tk-shadow--{{item.level}}">
+        <view class="tk-shadow-name font-mono">shadow-{{item.level}}</view>
+        <view class="tk-shadow-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 09. 动效 ===== -->
+  <block wx:elif="{{activeSection === 'motion'}}">
+    <x-section-header title="先问：该不该动" subtitle="按每日触发频次决定，高频动作克制或去动画" />
+    <view class="card tk-freq-list">
+      <view wx:for="{{motionFreqs}}" wx:key="freq" class="tk-freq-row">
+        <view>
+          <view class="tk-freq-title">{{item.freq}}</view>
+          <view class="tk-freq-scene">{{item.scene}}</view>
+        </view>
+        <x-tag text="{{item.verdict}}" tone="{{item.tone}}" size="sm" />
+      </view>
+    </view>
+
+    <view class="mt-lg">
+      <x-section-header title="3 条核心缓动曲线" subtitle="点击播放比较真实起步与刹车手感" actionText="{{motionPlaying ? '复位' : '播放对比'}}" showArrow="{{false}}" bind:action="toggleMotionDemo" />
+      <view class="card tk-curve-list">
+        <view wx:for="{{motionCurves}}" wx:key="key" class="tk-curve-item">
+          <view class="flex-between">
+            <text class="tk-curve-name">{{item.name}}</text>
+            <text class="tk-swatch-token font-mono">{{item.bezier}}</text>
+          </view>
+          <view class="tk-curve-track">
+            <view class="tk-curve-ball tk-curve-ball--{{item.key}} {{motionPlaying ? 'is-end' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="mt-lg">
+      <x-section-header title="时长阶梯与按压反馈" subtitle="普通控件按压缩至 0.97，大卡片 0.99" />
+      <view class="card">
+        <view class="tk-dur-grid">
+          <view wx:for="{{motionDurations}}" wx:key="key" class="tk-dur-item">
+            <view class="tk-dur-ms font-mono u-tabular-nums">{{item.ms}}</view>
+            <view class="tk-dur-key font-mono">{{item.key}}</view>
+            <view class="tk-dur-desc">{{item.desc}}</view>
+          </view>
+        </view>
+        <view class="tk-press-row mt-lg">
+          <view class="tk-press-btn u-pressable" hover-class="u-pressable--active" hover-stay-time="60">
+            按住体验 0.97 控件缩放
+          </view>
+          <view class="tk-press-card u-pressable-card" hover-class="u-pressable-card--active" hover-stay-time="60">
+            按住体验 0.99 卡片微沉
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 10. 交互反馈（光标的小程序映射） ===== -->
+  <block wx:else>
+    <x-section-header title="触控可供性规范" subtitle="将 Web 光标语义映射为小程序触感与状态反馈" />
+    <view class="tk-afford-grid">
+      <view
+        wx:for="{{affordances}}"
+        wx:key="web"
+        class="card tk-afford-card {{item.cls}}"
+        hover-class="{{item.hoverClass}}"
+        data-haptic="{{item.haptic}}"
+        data-label="{{item.label}}"
+        bindtap="onAffordTap"
+      >
+        <view class="flex-between">
+          <x-icon name="{{item.icon}}" size="34rpx" color="{{themePrimary}}" />
+          <text class="tk-swatch-token font-mono">{{item.web}}</text>
+        </view>
+        <view class="tk-afford-title">{{item.label}}</view>
+        <view class="tk-afford-desc">{{item.mp}}</view>
+      </view>
+    </view>
+  </block>
+</view>
+
+</view>

@@ -1,0 +1,461 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{pageTitle}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" bind:ready="onNavReady" />
+<view class="demo-page sp-page">
+
+  <!-- ==================== 1. AI 智能副驾驶工作台 ==================== -->
+  <block wx:if="{{sceneId === 'ai-copilot-page'}}">
+    <view class="sp-sticky-bar sp-top-bar" style="top: {{navHeight}}px;">
+      <x-status-dot status="online" label="Copilot Pro / 128K" pulse="{{true}}" />
+      <x-button text="历史会话" variant="soft" tone="neutral" size="sm" bind:tap="openThreadDrawer" />
+    </view>
+
+    <view class="sp-stack">
+      <x-conversation height="620rpx" scrollTrigger="{{aiScrollTrigger}}">
+        <block wx:for="{{aiMessages}}" wx:key="id">
+          <x-chat-message
+            role="{{item.role || 'assistant'}}"
+            name="{{item.name || ''}}"
+            time="{{item.time || ''}}"
+            content="{{item.content || ''}}"
+            status="{{item.status || 'done'}}"
+          />
+        </block>
+        <x-chat-message wx:if="{{aiSending}}" role="assistant" name="Copilot" streaming="{{false}}">
+          <x-typing-dots label="正在检索并推理..." size="md" tone="primary" />
+        </x-chat-message>
+      </x-conversation>
+
+      <x-thinking-block
+        title="推理过程，耗时 2.4s"
+        content="1. 查询近 7 日订单漏斗表与用户分群标签。\n2. 识别晚间 20:00–22:00 拼团场景转化率显著高于均值。\n3. 结合库存水位生成满减券推送窗口建议。"
+        duration="{{2.4}}"
+      />
+
+      <x-tool-call
+        name="query_growth_funnel"
+        status="success"
+        duration="218ms"
+        inputSummary='{"days":7,"segment":"active_members"}'
+        outputSummary='{"cvr":"+3.4%","bestWindow":"20:00-22:00"}'
+      />
+
+      <x-message-actions copyText="建议将定向满减券推送提前至 19:45 以承接晚间峰值。" liked="{{aiLiked}}" bind:feedback="onAiFeedback" />
+
+      <x-prompt-suggestions items="{{aiSuggestions}}" layout="wrap" bind:select="onAiSuggestion" />
+    </view>
+
+    <view class="sp-fixed-bottom">
+      <x-prompt-input
+        value="{{aiInput}}"
+        sending="{{aiSending}}"
+        placeholder="向 Copilot 提问业务数据、代码或发版计划..."
+        bind:input="onAiInput"
+        bind:send="onAiSend"
+      />
+    </view>
+
+    <x-drawer visible="{{threadDrawer}}" placement="bottom" title="历史会话记录" bind:close="closeThreadDrawer">
+      <view class="sp-drawer-pad">
+        <x-thread-list items="{{threads}}" activeId="{{activeThreadId}}" bind:select="onThreadSelect" bind:archive="onThreadArchive" bind:delete="onThreadDelete" />
+      </view>
+    </x-drawer>
+  </block>
+
+  <!-- ==================== 2. Agent 自主任务与审批中心 ==================== -->
+  <block wx:elif="{{sceneId === 'agent-workspace-page'}}">
+    <view wx:if="{{confirmStatus === 'pending'}}" class="sp-sticky-bar" style="top: {{navHeight}}px;">
+      <x-alert title="1 项高风险动作待人工确认" description="Agent 已完成归因与人群圈选，可随时在底部审批执行。" tone="warning" />
+    </view>
+    <view class="sp-stack">
+      <x-agent-plan title="大促晚间增长自动化编排" steps="{{agentSteps}}" />
+
+      <x-confirm-card
+        title="批量派发满 199 减 30 定向券"
+        description="执行后将通过服务通知触达华东大区近 7 日活跃会员，预计拉动成交 ¥18.6W。"
+        fields="{{confirmFields}}"
+        status="{{confirmStatus}}"
+        bind:confirm="onConfirmApprove"
+        bind:cancel="onConfirmReject"
+      />
+
+      <x-task-runner
+        title="后台任务：构建实时人群特征索引"
+        status="{{taskStatus}}"
+        progress="{{taskProgress}}"
+        logs="{{taskLogs}}"
+        cancellable="{{true}}"
+        bind:cancel="onTaskCancel"
+      />
+
+      <x-section-header title="产出工件与参考来源" subtitle="可追溯数据依据" />
+      <x-artifact-card title="audience_segment_w49.sql" type="code" subtitle="PostgreSQL、54 行、已校验" badge="SQL" bind:open="onArtifactTap" />
+      <x-artifact-card title="W49 晚间转化归因报告.md" type="doc" subtitle="Markdown / 1,680 字" badge="报告" bind:open="onArtifactTap" />
+      <x-citation items="{{citations}}" />
+
+      <x-dossier-card
+        title="自动化编排审计案卷"
+        tag="审批留痕"
+        summary="全链路共调用 3 个只读查询工具与 1 个待审批写操作，符合生产最小权限规范。"
+        metrics="{{dossierMetrics}}"
+        items="{{dossierItems}}"
+      />
+    </view>
+
+    <view wx:if="{{confirmStatus === 'pending'}}" class="sp-fixed-bottom">
+      <x-button-group connected="{{false}}">
+        <x-button text="拒绝动作" variant="outline" tone="danger" bind:tap="onConfirmReject" />
+        <x-button text="批准线上执行" variant="solid" tone="primary" bind:tap="onConfirmApprove" />
+      </x-button-group>
+    </view>
+  </block>
+
+  <!-- ==================== 3. 经营数据驾驶舱 ==================== -->
+  <block wx:elif="{{sceneId === 'analytics-dashboard-page'}}">
+    <view class="sp-sticky-bar" style="top: {{navHeight}}px;">
+      <x-segmented-tabs tabs="{{dashRangeTabs}}" active="{{dashRange}}" bind:change="onDashRangeChange" />
+    </view>
+    <view class="sp-stack">
+
+      <x-card title="实时成交脉冲" subtitle="{{dashRange === '7d' ? '近 7 日趋势' : '近 30 日趋势'}}">
+        <view class="sp-kpi-head">
+          <view>
+            <view class="sp-kpi-sub">累计成交总额 (GMV)</view>
+            <view class="sp-kpi-num">
+              <x-number-ticker value="{{dashGmv}}" prefix="¥" decimals="{{0}}" />
+            </view>
+          </view>
+          <x-status-dot status="online" label="实时流" pulse="{{true}}" />
+        </view>
+        <view class="mt-md">
+          <x-sparkline values="{{dashSpark}}" height="{{80}}" tone="primary" showBaseline="{{true}}" />
+        </view>
+      </x-card>
+
+      <x-grid columns="{{2}}" gap="{{16}}">
+        <x-metric-card label="日活用户" value="{{dashRange === '7d' ? '42.8K' : '186.4K'}}" trend="up" delta="+6.2%" caption="环比上期" />
+        <x-metric-card label="支付成功率" value="98.7%" trend="up" delta="+0.4%" caption="近 24 小时" />
+        <x-metric-card label="复购客单价" value="¥289" trend="up" delta="+4.1%" caption="会员拉升" />
+        <x-metric-card label="退款率" value="1.2%" trend="down" delta="-0.3%" caption="持续收敛" />
+      </x-grid>
+
+      <x-card title="经营健康度评分" subtitle="转化、留存、履约加权模型">
+        <view class="sp-score-row">
+          <x-score-ring score="{{91}}" max="{{100}}" label="卓越" size="{{152}}" tone="primary" />
+          <view class="sp-score-side">
+            <x-meter value="{{88}}" max="{{100}}" label="会员留存" showValue="{{true}}" tone="success" />
+            <view class="mt-sm"><x-meter value="{{76}}" max="{{100}}" label="核销进度" showValue="{{true}}" tone="primary" /></view>
+            <view class="mt-sm"><x-meter value="{{94}}" max="{{100}}" label="履约准时" showValue="{{true}}" tone="success" /></view>
+          </view>
+        </view>
+      </x-card>
+
+      <x-card title="核心转化漏斗" subtitle="曝光 → 浏览 → 加购 → 支付">
+        <x-funnel-chart items="{{funnelItems}}" />
+      </x-card>
+
+      <x-card title="近 8 周订单热力分布" subtitle="56 天活跃密度矩阵">
+        <x-heatmap-grid cells="{{heatmapCells}}" columns="{{14}}" label="近 56 天" />
+      </x-card>
+
+      <x-descriptions title="数据口径说明" items="{{dashMeta}}" columns="{{2}}" bordered="{{true}}" />
+    </view>
+  </block>
+
+  <!-- ==================== 4. 多步骤申请向导页 ==================== -->
+  <block wx:elif="{{sceneId === 'multi-step-wizard-page'}}">
+    <view class="sp-sticky-bar" style="top: {{navHeight}}px;">
+      <x-card>
+        <x-steps items="{{wizardSteps}}" current="{{wizardStep}}" />
+      </x-card>
+    </view>
+    <view class="sp-stack">
+      <block wx:if="{{wizardStep === 0}}">
+        <x-card title="第一步：基础资料" subtitle="填写企业与负责人信息">
+          <view class="sp-stack">
+            <x-input-field label="团队/项目名称" required="{{true}}" value="{{wizName}}" placeholder="例如：星辰零售事业部" clearable="{{true}}" bind:input="onWizNameInput" />
+            <x-select-field label="所属行业" options="{{wizIndustries}}" value="{{wizIndustry}}" placeholder="请选择行业" bind:change="onWizIndustryChange" />
+            <x-textarea-field label="业务场景简述" value="{{wizDesc}}" placeholder="描述希望接入的核心业务模块..." maxLength="{{120}}" showCount="{{true}}" bind:input="onWizDescInput" />
+          </view>
+        </x-card>
+      </block>
+
+      <block wx:elif="{{wizardStep === 1}}">
+        <x-card title="第二步：选择版本与资源" subtitle="按需弹性扩容，支持随时升降配">
+          <view class="sp-stack">
+            <x-choicebox options="{{wizPlans}}" value="{{wizPlan}}" columns="{{2}}" bind:change="onWizPlanChange" />
+            <x-slider-field label="预估日活规模 (K)" value="{{wizScale}}" min="{{10}}" max="{{200}}" step="{{10}}" showValue="{{true}}" unit="K" bind:change="onWizScaleChange" />
+            <view class="sp-switch-row">
+              <view>
+                <view class="sp-switch-title">启用高性能渲染加速</view>
+                <view class="sp-switch-sub">自动注入 Worklet 动画与零依赖组件库</view>
+              </view>
+              <x-switch-control checked="{{wizSkyline}}" bind:change="onWizSkylineChange" />
+            </view>
+          </view>
+        </x-card>
+      </block>
+
+      <block wx:else>
+        <x-card>
+          <x-result
+            status="success"
+            title="入驻申请已提交"
+            subtitle="专属架构师将在 30 分钟内通过企业微信联系您完成初始化"
+            primaryText="重新填写演示"
+            secondaryText="触发轻提示"
+            bind:primary="onWizReset"
+            bind:secondary="showSceneToast"
+          />
+        </x-card>
+      </block>
+    </view>
+
+    <view wx:if="{{wizardStep < 2}}" class="sp-fixed-bottom">
+      <x-button wx:if="{{wizardStep === 0}}" text="下一步：配置方案" variant="solid" tone="primary" block="{{true}}" bind:tap="onWizNext" />
+      <x-button-group wx:else connected="{{false}}">
+        <x-button text="上一步" variant="outline" tone="neutral" bind:tap="onWizPrev" />
+        <x-button text="提交申请" variant="solid" tone="primary" bind:tap="onWizNext" />
+      </x-button-group>
+    </view>
+  </block>
+
+  <!-- ==================== 5. 专栏文章与社区讨论页 ==================== -->
+  <block wx:elif="{{sceneId === 'community-article-page'}}">
+    <view class="sp-stack">
+      <x-user-card
+        name="林知微"
+        subtitle="小程序架构师，2026 设计系统专栏"
+        avatarText="林"
+        badge="认证作者"
+        status="online"
+        extra="关注"
+      />
+
+      <x-card title="零第三方依赖：构建 176 组件级小程序设计系统">
+        <view class="sp-meta-row">
+          <x-relative-time timestamp="{{articleTime}}" />
+          <x-avatar-group items="{{avatarList}}" max="{{4}}" size="sm" />
+        </view>
+        <view class="mt-md">
+          <x-callout title="核心观点" content="统一的设计规范与语义色彩体系，能让多端界面在浅色与深色模式下保持一致的视觉秩序。" tone="info" />
+        </view>
+        <view class="mt-md">
+          <x-markdown-view content="{{articleMd}}" />
+        </view>
+        <view class="mt-md">
+          <x-code-block code="{{articleCode}}" language="js" showLineNumbers="{{true}}" copyable="{{true}}" />
+        </view>
+        <view class="mt-md">
+          <x-expandable-text
+            text="在真实多端迭代中，组件数量并不是衡量基建价值的唯一标准；真正决定团队交付速度的是：区块层与页面层是否全部消费同一套现代组件规范，并且开箱即带骨架屏、空态兜底、暗色模式与自动化门禁检查。"
+            lines="{{2}}"
+          />
+        </view>
+        <view class="mt-lg">
+          <x-floating-reactions emojis="{{reactEmojis}}" />
+        </view>
+      </x-card>
+
+      <x-section-header title="精选讨论" subtitle="2 条高赞回复" />
+      <x-card>
+        <x-comment-item
+          author="陈设计"
+          avatarText="陈"
+          time="18 分钟前"
+          content="区块和页面全部切到新组件库后，视觉一致性和暗色表现直接拉满！"
+          likes="{{commentLikes}}"
+          liked="{{commentLiked}}"
+          replies="{{commentReplies}}"
+          bind:like="onCommentLike"
+        />
+      </x-card>
+
+      <view class="sp-fixed-toolbar">
+        <x-action-toolbar items="{{articleToolbar}}" variant="bar" safeArea="{{true}}" bind:select="onToolbarTap" />
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 6. 金融卡包与极速收银台 ==================== -->
+  <block wx:elif="{{sceneId === 'checkout-wallet-page'}}">
+    <view class="sp-stack">
+      <x-banner text="使用联名黑金卡支付立减 ¥30，叠加享 5 倍会员积分" tone="info" />
+
+      <x-credit-card
+        bankName="HULIAN PRIVATE"
+        cardNumber="6228 4800 8821 9024"
+        holder="LIN ZHIWEI"
+        expiry="12/29"
+        tier="dark"
+        badge="默认结算卡"
+      />
+
+      <block wx:if="{{!payDone}}">
+        <x-card title="订单与支付方式" subtitle="极速免密或 6 位安全码确认">
+          <view class="sp-stack">
+            <view class="sp-inline-row">
+              <text class="sp-label">购买年度席位数</text>
+              <x-stepper-input value="{{payQty}}" min="{{1}}" max="{{20}}" bind:change="onPayQtyChange" />
+            </view>
+            <x-choicebox options="{{payMethods}}" value="{{payMethod}}" columns="{{2}}" bind:change="onPayMethodChange" />
+            <x-descriptions items="{{paySummary}}" columns="{{1}}" bordered="{{true}}" />
+            <view class="sp-label">输入 6 位支付安全码</view>
+            <x-input-otp length="{{6}}" value="{{payOtp}}" mask="{{true}}" bind:change="onPayOtpChange" />
+          </view>
+        </x-card>
+
+        <view class="sp-fixed-bottom sp-cashier-bar">
+          <view>
+            <view class="sp-cashier-label">应付总额</view>
+            <view class="sp-cashier-price u-tabular-nums">¥{{payTotal}}</view>
+          </view>
+          <x-button text="立即支付" variant="solid" tone="primary" round="{{true}}" bind:tap="onPaySubmit" />
+        </view>
+      </block>
+
+      <block wx:else>
+        <x-confetti-burst active="{{payConfetti}}" tapToReplay="{{false}}">
+          <x-card>
+            <x-result
+              status="success"
+              title="支付成功，¥{{payTotal}}"
+              subtitle="电子发票与席位权益已实时发放至您的企业账户"
+              primaryText="再试一次演示"
+              bind:primary="onPayReset"
+            />
+          </x-card>
+        </x-confetti-burst>
+      </block>
+    </view>
+  </block>
+
+  <!-- ==================== 7. 旗舰新品发布营销页 ==================== -->
+  <block wx:elif="{{sceneId === 'product-launch-page'}}">
+    <view class="sp-stack">
+      <x-confetti-burst active="{{launchConfetti}}" tapToReplay="{{false}}">
+        <x-border-beam duration="{{6}}" radius="lg">
+          <x-aurora-bg variant="primary" radius="lg">
+            <view class="sp-launch-hero">
+              <x-tag text="RELEASE v2.4" tone="primary" variant="solid" size="sm" />
+              <view class="mt-md">
+                <x-gradient-text text="Hulian Weapp 2026" variant="gradient" size="2xl" weight="bold" />
+              </view>
+              <view class="mt-sm sp-typing-line">
+                <x-typing-text texts="{{launchTypings}}" speed="{{70}}" loop="{{true}}" />
+              </view>
+              <view class="mt-lg">
+                <x-button text="预约新品体验" variant="solid" tone="primary" round="{{true}}" bind:tap="onLaunchReserve" />
+              </view>
+            </view>
+          </x-aurora-bg>
+        </x-border-beam>
+      </x-confetti-burst>
+
+      <x-marquee items="{{launchMarquee}}" duration="{{16}}" />
+
+      <x-section-header title="四大核心升级" />
+      <x-bento-grid columns="{{2}}" gap="{{16}}">
+        <x-spotlight-card tone="primary">
+          <view class="sp-spot">
+            <x-tag text="AI 16 件" tone="primary" size="sm" />
+            <view class="sp-spot-t">智能体原生工作流</view>
+            <view class="sp-spot-s">对话流、思考链、工具卡与人工审批开箱即用</view>
+          </view>
+        </x-spotlight-card>
+        <x-spotlight-card tone="mint">
+          <view class="sp-spot">
+            <x-tag text="Viz 20 件" tone="success" size="sm" />
+            <view class="sp-spot-t">零依赖可视化</view>
+            <view class="sp-spot-s">折线、漏斗、评分环与热力图纯原生渲染</view>
+          </view>
+        </x-spotlight-card>
+        <x-spotlight-card tone="warm">
+          <view class="sp-spot">
+            <x-tag text="Form 18 件" tone="warning" size="sm" />
+            <view class="sp-spot-t">现代表单套件</view>
+            <view class="sp-spot-s">OTP、语音录制、级联与滑块全覆盖</view>
+          </view>
+        </x-spotlight-card>
+        <x-spotlight-card tone="primary">
+          <view class="sp-spot">
+            <x-tag text="CI Gate" tone="primary" size="sm" />
+            <view class="sp-spot-t">五重自动化门禁</view>
+            <view class="sp-spot-s">纯度、踩坑、健康度、Lint 与 79 项单测</view>
+          </view>
+        </x-spotlight-card>
+      </x-bento-grid>
+
+      <x-section-header title="常见问题" />
+      <x-accordion items="{{launchFaq}}" value="{{launchFaqVal}}" bordered="{{true}}" bind:change="onLaunchFaqChange" />
+    </view>
+
+    <view class="sp-fixed-bottom sp-cashier-bar">
+      <view>
+        <view class="sp-cashier-label">Hulian Weapp v2.4</view>
+        <view class="sp-launch-note">176 组件全量开源可复用</view>
+      </view>
+      <x-button text="预约新品体验" variant="solid" tone="primary" round="{{true}}" bind:tap="onLaunchReserve" />
+    </view>
+  </block>
+
+  <!-- ==================== 8. 帮助中心与工单知识库 ==================== -->
+  <block wx:elif="{{sceneId === 'help-center-page'}}">
+    <view class="sp-sticky-bar" style="top: {{navHeight}}px;">
+      <x-tabs items="{{helpTabs}}" activeKey="{{helpTab}}" variant="pill" bind:change="onHelpTabChange" />
+    </view>
+    <view class="sp-stack">
+      <x-breadcrumb items="{{helpBreadcrumb}}" />
+      <x-dropdown-menu items="{{helpDropdown}}" bind:change="onHelpFilter" />
+
+      <block wx:if="{{helpTab === 'kb'}}">
+        <x-callout title="帮助中心已更新" content="涵盖快速上手指南、升级说明与常见问题排查。" tone="info" />
+        <x-card title="文档目录树">
+          <x-tree-view nodes="{{helpTree}}" defaultExpandAll="{{true}}" />
+        </x-card>
+        <x-accordion items="{{helpFaq}}" value="{{helpFaqVal}}" bordered="{{true}}" bind:change="onHelpFaqChange" />
+      </block>
+
+      <block wx:else>
+        <x-card padding="{{false}}">
+          <x-swipe-action right="{{helpSwipeActions}}" bind:action="onHelpSwipe">
+            <view class="sp-ticket">
+              <view class="sp-ticket-t">#TK-2048 暗色模式下自定义顶栏适配咨询</view>
+              <view class="sp-ticket-s">处理中，左滑可快速完结或删除</view>
+            </view>
+          </x-swipe-action>
+          <x-divider hairline="{{true}}" margin="0" />
+          <x-swipe-action right="{{helpSwipeActions}}" bind:action="onHelpSwipe">
+            <view class="sp-ticket">
+              <view class="sp-ticket-t">#TK-2041 首屏加载性能优化配置建议</view>
+              <view class="sp-ticket-s">待确认，左滑可快速完结或删除</view>
+            </view>
+          </x-swipe-action>
+        </x-card>
+        <x-pagination current="{{helpPage}}" total="{{24}}" pageSize="{{8}}" showTotal="{{true}}" bind:change="onHelpPageChange" />
+        <x-card title="快捷操作" overflowVisible="{{true}}">
+          <view class="sp-inline-row">
+            <x-button text="新建工单抽屉" variant="soft" tone="primary" size="sm" bind:tap="openHelpDrawer" />
+            <x-popconfirm title="确认一键标记全部已读？" confirmText="确认" cancelText="取消" bind:confirm="showSceneToast">
+              <x-button text="全部已读" variant="outline" tone="neutral" size="sm" />
+            </x-popconfirm>
+          </view>
+        </x-card>
+      </block>
+
+      <x-drawer visible="{{helpDrawer}}" placement="bottom" title="快速提交工单" bind:close="closeHelpDrawer">
+        <view class="sp-drawer-pad sp-stack">
+          <x-input-field label="工单标题" value="{{helpNewTitle}}" placeholder="简述遇到的问题" bind:input="onHelpTitleInput" />
+          <x-button text="提交工单" variant="solid" tone="primary" block="{{true}}" bind:tap="onHelpSubmit" />
+        </view>
+      </x-drawer>
+    </view>
+
+    <view wx:if="{{helpTab === 'tickets'}}" class="sp-fixed-bottom">
+      <x-button text="新建支持工单" variant="solid" tone="primary" block="{{true}}" bind:tap="openHelpDrawer" />
+    </view>
+  </block>
+
+  <x-toast-bar visible="{{toastVisible}}" message="{{toastMsg}}" tone="success" bind:close="closeSceneToast" />
+</view>
+
+</view>

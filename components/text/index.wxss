@@ -1,0 +1,95 @@
+/* components/text/index.wxss */
+.x-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  word-break: break-all;
+}
+
+.x-text--t-default {
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-text--t-secondary {
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-text--t-tertiary {
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-text--t-primary {
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-text--t-success {
+  color: var(--color-success, #16a34a);
+}
+
+.x-text--t-warning {
+  color: var(--color-warning, #d97706);
+}
+
+.x-text--t-danger {
+  color: var(--color-danger, #dc2626);
+}
+
+.x-text--s-xs {
+  font-size: var(--font-xs, 22rpx);
+}
+
+.x-text--s-sm {
+  font-size: var(--font-sm, 24rpx);
+}
+
+.x-text--s-md {
+  font-size: var(--font-md, 28rpx);
+}
+
+.x-text--s-lg {
+  font-size: var(--font-lg, 32rpx);
+}
+
+.x-text--w-normal {
+  font-weight: var(--font-normal, 400);
+}
+
+.x-text--w-medium {
+  font-weight: var(--font-medium, 500);
+}
+
+.x-text--w-semibold {
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-text--w-bold {
+  font-weight: var(--font-bold, 700);
+}
+
+.x-text--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.x-text--copyable {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs, 8rpx);
+}
+
+.x-text-copy-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 12rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-medium, 500);
+  line-height: 1.4;
+}

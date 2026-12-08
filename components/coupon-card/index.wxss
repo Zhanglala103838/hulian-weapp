@@ -1,0 +1,144 @@
+.coupon-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  border: 1rpx solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.coupon-card--dimmed {
+  opacity: 0.6;
+}
+
+.coupon-card--dimmed .coupon-name,
+.coupon-card--dimmed .coupon-num,
+.coupon-card--dimmed .coupon-symbol,
+.coupon-card--dimmed .coupon-unit {
+  color: var(--color-text-disabled);
+}
+
+/* 顶部行 */
+.coupon-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+}
+
+/* 左侧券图标 */
+.coupon-icon-wrap {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coupon-icon-wrap--dimmed {
+  background: var(--color-bg-subtle);
+}
+
+/* 中间信息 */
+.coupon-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--space-sm);
+  margin-right: var(--space-sm);
+  overflow: hidden;
+}
+
+.coupon-name {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coupon-expire {
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+  margin-top: 6rpx;
+}
+
+/* 右侧金额 */
+.coupon-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.coupon-amount {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.coupon-symbol {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.coupon-num {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--color-danger);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.coupon-unit {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-danger);
+  margin-left: 4rpx;
+}
+
+.coupon-threshold {
+  font-size: var(--font-xs);
+  color: var(--color-text-disabled);
+  margin-top: 4rpx;
+}
+
+/* 底部操作栏 */
+.coupon-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  border-top: 2rpx dashed var(--color-border);
+}
+
+.coupon-note {
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+  flex: 1;
+  text-align: right;
+}
+
+.coupon-action {
+  padding: 10rpx 28rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+}
+
+.coupon-action--disabled {
+  background: var(--color-border);
+  color: var(--color-text-disabled);
+}

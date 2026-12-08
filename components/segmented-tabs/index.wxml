@@ -1,0 +1,19 @@
+<view class="st-track st-track--{{theme}}">
+  <view
+    wx:if="{{pillReady}}"
+    class="st-pill {{pillAnimate ? 'is-animated' : ''}}"
+    style="width: {{pillW}}px; transform: translate3d({{pillX}}px, 0, 0);"
+  >
+    <view class="st-pill-inner {{pillSquash ? 'is-squashed' : ''}}"></view>
+  </view>
+  <view
+    wx:for="{{tabs}}"
+    wx:key="key"
+    class="st-item {{item.key === active ? 'is-active' : ''}}"
+    data-index="{{index}}"
+    bindtap="onTap"
+  >
+    <text class="st-label">{{item.label}}</text>
+    <view wx:if="{{item.badge}}" class="st-badge">{{item.badge}}</view>
+  </view>
+</view>

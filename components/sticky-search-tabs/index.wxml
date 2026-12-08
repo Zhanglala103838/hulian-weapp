@@ -1,0 +1,61 @@
+<view id="sst-root" class="sst {{contained ? 'sst--contained' : ''}}">
+  <!-- ===== 吸顶层（双份渲染之一）：规避 scroll-view 内 CSS sticky 失效 ===== -->
+  <view
+    class="sst-fixed {{contained ? 'sst-fixed--contained' : ''}} {{tabFix ? '' : 'sst-hidden'}}"
+    style="padding-top: {{safeTop ? statusBarHeightRpx : 24}}rpx;"
+  >
+    <view wx:if="{{showSearch}}" class="sst-search sst-search-fixed" bindtap="onSearchTap">
+      <x-icon name="search" size="30rpx" color="#86868b" />
+      <text class="sst-search-text">{{placeholder}}</text>
+    </view>
+    <view class="sst-tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="index"
+        class="sst-tab {{active === index ? 'sst-tab-on' : ''}}"
+        data-index="{{index}}"
+        bindtap="onTabTap"
+      >{{item.name}}</view>
+    </view>
+  </view>
+
+  <!-- ===== 滚动容器 ===== -->
+  <scroll-view type="list"
+    class="sst-scroll"
+    scroll-y="{{true}}"
+    scroll-with-animation="{{true}}"
+    bindscroll="onScroll"
+    style="height: {{scrollHeight}};"
+  >
+    <!-- 正常流搜索栏 -->
+    <view wx:if="{{showSearch}}" class="sst-search-row" style="padding-top: {{safeTop ? statusBarHeightRpx : 24}}rpx;">
+      <slot wx:if="{{useSearchSlot}}" name="search"></slot>
+      <view wx:else class="sst-search" bindtap="onSearchTap">
+        <x-icon name="search" size="30rpx" color="#86868b" />
+        <text class="sst-search-text">{{placeholder}}</text>
+      </view>
+    </view>
+
+    <!-- tabs 上方内容（banner / 卡片等），可选 -->
+    <slot name="header"></slot>
+
+    <!-- 正常流 pill tabs（吸顶锚点；吸顶时 visibility:hidden 保留占位不塌缩） -->
+    <view id="sst-anchor" class="sst-tabs-anchor {{tabFix ? 'sst-anchor-hold' : ''}}">
+      <view class="sst-tabs">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="index"
+          class="sst-tab {{active === index ? 'sst-tab-on' : ''}}"
+          data-index="{{index}}"
+          bindtap="onTabTap"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <!-- tab 内容区（默认插槽） -->
+    <slot></slot>
+
+    <!-- 内容下方（加载更多 / 安全区），可选 -->
+    <slot name="footer"></slot>
+  </scroll-view>
+</view>

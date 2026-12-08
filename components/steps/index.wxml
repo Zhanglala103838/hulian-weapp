@@ -1,0 +1,30 @@
+<view class="x-steps x-steps--{{direction}}">
+  <view
+    wx:for="{{computedItems}}"
+    wx:key="number"
+    class="x-step x-step--{{item.status}} {{clickable ? 'x-step--clickable' : ''}}"
+    data-index="{{index}}"
+    bindtap="onStepTap"
+  >
+    <view class="x-step-rail">
+      <view
+        wx:if="{{direction === 'horizontal' && !item.isFirst}}"
+        class="x-step-line x-step-line--left {{item.status === 'finish' || item.status === 'process' ? 'x-step-line--done' : ''}}"
+      ></view>
+      <view class="x-step-dot x-step-dot--{{item.status}}">
+        <text wx:if="{{item.status === 'finish'}}">✓</text>
+        <text wx:elif="{{item.status === 'error'}}">!</text>
+        <text wx:else>{{item.number}}</text>
+      </view>
+      <view
+        wx:if="{{!item.isLast}}"
+        class="x-step-line x-step-line--right {{item.status === 'finish' ? 'x-step-line--done' : ''}}"
+      ></view>
+    </view>
+
+    <view class="x-step-body">
+      <text class="x-step-title x-step-title--{{item.status}}">{{item.title}}</text>
+      <text wx:if="{{item.desc}}" class="x-step-desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>

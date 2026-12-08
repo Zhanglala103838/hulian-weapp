@@ -1,0 +1,11 @@
+<view
+  class="float-icon"
+  id="float-icon"
+  style="top:{{floatTop}}px;left:{{floatLeft}}px"
+  bindtouchstart="moveStart"
+  catchtouchmove="moveIng"
+  bindtouchend="moveEnd"
+  bindtap="onTap"
+>
+  <view class="menu-icon icon-shadow"><slot></slot></view>
+</view>

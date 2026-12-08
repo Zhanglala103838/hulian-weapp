@@ -1,0 +1,21 @@
+.count-down {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  font-size: 22rpx;
+  font-variant-numeric: tabular-nums;
+}
+.cut-time-item {
+  height: 40rpx;
+  line-height: 40rpx;
+  background-color: var(--color-text, #1d1d1f);
+  border-radius: var(--radius-sm, 12rpx);
+  color: var(--color-text-inverse, #ffffff);
+  display: inline-flex;
+  padding: 0 10rpx;
+  margin: 0 6rpx;
+  font-weight: 600;
+}
+.cut-time-item:first-child {
+  margin-left: 0;
+}

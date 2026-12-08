@@ -1,0 +1,4 @@
+<view
+  class="x-spacer {{grow ? 'x-spacer--grow' : ''}}"
+  style="{{grow ? '' : (axis === 'horizontal' ? 'width:' + size + 'rpx;height:1rpx;' : (axis === 'both' ? 'width:' + size + 'rpx;height:' + size + 'rpx;' : 'height:' + size + 'rpx;width:100%;'))}}"
+/>

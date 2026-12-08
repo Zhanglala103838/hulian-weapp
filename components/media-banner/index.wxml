@@ -1,0 +1,42 @@
+<view class="banner">
+  <swiper
+    class="swiper"
+    style="height:{{wrapHeight}}rpx"
+    autoplay="{{playAuto}}"
+    interval="{{interval}}"
+    duration="{{duration}}"
+    circular="{{true}}"
+    current="{{current}}"
+    bindchange="onChange"
+    bindanimationfinish="onAnimationEnd"
+  >
+    <swiper-item wx:for="{{list}}" wx:key="index" class="swiper-item" data-index="{{index}}" catchtap="onItemTap">
+      <video
+        wx:if="{{item.type === 'video'}}"
+        id="mb-video-{{index}}"
+        class="media"
+        src="{{item.url}}"
+        poster="{{item.poster}}"
+        object-fit="cover"
+        controls="{{false}}"
+        show-center-play-btn="{{true}}"
+        play-btn-position="center"
+      ></video>
+      <image
+        wx:else
+        class="media image {{imgLoaded[index] ? 'is-loaded' : ''}}"
+        src="{{item.url}}"
+        mode="{{height ? 'aspectFill' : 'aspectFit'}}"
+        data-index="{{index}}"
+        lazy-load="{{index > 0}}"
+        bindload="onImageLoad"
+      ></image>
+    </swiper-item>
+  </swiper>
+
+  <view wx:if="{{showDots && list.length > 1}}" class="dots {{dotSmall ? 'is-small' : ''}}">
+    <view wx:for="{{list}}" wx:key="index" class="dot {{index === dotCurrent ? 'is-active' : ''}}"></view>
+  </view>
+
+  <view wx:if="{{showPage && list.length > 0}}" class="page-badge">{{current + 1}}/{{list.length}}</view>
+</view>

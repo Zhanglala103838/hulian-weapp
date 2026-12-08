@@ -1,0 +1,142 @@
+@import "../shared.wxss";
+
+.blocks-page {
+  padding-bottom: var(--tabbar-occupy);
+}
+
+.blk-sticky-ctrl {
+  position: sticky;
+  z-index: 30;
+  margin: 0 -36rpx 28rpx;
+  padding: 14rpx 36rpx 18rpx;
+  background: var(--color-bg);
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.blk-domain-bar {
+  margin-bottom: 16rpx;
+}
+
+.state-bar {
+  margin-bottom: 0;
+}
+
+.blk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.blk-kpi-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.blk-kpi-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.blk-kpi-num {
+  margin-top: 6rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.blk-score-row {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+}
+
+.blk-score-meters {
+  flex: 1;
+  min-width: 0;
+}
+
+.blk-switch-row,
+.blk-inline-row,
+.blk-kbd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.blk-react-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.blk-switch-title,
+.blk-field-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.blk-switch-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.blk-hero-box {
+  padding: 40rpx 32rpx;
+}
+
+.blk-hero-typing {
+  min-height: 44rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.blk-spot-inner {
+  padding: 28rpx 24rpx;
+}
+
+.blk-spot-title {
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.blk-spot-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.blk-time-row {
+  margin-bottom: 12rpx;
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+
+.blk-swipe-item {
+  padding: 26rpx 28rpx;
+  background: var(--color-bg-card);
+}
+
+.blk-swipe-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.blk-swipe-sub {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.blk-drawer-body {
+  padding: 24rpx 28rpx 40rpx;
+}

@@ -1,0 +1,8 @@
+<view class="count-down font-style">
+  <slot name="before"></slot>
+  <text class="cut-time-item item-style">{{timeData.day}}
+  </text>天<text class="cut-time-item item-style">{{timeData.hou}}
+  </text>时<text class="cut-time-item item-style">{{timeData.min}}
+  </text>分<text class="cut-time-item item-style">{{timeData.sec}}</text>秒
+  <slot name="after"></slot>
+</view>

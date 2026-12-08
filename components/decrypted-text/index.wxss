@@ -1,0 +1,20 @@
+/* components/decrypted-text/index.wxss */
+.x-decrypted {
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: var(--font-lg, 32rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  letter-spacing: 0.5rpx;
+}
+
+.x-decrypted--active {
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-decrypted-text {
+  white-space: normal;
+  word-break: break-all;
+}

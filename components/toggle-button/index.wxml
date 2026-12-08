@@ -1,0 +1,10 @@
+<view
+  class="x-tg x-tg--{{variant}} x-tg--{{size}} {{pressed ? 'is-pressed' : ''}} {{disabled ? 'is-disabled' : ''}}"
+  hover-class="{{disabled ? 'none' : 'x-tg--active'}}"
+  hover-stay-time="70"
+  bindtap="onToggle"
+>
+  <text wx:if="{{icon}}" class="x-tg__icon">{{icon}}</text>
+  <text wx:if="{{label}}" class="x-tg__label">{{label}}</text>
+  <slot wx:else />
+</view>

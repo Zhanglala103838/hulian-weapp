@@ -1,0 +1,34 @@
+/* components/stack/index.wxss */
+.x-stack {
+  display: flex;
+  box-sizing: border-box;
+}
+
+.x-stack--inline {
+  display: inline-flex;
+}
+
+.x-stack--column {
+  flex-direction: column;
+}
+
+.x-stack--row {
+  flex-direction: row;
+}
+
+.x-stack--wrap {
+  flex-wrap: wrap;
+}
+
+.x-stack--align-start { align-items: flex-start; }
+.x-stack--align-center { align-items: center; }
+.x-stack--align-end { align-items: flex-end; }
+.x-stack--align-stretch { align-items: stretch; }
+.x-stack--align-baseline { align-items: baseline; }
+
+.x-stack--justify-start { justify-content: flex-start; }
+.x-stack--justify-center { justify-content: center; }
+.x-stack--justify-end { justify-content: flex-end; }
+.x-stack--justify-between { justify-content: space-between; }
+.x-stack--justify-around { justify-content: space-around; }
+.x-stack--justify-evenly { justify-content: space-evenly; }

@@ -1,0 +1,32 @@
+<!-- 商品/服务卡：封面 + 标题 + 五星评分 + 价格(单位/划线价)。mode 切换竖卡/横行 -->
+<view class="pc pc-{{mode}}" bindtap="onTap" hover-class="pc-hover" hover-stay-time="60">
+  <view class="pc-image-wrap">
+    <image wx:if="{{cover}}" class="pc-image" src="{{cover}}" mode="aspectFill" lazy-load="true"></image>
+    <view wx:else class="pc-image-placeholder">
+      <x-icon name="photo-o" size="64rpx" color="#c7c7cc" />
+    </view>
+  </view>
+  <view class="pc-body">
+    <text class="pc-title" max-lines="{{2}}" overflow="ellipsis">{{title}}</text>
+    <text wx:if="{{mode === 'list' && subtitle}}" class="pc-subtitle" max-lines="{{1}}" overflow="ellipsis">{{subtitle}}</text>
+    <view wx:if="{{showRate}}" class="pc-rate">
+      <x-icon
+        wx:for="{{stars}}"
+        wx:key="index"
+        class="pc-star"
+        name="{{item ? 'star' : 'star-o'}}"
+        size="24rpx"
+        color="{{item ? '#d97706' : '#c7c7cc'}}"
+      />
+      <text wx:if="{{rateText}}" class="pc-rate-value">{{rateText}}</text>
+    </view>
+    <view class="pc-price-row">
+      <view class="pc-price">
+        <text class="pc-price-sign">¥</text>
+        <text class="pc-price-num">{{priceText}}</text>
+        <text wx:if="{{unit}}" class="pc-price-unit">{{unit}}</text>
+      </view>
+      <view wx:if="{{originPriceText}}" class="pc-origin-price">¥{{originPriceText}}</view>
+    </view>
+  </view>
+</view>

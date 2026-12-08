@@ -1,0 +1,155 @@
+/* components/share-poster/index.wxss
+   注意：使用 <root-portal>，所有 var(--xxx, fallback) 必须带字面量 fallback */
+.sp-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-mask, rgba(15, 23, 42, 0.45));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------- 分享方式弹窗 ---------- */
+.sp-methods {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-bg-card, #ffffff);
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 36rpx calc(36rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.sp-methods-title {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  margin-bottom: 32rpx;
+}
+
+.sp-methods-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 120rpx;
+  padding: 8rpx 24rpx;
+}
+
+.sp-method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto !important;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none;
+  background: transparent;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.sp-method::after {
+  border: none;
+}
+
+.sp-method-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 9999rpx;
+  background-color: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-method-label {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.sp-methods-cancel {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary, #6e6e73);
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  padding-top: 28rpx;
+}
+
+/* ---------- 海报预览 ---------- */
+.sp-poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sp-close {
+  width: 60rpx;
+  height: 60rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+  border-radius: 9999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.sp-canvas {
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.sp-img {
+  width: 100%;
+  display: block;
+}
+
+.sp-save-wrap {
+  position: relative;
+  margin-top: 40rpx;
+}
+
+.sp-save {
+  width: 320rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--color-text, #1d1d1f);
+  border-radius: 9999rpx;
+}
+
+.sp-save:active {
+  opacity: 0.85;
+}
+
+/* openSetting 兜底：透明按钮盖在保存按钮上 */
+.sp-save-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  line-height: normal;
+}
+
+.sp-save-mask::after {
+  border: none;
+}

@@ -1,0 +1,20 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "基础",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-base-cell": "/components/base-cell/index",
+    "x-empty": "/components/empty/index",
+    "x-list-status": "/components/list-status/index",
+    "x-list-state-view": "/components/list-state-view/index",
+    "x-content-box": "/components/content-box/index",
+    "x-empty-state": "/components/empty-state/index",
+    "x-page-skeleton": "/components/page-skeleton/index",
+    "x-reflective-card": "/components/reflective-card/index",
+    "x-tag": "/components/tag/index",
+    "x-section-header": "/components/section-header/index",
+    "x-setting-group": "/components/setting-group/index",
+    "x-icon": "/components/icon/index",
+    "x-image": "/components/image/index"
+  }
+}

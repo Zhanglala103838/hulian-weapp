@@ -1,0 +1,12 @@
+<view
+  class="x-striped-pattern x-striped-pattern--r-{{radius}}"
+  style="{{customStyle}}"
+>
+  <view
+    class="x-striped-pattern__bg"
+    style="opacity:{{opacity}};"
+  />
+  <view class="x-striped-pattern__content">
+    <slot />
+  </view>
+</view>

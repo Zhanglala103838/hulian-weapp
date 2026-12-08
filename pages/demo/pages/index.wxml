@@ -1,0 +1,90 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="页面" showBack="{{false}}" compact="{{navCompact}}" bind:ready="onNavReady" />
+<view class="demo-page pages-stage">
+  <view class="demo-header">
+    <view class="demo-header-title">整页场景与模板库</view>
+    <view class="demo-header-sub">14 套可交互整页（8 套全新现代场景 + 6 套经典脚手架），5 种页面骨架</view>
+  </view>
+
+  <view class="pages-sticky-ctrl" style="top: {{navHeight}}px;">
+    <view class="seg-wrap">
+      <x-segmented-tabs tabs="{{sectionTabs}}" active="{{activeTab}}" bind:change="onTabChange" />
+    </view>
+    <view wx:if="{{activeTab === 'templates'}}" class="cat-wrap">
+      <x-chip-bar items="{{catChips}}" active="{{activeCat}}" bind:change="onCatChange" />
+    </view>
+  </view>
+
+  <!-- Tab A：可交互整页场景与模板 -->
+  <view wx:if="{{activeTab === 'templates'}}" class="tab-panel {{slideClass}}">
+    <view class="tpl-list">
+      <view
+        wx:for="{{filteredTemplates}}"
+        wx:key="name"
+        class="card tpl-card"
+        hover-class="tpl-card--hover"
+        data-id="{{item.name}}"
+        data-kind="{{item.kind}}"
+        bindtap="openTemplate"
+      >
+        <view class="flex-between">
+          <text class="tpl-name">{{item.title}}</text>
+          <x-tag text="{{item.tag}}" tone="{{item.kind === 'scene' ? 'primary' : 'neutral'}}" size="sm" />
+        </view>
+        <view class="tpl-desc">{{item.desc}}</view>
+        <view class="tpl-tags">
+          <x-tag wx:for="{{item.comps}}" wx:for-item="c" wx:key="*this" text="{{c}}" tone="neutral" size="sm" />
+        </view>
+        <view class="tpl-footer">
+          <view class="tpl-path">{{item.path}}</view>
+          <view class="tpl-actions">
+            <text class="tpl-copy" data-path="{{item.path}}" catchtap="copyPath">复制路径</text>
+            <text class="tpl-preview">查看效果 ›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tab B：页面级骨架变体 -->
+  <view wx:elif="{{activeTab === 'skeletons'}}" class="tab-panel {{slideClass}}">
+    <x-chip-bar items="{{skeletonTypes}}" active="{{activeSk}}" bind:change="onSkChange" />
+    <view class="demo-note mt-md">
+      配合 utils/pageScaffold.js 的 initSkeleton / markDone，最短展示 600ms 防闪屏，最长 8s 自动兜底收起。
+    </view>
+    <view class="mt-md">
+      <x-page-skeleton type="{{activeSk}}" count="{{2}}" />
+    </view>
+  </view>
+
+  <!-- Tab C：内置运行骨架页 -->
+  <view wx:else class="tab-panel {{slideClass}}">
+    <view class="card menu-list">
+      <view class="menu-item" hover-class="menu-item--hover" data-url="/pages/login/index" bindtap="goPage">
+        <view>
+          <view class="menu-title">登录页骨架</view>
+          <view class="menu-sub">pages/login：微信一键登录 + 手机号快捷绑定</view>
+        </view>
+        <x-icon name="arrow" size="28rpx" color="#aeaeb2" />
+      </view>
+      <view class="menu-sep"></view>
+      <view class="menu-item" hover-class="menu-item--hover" data-url="/pages/network-error/index" bindtap="goPage">
+        <view>
+          <view class="menu-title">网络异常兜底页</view>
+          <view class="menu-sub">pages/network-error：全局断网自动跳转与重试</view>
+        </view>
+        <x-icon name="arrow" size="28rpx" color="#aeaeb2" />
+      </view>
+      <view class="menu-sep"></view>
+      <view class="menu-item" hover-class="menu-item--hover" data-url="/pages/demo/scaffold/index" bindtap="goPage">
+        <view>
+          <view class="menu-title">二级页脚手架演示</view>
+          <view class="menu-sub">pages/demo/scaffold：胶囊让位 + 骨架时序 + TimerBag</view>
+        </view>
+        <x-icon name="arrow" size="28rpx" color="#aeaeb2" />
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

@@ -1,0 +1,36 @@
+<view class="x-swipe">
+  <view
+    class="x-swipe__track {{moving ? '' : 'x-swipe__track--snap'}}"
+    style="transform: translate3d({{offsetX}}rpx, 0, 0);"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <view wx:if="{{left.length}}" class="x-swipe__actions x-swipe__actions--left">
+      <view
+        wx:for="{{left}}"
+        wx:key="key"
+        class="x-swipe__btn x-swipe__btn--{{item.tone || 'primary'}}"
+        data-side="left"
+        data-index="{{index}}"
+        bindtap="onActionTap"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="x-swipe__content" bindtap="close">
+      <slot />
+    </view>
+
+    <view wx:if="{{right.length}}" class="x-swipe__actions x-swipe__actions--right">
+      <view
+        wx:for="{{right}}"
+        wx:key="key"
+        class="x-swipe__btn x-swipe__btn--{{item.tone || 'danger'}}"
+        data-side="right"
+        data-index="{{index}}"
+        bindtap="onActionTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+</view>

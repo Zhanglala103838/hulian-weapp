@@ -1,0 +1,168 @@
+/* components/steps/index.wxss — 步骤条 */
+.x-steps {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-steps--horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.x-steps--vertical {
+  flex-direction: column;
+}
+
+.x-step {
+  display: flex;
+  box-sizing: border-box;
+}
+
+.x-steps--horizontal .x-step {
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.x-steps--vertical .x-step {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 20rpx;
+}
+
+.x-step--clickable:active {
+  opacity: 0.78;
+}
+
+/* 轨道与连线 */
+.x-step-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x-steps--horizontal .x-step-rail {
+  width: 100%;
+  height: 48rpx;
+}
+
+.x-steps--vertical .x-step-rail {
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 48rpx;
+  flex-shrink: 0;
+}
+
+.x-step-dot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-semibold, 600);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.x-step-dot--wait {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-tertiary, #86868b);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-step-dot--process {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+  box-shadow: 0 0 0 6rpx var(--color-primary-soft, #eef3fd);
+}
+
+.x-step-dot--finish {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  border: 2rpx solid var(--color-primary-border, #c7d7fa);
+}
+
+.x-step-dot--error {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+  border: 2rpx solid var(--color-danger-border, #fecaca);
+}
+
+.x-steps--horizontal .x-step-line {
+  position: absolute;
+  top: 23rpx;
+  height: 2rpx;
+  width: 50%;
+  background: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  z-index: 1;
+}
+
+.x-steps--horizontal .x-step-line--left {
+  left: 0;
+}
+
+.x-steps--horizontal .x-step-line--right {
+  right: 0;
+}
+
+.x-steps--vertical .x-step-line--right {
+  width: 2rpx;
+  flex: 1;
+  min-height: 40rpx;
+  margin: 8rpx 0;
+  background: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-step-line--done {
+  background: var(--color-primary, #2f5ce0);
+}
+
+/* 文案区 */
+.x-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.x-steps--horizontal .x-step-body {
+  margin-top: 14rpx;
+  padding: 0 8rpx;
+  align-items: center;
+  text-align: center;
+}
+
+.x-steps--vertical .x-step-body {
+  flex: 1;
+  padding: 4rpx 0 32rpx;
+}
+
+.x-step-title {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.35;
+}
+
+.x-step-title--process,
+.x-step-title--finish {
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-step-title--error {
+  color: var(--color-danger, #dc2626);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-step-desc {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+  line-height: 1.45;
+}

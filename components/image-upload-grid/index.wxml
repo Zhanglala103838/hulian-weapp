@@ -1,0 +1,36 @@
+<view class="upload-grid">
+  <!-- 已上传缩略图 -->
+  <view
+    class="upload-item"
+    style="{{ itemStyle }}"
+    wx:for="{{ list }}"
+    wx:key="index"
+  >
+    <image
+      class="upload-thumb"
+      src="{{ item }}"
+      mode="aspectFill"
+      catch:tap="onPreview"
+      data-index="{{ index }}"
+    />
+    <view
+      wx:if="{{ !disabled }}"
+      class="upload-delete"
+      catch:tap="onRemove"
+      data-index="{{ index }}"
+    >
+      <x-icon name="cross" size="24rpx" color="#fff" />
+    </view>
+  </view>
+
+  <!-- 虚线添加位（达上限或禁用时隐藏） -->
+  <view
+    wx:if="{{ !disabled && list.length < maxCount }}"
+    class="upload-add"
+    style="{{ itemStyle }}"
+    catch:tap="onChoose"
+  >
+    <x-icon name="plus" size="48rpx" color="var(--color-text-disabled)" />
+    <text wx:if="{{ addText }}" class="upload-add-text">{{ addText }}</text>
+  </view>
+</view>

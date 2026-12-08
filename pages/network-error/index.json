@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "网络异常",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-icon": "/components/icon/index"
+  }
+}

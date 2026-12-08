@@ -1,0 +1,18 @@
+<view class="x-artifact u-pressable-card" hover-class="u-pressable-card--active" bindtap="onOpenTap">
+  <view class="x-artifact-icon x-artifact-icon--{{type}}">
+    <text class="font-mono">{{typeIcon}}</text>
+  </view>
+
+  <view class="x-artifact-main">
+    <view class="x-artifact-top">
+      <text class="x-artifact-title">{{title}}</text>
+      <text wx:if="{{badge}}" class="x-artifact-badge">{{badge}}</text>
+    </view>
+    <text wx:if="{{subtitle}}" class="x-artifact-sub">{{subtitle}}</text>
+  </view>
+
+  <view class="x-artifact-tail">
+    <text class="x-artifact-open">查看</text>
+    <text class="x-artifact-arrow">›</text>
+  </view>
+</view>

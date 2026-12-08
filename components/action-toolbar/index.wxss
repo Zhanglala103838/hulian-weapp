@@ -1,0 +1,105 @@
+/* components/action-toolbar/index.wxss — 底部/悬浮工具栏 */
+.x-tb-wrap {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-tb-wrap--floating {
+  display: flex;
+  justify-content: center;
+}
+
+.x-tb {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.x-tb--bar {
+  width: 100%;
+  padding: 12rpx 16rpx;
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  border-radius: var(--radius-control, 20rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.x-tb--floating {
+  display: inline-flex;
+  gap: 8rpx;
+  padding: 10rpx 20rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  box-shadow: var(--shadow-xl, 0 18rpx 52rpx rgba(29, 29, 31, 0.13));
+}
+
+.x-tb--safe {
+  padding-bottom: calc(12rpx + env(safe-area-inset-bottom));
+}
+
+.x-tb-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  min-width: 96rpx;
+  padding: 10rpx 16rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  transition: transform 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.x-tb--floating .x-tb-item {
+  flex-direction: row;
+  min-width: auto;
+  padding: 12rpx 22rpx;
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+.x-tb-item--hover {
+  transform: scale(0.95);
+  background: var(--color-surface-hover, #f2f1ee);
+}
+
+.x-tb-item--active {
+  color: var(--color-primary, #2f5ce0);
+  background: var(--color-primary-soft, #eef3fd);
+}
+
+.x-tb-item--disabled {
+  opacity: 0.38;
+}
+
+.x-tb-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x-tb-icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.x-tb-badge {
+  position: absolute;
+  top: -12rpx;
+  right: -20rpx;
+  padding: 2rpx 8rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+  font-size: 18rpx;
+  font-weight: var(--font-semibold, 600);
+  line-height: 1.2;
+}
+
+.x-tb-label {
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+  line-height: 1.2;
+}

@@ -1,0 +1,60 @@
+<view class="x-tabs x-tabs--{{variant}}">
+  <scroll-view type="list"
+    wx:if="{{scrollable}}"
+    class="x-tabs-scroll"
+    scroll-x="true"
+    enable-flex="true"
+    scroll-with-animation="true"
+    scroll-into-view="{{scrollIntoId}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="x-tabs-list x-tabs-list--scroll">
+      <view
+        wx:if="{{sliderReady && variant === 'line'}}"
+        class="x-tabs-slider x-tabs-slider--line {{sliderAnimate ? 'is-animated' : ''}}"
+        style="transform: translate3d({{sliderX}}px, 0, 0) scaleX({{sliderScaleX}});"
+      ></view>
+      <view
+        wx:elif="{{sliderReady}}"
+        class="x-tabs-slider x-tabs-slider--{{variant}} {{sliderAnimate ? 'is-animated' : ''}}"
+        style="width: {{sliderW}}px; transform: translate3d({{sliderX}}px, 0, 0);"
+      ></view>
+      <view
+        wx:for="{{items}}"
+        wx:key="key"
+        id="x-tab-{{index}}"
+        class="x-tabs-item x-tabs-item--scroll {{currentKey === item.key ? 'x-tabs-item--active' : ''}} {{item.disabled ? 'x-tabs-item--disabled' : ''}}"
+        hover-class="{{item.disabled ? '' : 'x-tabs-item--hover'}}"
+        data-index="{{index}}"
+        bindtap="onSelect"
+      >
+        <text class="x-tabs-label">{{item.label}}</text>
+        <view wx:if="{{item.badge}}" class="x-tabs-badge">{{item.badge}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:else class="x-tabs-list">
+    <view
+      wx:if="{{sliderReady && variant === 'line'}}"
+      class="x-tabs-slider x-tabs-slider--line {{sliderAnimate ? 'is-animated' : ''}}"
+      style="transform: translate3d({{sliderX}}px, 0, 0) scaleX({{sliderScaleX}});"
+    ></view>
+    <view
+      wx:elif="{{sliderReady}}"
+      class="x-tabs-slider x-tabs-slider--{{variant}} {{sliderAnimate ? 'is-animated' : ''}}"
+      style="width: {{sliderW}}px; transform: translate3d({{sliderX}}px, 0, 0);"
+    ></view>
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="x-tabs-item {{currentKey === item.key ? 'x-tabs-item--active' : ''}} {{item.disabled ? 'x-tabs-item--disabled' : ''}}"
+      hover-class="{{item.disabled ? '' : 'x-tabs-item--hover'}}"
+      data-index="{{index}}"
+      bindtap="onSelect"
+    >
+      <text class="x-tabs-label">{{item.label}}</text>
+      <view wx:if="{{item.badge}}" class="x-tabs-badge">{{item.badge}}</view>
+    </view>
+  </view>
+</view>

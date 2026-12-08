@@ -1,0 +1,16 @@
+<!-- root-portal：浮到页面根层，Skyline 下确保 fixed 生效、点击可达、不被根 scroll-view 裁剪 -->
+<root-portal>
+  <view class="stb" style="background: {{bgColor}}; border-top-color: {{borderColor}};">
+    <view
+      class="stb-item {{selected === index ? 'active' : ''}}"
+      wx:for="{{list}}"
+      wx:key="path"
+      data-index="{{index}}"
+      catch:tap="onTabTap"
+    >
+      <view class="stb-ind" wx:if="{{selected === index}}" style="background: {{activeColor}};"></view>
+      <image class="stb-ico" src="{{selected === index ? item.iconOn : item.iconOff}}" mode="aspectFit" />
+      <text class="stb-lbl" style="color: {{selected === index ? activeColor : inactiveColor}};">{{item.text}}</text>
+    </view>
+  </view>
+</root-portal>

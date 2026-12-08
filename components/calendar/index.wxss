@@ -1,0 +1,137 @@
+/* components/calendar/index.wxss — 全 token 化月历（支持运行时换肤） */
+.cal {
+  padding: 0 16rpx;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0 16rpx;
+}
+.cal-month-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+  min-width: 200rpx;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cal-nav-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.cal-weekdays {
+  display: flex;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+}
+.cal-weekday {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-text-disabled, #aeaeb2);
+  font-weight: 500;
+}
+
+.cal-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding-top: 8rpx;
+}
+.cal-cell {
+  width: calc(100% / 7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  position: relative;
+}
+.cal-cell-empty {
+  height: 100rpx;
+}
+
+.cal-day-num {
+  font-size: 28rpx;
+  color: var(--color-text, #1d1d1f);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
+}
+
+.cal-bottom-info {
+  font-size: 18rpx;
+  margin-top: 2rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.cal-disabled .cal-day-num {
+  color: var(--color-text-disabled, #aeaeb2);
+  opacity: 0.6;
+}
+
+/* 已标记日期 */
+.cal-marked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64rpx;
+  height: 64rpx;
+  background: var(--color-primary-soft, #eef3fd);
+  border-radius: 50%;
+}
+.cal-marked .cal-day-num,
+.cal-marked .cal-bottom-info {
+  color: var(--color-primary, #2f5ce0);
+}
+
+/* 今日已标记 */
+.cal-today-marked::after {
+  background: var(--color-primary, #2f5ce0);
+}
+.cal-today-marked .cal-day-num {
+  color: var(--color-primary-foreground, #ffffff);
+  font-weight: 700;
+}
+.cal-today-marked .cal-bottom-info {
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+/* 今日未标记 */
+.cal-today-unmarked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64rpx;
+  height: 64rpx;
+  border: 3rpx solid var(--color-primary, #2f5ce0);
+  border-radius: 50%;
+  background: transparent;
+  animation: calPulse 1.8s ease-in-out infinite;
+}
+.cal-today-unmarked .cal-day-num {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: 700;
+}
+.cal-today-unmarked .cal-bottom-info {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: 500;
+}
+
+@keyframes calPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.6; }
+}

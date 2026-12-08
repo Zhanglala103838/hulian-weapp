@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-page-container": "/components/page-container/index",
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-content-box": "/components/content-box/index",
+    "x-fixed-bottom-btn": "/components/fixed-bottom-btn/index",
+    "x-base-popup": "/components/base-popup/index",
+    "x-list-state-view": "/components/list-state-view/index",
+    "x-image-upload-grid": "/components/image-upload-grid/index",
+    "x-icon": "/components/icon/index"
+  }
+}

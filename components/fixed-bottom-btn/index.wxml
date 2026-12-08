@@ -1,0 +1,107 @@
+<!--components/fixed-bottom-btn/index.wxml-->
+<root-portal enable="{{usePortal}}">
+<view class="bottom-button">
+    <!-- 协议勾选行（可选，有 agreementText 时显示） -->
+    <view wx:if="{{agreementText}}" class="agreement-row {{agreementShake ? 'shake' : ''}}" bindtap="handleAgreeToggle">
+        <view class="agreement-checkbox {{isAgreed ? 'checked' : ''}}">
+            <x-icon wx:if="{{isAgreed}}" name="check" size="12px" color="#fff" />
+        </view>
+        <view class="agreement-text">
+            <text>{{agreementText}}</text>
+            <text wx:for="{{agreementLinks}}" wx:key="index" class="agreement-link" data-index="{{index}}" catchtap="handleAgreementLinkTap">{{item}}</text>
+        </view>
+    </view>
+
+    <!-- 模式1: 纯按钮 -->
+    <block wx:if="{{mode === 'button'}}">
+        <x-button tone="{{type === 'secondary' ? 'neutral' : 'primary'}}" variant="{{type === 'secondary' ? 'soft' : 'solid'}}" block round disabled="{{disabled}}" text="{{text}}" bind:click="handleTap" />
+    </block>
+
+    <!-- 模式2: 图标按钮 + 主按钮 -->
+    <block wx:elif="{{mode === 'icon-button'}}">
+        <view class="bottom-layout">
+            <view class="bottom-left">
+                <view 
+                    class="icon-btn" 
+                    wx:for="{{iconButtons}}" 
+                    wx:key="index"
+                    data-index="{{index}}"
+                    data-type="{{item.type}}"
+                    bindtap="handleIconTap"
+                >
+                    <x-icon
+                        name="{{item.type === 'favorite' && isFavorite ? 'star' : item.icon}}"
+                        size="44rpx"
+                        color="{{item.type === 'favorite' && isFavorite ? '#FFB400' : '#333'}}"
+                    />
+                    <text class="icon-btn-text" style="{{item.type === 'favorite' && isFavorite ? 'color:#FFB400' : ''}}">{{item.type === 'favorite' ? (isFavorite ? '已收藏' : '收藏') : item.text}}</text>
+                </view>
+            </view>
+            <view class="bottom-right">
+                <x-button tone="primary" block round disabled="{{disabled}}" text="{{text}}" bind:click="handleTap" />
+            </view>
+        </view>
+    </block>
+
+    <!-- 模式3: 价格 + 主按钮 -->
+    <block wx:elif="{{mode === 'price-button'}}">
+        <!-- 价格明细展开区域 -->
+        <view class="price-detail-panel {{isExpanded ? 'expanded' : ''}}">
+            <view class="price-detail-item">
+                <text class="price-detail-label">订单总额</text>
+                <text class="price-detail-value">￥{{originalPrice || price}}</text>
+            </view>
+            <view class="price-detail-item" wx:if="{{discountAmount}}">
+                <text class="price-detail-label">折扣优惠</text>
+                <text class="price-detail-discount">-￥{{discountAmount}}</text>
+            </view>
+            <view class="price-detail-divider"></view>
+            <view class="price-detail-item">
+                <text class="price-detail-label">实付金额</text>
+                <text class="price-detail-total">￥{{price}}</text>
+            </view>
+        </view>
+        <view class="bottom-layout">
+            <view class="bottom-left price-area" bindtap="togglePriceDetail">
+                <text class="price-symbol">￥</text>
+                <text class="price-value">{{price}}</text>
+                <x-icon name="{{isExpanded ? 'chevron-down' : 'chevron-up'}}" size="24rpx" color="#E02020" />
+            </view>
+            <view class="bottom-right">
+                <!-- Button State Morphing 按钮 -->
+                <view class="state-btn {{btnState}}" bindtap="handleTap">
+                    <!-- 正常状态 -->
+                    <text class="state-btn-text" wx:if="{{btnState === 'normal'}}">{{text}}</text>
+                    
+                    <!-- 加载状态 -->
+                    <view class="state-btn-loading" wx:elif="{{btnState === 'loading'}}">
+                        <view class="loading-spinner"></view>
+                    </view>
+                    
+                    <!-- 成功状态 -->
+                    <view class="state-btn-icon success" wx:elif="{{btnState === 'success'}}">
+                        <x-icon name="check" size="24px" color="#fff" />
+                    </view>
+                    
+                    <!-- 错误状态 -->
+                    <view class="state-btn-icon error" wx:elif="{{btnState === 'error'}}">
+                        <x-icon name="x" size="24px" color="#fff" />
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+
+    <!-- 模式4: 双按钮（上一步/下一步） -->
+    <block wx:elif="{{mode === 'dual-button'}}">
+        <view class="dual-button-layout">
+            <view wx:if="{{showSecondary}}" class="secondary-btn" bindtap="handleSecondaryTap">
+                {{secondaryText}}
+            </view>
+            <view class="primary-btn-wrap {{!showSecondary ? 'full' : ''}}">
+                <x-button tone="primary" block round disabled="{{disabled}}" text="{{text}}" bind:click="handleTap" />
+            </view>
+        </view>
+    </block>
+</view>
+</root-portal>

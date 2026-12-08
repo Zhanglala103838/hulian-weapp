@@ -1,0 +1,18 @@
+<view wx:if="{{rendered}}" class="dr-root {{shown ? 'is-shown' : ''}}">
+  <view class="dr-mask" bindtap="onMaskTap" catchtouchmove="noop"></view>
+  <view
+    class="dr-panel dr-pos-{{placement}} {{safeArea ? 'dr-safe' : ''}}"
+    style="{{panelStyle}}"
+  >
+    <view wx:if="{{placement === 'bottom'}}" class="dr-handle" catchtouchmove="noop"></view>
+    <view wx:if="{{title || closable}}" class="dr-header" catchtouchmove="noop">
+      <text class="dr-title">{{title}}</text>
+      <view wx:if="{{closable}}" class="dr-close" hover-class="dr-close--hover" bindtap="onClose">×</view>
+    </view>
+    <scroll-view type="list" scroll-y class="dr-body">
+      <view class="dr-content">
+        <slot />
+      </view>
+    </scroll-view>
+  </view>
+</view>

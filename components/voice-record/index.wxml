@@ -1,0 +1,26 @@
+<view class="x-vr {{disabled ? 'is-disabled' : ''}}">
+  <!-- 录音中浮层状态条 -->
+  <view wx:if="{{recording}}" class="x-vr__hud {{canceling ? 'is-canceling' : ''}}">
+    <view class="x-vr__waves">
+      <view class="x-vr__bar x-vr__bar--1"></view>
+      <view class="x-vr__bar x-vr__bar--2"></view>
+      <view class="x-vr__bar x-vr__bar--3"></view>
+      <view class="x-vr__bar x-vr__bar--4"></view>
+      <view class="x-vr__bar x-vr__bar--5"></view>
+    </view>
+    <text class="x-vr__time">{{formattedTime}}</text>
+    <text class="x-vr__hint">{{canceling ? '松开手指，取消发送' : '手指上滑，取消录制'}}</text>
+  </view>
+
+  <!-- 按住说话触控条 -->
+  <view
+    class="x-vr__btn {{recording ? 'is-recording' : ''}} {{canceling ? 'is-canceling' : ''}}"
+    catchtouchstart="onTouchStart"
+    catchtouchmove="onTouchMove"
+    catchtouchend="onTouchEnd"
+    catchtouchcancel="onTouchCancel"
+  >
+    <view class="x-vr__mic-dot {{recording ? 'is-live' : ''}}"></view>
+    <text class="x-vr__label">{{recording ? (canceling ? cancelText : recordingText) : idleText}}</text>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+<view class="pc-root">
+  <view wx:if="{{rendered}}" class="pc-backdrop" bindtap="onCancel"></view>
+  <view class="pc-trigger" bindtap="onToggle">
+    <slot />
+  </view>
+  <view wx:if="{{rendered}}" class="pc-bubble pc-pos-{{placement}} {{isOpen ? 'is-open' : ''}}">
+    <view class="pc-arrow pc-arrow-{{placement}}"></view>
+    <view class="pc-head">
+      <view class="pc-icon {{danger ? 'is-danger' : ''}}">!</view>
+      <text class="pc-title">{{title}}</text>
+    </view>
+    <view class="pc-actions">
+      <view class="pc-btn pc-btn-cancel" hover-class="pc-btn--hover" bindtap="onCancel">
+        {{cancelText}}
+      </view>
+      <view
+        class="pc-btn {{danger ? 'pc-btn-danger' : 'pc-btn-confirm'}}"
+        hover-class="pc-btn--hover"
+        bindtap="onConfirm"
+      >
+        {{confirmText}}
+      </view>
+    </view>
+  </view>
+</view>

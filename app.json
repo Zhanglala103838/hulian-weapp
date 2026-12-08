@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/my/index",
+    "pages/login/index",
+    "pages/demo/index",
+    "pages/demo/themes/index",
+    "pages/demo/blocks/index",
+    "pages/demo/pages/index",
+    "pages/demo/template-preview/index",
+    "pages/demo/scene-preview/index",
+    "pages/demo/base/index",
+    "pages/demo/layout/index",
+    "pages/demo/typography/index",
+    "pages/demo/form/index",
+    "pages/demo/forms-kit/index",
+    "pages/demo/nav/index",
+    "pages/demo/navigation/index",
+    "pages/demo/data/index",
+    "pages/demo/data-kit/index",
+    "pages/demo/overlay/index",
+    "pages/demo/feedback/index",
+    "pages/demo/ai/index",
+    "pages/demo/decoration/index",
+    "pages/demo/page/index",
+    "pages/demo/scaffold/index",
+    "pages/demo/gen/index",
+    "pages/webview/index",
+    "pages/network-error/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#fafaf9",
+    "navigationBarTitleText": "Hulian Weapp",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fafaf9"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/demo/index", "text": "组件" },
+      { "pagePath": "pages/demo/blocks/index", "text": "区块" },
+      { "pagePath": "pages/demo/pages/index", "text": "页面" },
+      { "pagePath": "pages/my/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,166 @@
+/* 组件宿主样式：确保占满父容器宽度 */
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* 瀑布流容器 */
+.waterfall-container {
+  display: flex;
+  gap: 16rpx;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 24rpx;
+}
+
+/* 列容器 */
+.waterfall-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 单个卡片 */
+.waterfall-item {
+  width: 100%;
+  /* background: #fff; */
+  /* border-radius: 16rpx; */
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  /* box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05); */
+  border-radius: 32rpx;
+  box-shadow: 0rpx 2rpx 6rpx 0rpx rgba(0, 0, 0, 0.05),0rpx 8rpx 14rpx -4rpx rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 1);
+}
+
+.mock-item {
+  /* Mock模式下额外样式，如果需要 */
+}
+
+/* 图片区域 */
+.item-img-box {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  /* background: #f0f0f0; */
+}
+
+/* Mock图片占位 */
+.mock-img-placeholder {
+  width: 100%;
+  background-color: var(--color-bg-subtle, #f2f1ee);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.real-image {
+  width: 100%;
+  display: block; /* 消除图片底部空隙 */
+}
+
+.img-skeleton {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg-subtle, #f2f1ee);
+}
+
+/* 图片加载过渡 */
+.img-wrapper {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.img-wrapper.loaded {
+  opacity: 1;
+}
+
+/* 内容区域 */
+.item-content {
+  padding: 16rpx;
+}
+
+.item-title {
+  font-size: 28rpx;
+  color: var(--color-text, #1d1d1f);
+  line-height: 40rpx;
+  margin-bottom: 16rpx;
+  text-align: justify;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Mock 文字占位 */
+.mock-text-line {
+  background-color: var(--color-bg-subtle, #f2f1ee);
+  border-radius: 6rpx;
+}
+
+.title-line {
+  width: 90%;
+  height: 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.user-line {
+  width: 60%;
+  height: 24rpx;
+}
+
+/* 底部栏 */
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  overflow: hidden;
+}
+
+.user-avatar {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  background-color: var(--color-bg-subtle, #f2f1ee);
+}
+
+.user-name {
+  font-size: 22rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.praise-box {
+  display: flex;
+  align-items: center;
+  height: 32rpx;
+}
+
+.praise-count {
+  font-size: 22rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  margin-left: 6rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 心形图标 - 适配 x-icon */
+.heart-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}

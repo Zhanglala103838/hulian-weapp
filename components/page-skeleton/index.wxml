@@ -1,0 +1,76 @@
+<view class="ps-wrap" style="padding-top: {{topGap}}rpx;">
+  <!-- 首页 / 门户骨架 -->
+  <block wx:if="{{type === 'home'}}">
+    <view class="ps-card ps-hero">
+      <view class="ps-row">
+        <view class="ps-avatar ps-shimmer"></view>
+        <view class="ps-col">
+          <view class="ps-line ps-w45 ps-h32 ps-shimmer"></view>
+          <view class="ps-line ps-w30 ps-h22 ps-mt14 ps-shimmer"></view>
+        </view>
+      </view>
+      <view class="ps-bar ps-mt24 ps-shimmer"></view>
+    </view>
+    <view class="ps-card ps-grid4">
+      <view class="ps-grid-item" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="ps-icon ps-shimmer"></view>
+        <view class="ps-line ps-w60 ps-h20 ps-mt12 ps-shimmer"></view>
+      </view>
+    </view>
+    <view class="ps-banner ps-shimmer"></view>
+  </block>
+
+  <!-- 详情页骨架 -->
+  <block wx:elif="{{type === 'detail'}}">
+    <view class="ps-card">
+      <view class="ps-row">
+        <view class="ps-cover ps-shimmer"></view>
+        <view class="ps-col">
+          <view class="ps-line ps-w80 ps-h32 ps-shimmer"></view>
+          <view class="ps-line ps-w55 ps-h22 ps-mt16 ps-shimmer"></view>
+          <view class="ps-line ps-w65 ps-h22 ps-mt14 ps-shimmer"></view>
+        </view>
+      </view>
+    </view>
+    <view class="ps-card">
+      <view class="ps-line ps-w35 ps-h28 ps-shimmer"></view>
+      <view class="ps-line ps-w100 ps-h22 ps-mt18 ps-shimmer"></view>
+      <view class="ps-line ps-w85 ps-h22 ps-mt12 ps-shimmer"></view>
+    </view>
+  </block>
+
+  <!-- 汇总 + 列表骨架 -->
+  <block wx:elif="{{type === 'summary-list'}}">
+    <view class="ps-card">
+      <view class="ps-line ps-w35 ps-h22 ps-shimmer"></view>
+      <view class="ps-line ps-w50 ps-h36 ps-mt16 ps-shimmer"></view>
+      <view class="ps-line ps-w65 ps-h20 ps-mt14 ps-shimmer"></view>
+    </view>
+    <view class="ps-card" wx:for="{{rows}}" wx:key="*this">
+      <view class="ps-line ps-w70 ps-h28 ps-shimmer"></view>
+      <view class="ps-line ps-w100 ps-h22 ps-mt14 ps-shimmer"></view>
+    </view>
+  </block>
+
+  <!-- 表单骨架 -->
+  <block wx:elif="{{type === 'form'}}">
+    <view class="ps-card" wx:for="{{rows}}" wx:key="*this">
+      <view class="ps-line ps-w40 ps-h24 ps-shimmer"></view>
+      <view class="ps-input ps-mt16 ps-shimmer"></view>
+    </view>
+  </block>
+
+  <!-- 默认列表骨架 -->
+  <block wx:else>
+    <view class="ps-card" wx:for="{{rows}}" wx:key="*this">
+      <view class="ps-row">
+        <view class="ps-thumb ps-shimmer"></view>
+        <view class="ps-col">
+          <view class="ps-line ps-w75 ps-h28 ps-shimmer"></view>
+          <view class="ps-line ps-w55 ps-h22 ps-mt14 ps-shimmer"></view>
+          <view class="ps-line ps-w40 ps-h20 ps-mt14 ps-shimmer"></view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

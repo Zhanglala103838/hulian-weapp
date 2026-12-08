@@ -1,0 +1,163 @@
+/* components/alert/index.wxss — 语义提示条 */
+.al-root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm, 16rpx);
+  padding: 22rpx 24rpx;
+  border-radius: var(--radius-control, 20rpx);
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.al-icon {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  margin-top: 2rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+}
+
+.al-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.al-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  line-height: 1.4;
+}
+
+.al-desc {
+  margin-top: 6rpx;
+  font-size: var(--font-sm, 24rpx);
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.al-close {
+  flex-shrink: 0;
+  width: 44rpx;
+  height: 44rpx;
+  margin: -6rpx -8rpx -6rpx 0;
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-lg, 32rpx);
+  line-height: 1;
+  opacity: 0.68;
+}
+
+.al-close--hover {
+  opacity: 1;
+}
+
+/* soft 变体 */
+.al-variant-soft.al-tone-info {
+  background: var(--color-primary-soft, #eef3fd);
+  border-color: var(--color-primary-border, #c7d7fa);
+  color: var(--color-primary, #2f5ce0);
+}
+.al-variant-soft.al-tone-info .al-icon {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.al-variant-soft.al-tone-success {
+  background: var(--color-success-soft, #ecfdf3);
+  border-color: var(--color-success-border, #bbf7d0);
+  color: var(--color-success, #16a34a);
+}
+.al-variant-soft.al-tone-success .al-icon {
+  background: var(--color-success, #16a34a);
+  color: var(--color-success-foreground, #ffffff);
+}
+
+.al-variant-soft.al-tone-warning {
+  background: var(--color-warning-soft, #fffbeb);
+  border-color: var(--color-warning-border, #fde68a);
+  color: var(--color-warning, #d97706);
+}
+.al-variant-soft.al-tone-warning .al-icon {
+  background: var(--color-warning, #d97706);
+  color: var(--color-warning-foreground, #ffffff);
+}
+
+.al-variant-soft.al-tone-danger {
+  background: var(--color-danger-soft, #fef2f2);
+  border-color: var(--color-danger-border, #fecaca);
+  color: var(--color-danger, #dc2626);
+}
+.al-variant-soft.al-tone-danger .al-icon {
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+}
+
+/* outline 变体 */
+.al-variant-outline {
+  background: var(--color-bg-card, #ffffff);
+}
+.al-variant-outline.al-tone-info {
+  border-color: var(--color-primary, #2f5ce0);
+  color: var(--color-primary, #2f5ce0);
+}
+.al-variant-outline.al-tone-info .al-icon {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.al-variant-outline.al-tone-success {
+  border-color: var(--color-success, #16a34a);
+  color: var(--color-success, #16a34a);
+}
+.al-variant-outline.al-tone-success .al-icon {
+  background: var(--color-success-soft, #ecfdf3);
+  color: var(--color-success, #16a34a);
+}
+
+.al-variant-outline.al-tone-warning {
+  border-color: var(--color-warning, #d97706);
+  color: var(--color-warning, #d97706);
+}
+.al-variant-outline.al-tone-warning .al-icon {
+  background: var(--color-warning-soft, #fffbeb);
+  color: var(--color-warning, #d97706);
+}
+
+.al-variant-outline.al-tone-danger {
+  border-color: var(--color-danger, #dc2626);
+  color: var(--color-danger, #dc2626);
+}
+.al-variant-outline.al-tone-danger .al-icon {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+}
+
+/* solid 变体 */
+.al-variant-solid.al-tone-info {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+.al-variant-solid.al-tone-success {
+  background: var(--color-success, #16a34a);
+  color: var(--color-success-foreground, #ffffff);
+}
+.al-variant-solid.al-tone-warning {
+  background: var(--color-warning, #d97706);
+  color: var(--color-warning-foreground, #ffffff);
+}
+.al-variant-solid.al-tone-danger {
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+}
+.al-variant-solid .al-icon {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}

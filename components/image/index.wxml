@@ -1,0 +1,20 @@
+<view
+  class="x-img x-img--r-{{round ? 'full' : radius}}"
+  style="width: {{width}}; height: {{height}};"
+  bindtap="onTap"
+>
+  <image
+    wx:if="{{src}}"
+    class="x-img__el {{status === 'loaded' ? 'is-loaded' : ''}}"
+    src="{{src}}"
+    mode="{{mode}}"
+    lazy-load="{{lazyLoad}}"
+    bindload="onLoad"
+    binderror="onError"
+  />
+  <view wx:if="{{status === 'loading' && showLoading}}" class="x-img__placeholder x-img__shimmer"></view>
+  <view wx:elif="{{status === 'error' && showError}}" class="x-img__error">
+    <text class="x-img__err-icon">◫</text>
+    <text class="x-img__err-text">{{errorText}}</text>
+  </view>
+</view>

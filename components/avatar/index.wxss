@@ -1,0 +1,110 @@
+/* components/avatar/index.wxss — 头像组件 */
+:host {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.av-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.av-size-xs {
+  width: 48rpx;
+  height: 48rpx;
+  font-size: var(--font-2xs, 20rpx);
+}
+
+.av-size-sm {
+  width: 64rpx;
+  height: 64rpx;
+  font-size: var(--font-sm, 24rpx);
+}
+
+.av-size-md {
+  width: 80rpx;
+  height: 80rpx;
+  font-size: var(--font-md, 28rpx);
+}
+
+.av-size-lg {
+  width: 96rpx;
+  height: 96rpx;
+  font-size: var(--font-lg, 32rpx);
+}
+
+.av-size-xl {
+  width: 120rpx;
+  height: 120rpx;
+  font-size: var(--font-xl, 36rpx);
+}
+
+.av-body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+}
+
+.av-shape-circle {
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+.av-shape-rounded {
+  border-radius: var(--radius-md, 20rpx);
+}
+
+.av-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.av-initial {
+  font-weight: var(--font-semibold, 600);
+  line-height: 1;
+}
+
+.av-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 4rpx solid var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.av-size-xs .av-status,
+.av-size-sm .av-status {
+  width: 16rpx;
+  height: 16rpx;
+  border-width: 3rpx;
+}
+
+.av-size-xl .av-status {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.av-status-online {
+  background: var(--color-success, #16a34a);
+}
+
+.av-status-busy {
+  background: var(--color-danger, #dc2626);
+}
+
+.av-status-offline {
+  background: var(--color-text-disabled, #aeaeb2);
+}

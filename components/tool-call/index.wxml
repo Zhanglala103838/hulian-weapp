@@ -1,0 +1,33 @@
+<view class="x-tool x-tool--{{status}}">
+  <view
+    class="x-tool-head {{expandable ? 'u-pressable' : ''}}"
+    hover-class="{{expandable ? 'u-pressable--active' : ''}}"
+    bindtap="onToggle"
+  >
+    <view class="x-tool-left">
+      <view class="x-tool-badge x-tool-badge--{{status}}">
+        <view wx:if="{{status === 'running'}}" class="x-tool-spinner"></view>
+        <text wx:elif="{{status === 'success'}}">✓</text>
+        <text wx:else>!</text>
+      </view>
+      <text class="x-tool-name font-mono">{{name}}</text>
+    </view>
+
+    <view class="x-tool-right">
+      <text wx:if="{{duration}}" class="x-tool-duration u-tabular-nums">{{duration}}</text>
+      <text class="x-tool-status x-tool-status--{{status}}">{{statusLabel}}</text>
+      <text wx:if="{{expandable}}" class="x-tool-arrow {{open ? 'x-tool-arrow--open' : ''}}">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{open && (inputSummary || outputSummary)}}" class="x-tool-body">
+    <view wx:if="{{inputSummary}}" class="x-tool-section">
+      <text class="x-tool-label">入参</text>
+      <text class="x-tool-code font-mono" user-select="{{true}}">{{inputSummary}}</text>
+    </view>
+    <view wx:if="{{outputSummary}}" class="x-tool-section">
+      <text class="x-tool-label">返回</text>
+      <text class="x-tool-code font-mono" user-select="{{true}}">{{outputSummary}}</text>
+    </view>
+  </view>
+</view>

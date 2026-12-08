@@ -1,0 +1,190 @@
+/* pages/demo/shared.wxss — demo 各页共享样式（Apple 式安静高级感 Showcase） */
+.demo-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: 28rpx 36rpx calc(220rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  transition: background-color 0.28s ease;
+}
+
+.demo-header {
+  padding: 12rpx 8rpx 32rpx;
+}
+.demo-header-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.5rpx;
+}
+.demo-header-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.demo-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 8rpx 4rpx 28rpx;
+}
+
+.demo-focus-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-focus-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.5rpx;
+  line-height: 1.2;
+}
+
+.demo-focus-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.demo-focus-all {
+  flex-shrink: 0;
+  padding: 10rpx 22rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* 单组件专属页：去掉冗余外层卡片框，还原 Vant 式开放画布多场景分节展示 */
+.demo-page--focus .demo-focus-bar {
+  display: none;
+}
+
+.demo-page--focus .demo-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  margin-bottom: 0;
+}
+
+.demo-page--focus .demo-card-head {
+  display: none;
+}
+
+.demo-page--focus .demo-card-body {
+  padding: 0;
+}
+
+/* Vant 风格分节展示原语 */
+.v-sec {
+  margin-bottom: 40rpx;
+}
+
+.v-sec:last-child {
+  margin-bottom: 0;
+}
+
+.v-title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 20rpx;
+  padding-left: 4rpx;
+}
+
+.v-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.v-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.v-box {
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-container, 28rpx);
+  overflow: hidden;
+}
+
+.v-box--overflow {
+  overflow: visible;
+}
+
+/* 组件卡片：头部（名称+说明）+ 演示区 */
+.demo-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  border: 1rpx solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 28rpx;
+  overflow: hidden;
+}
+.demo-card--overflow {
+  overflow: visible;
+}
+.demo-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  padding: 28rpx 32rpx 22rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+.demo-card-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.demo-card-desc {
+  font-size: 23rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+.demo-card-body {
+  padding: 28rpx 32rpx 32rpx;
+}
+
+/* 统一柔化 demo 页内直接子演示按钮，告别微信默认绿/灰方框按钮，且不穿透自定义组件内部 button */
+.demo-card-body > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 68rpx;
+  padding: 0 32rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+}
+.demo-card-body > button::after {
+  border: none;
+}
+
+.demo-note {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.demo-poster-img {
+  width: 100%;
+  margin-top: var(--space-sm);
+  border-radius: var(--radius-md);
+}

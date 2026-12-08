@@ -1,0 +1,14 @@
+<view class="x-bc">
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="x-bc-entry"
+  >
+    <text
+      class="x-bc-label {{index === items.length - 1 ? 'x-bc-label--current' : (clickable ? 'x-bc-label--link' : '')}}"
+      data-index="{{index}}"
+      bindtap="onItemTap"
+    >{{item.label}}</text>
+    <text wx:if="{{index < items.length - 1}}" class="x-bc-sep">{{separator}}</text>
+  </view>
+</view>

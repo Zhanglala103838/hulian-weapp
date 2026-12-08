@@ -1,0 +1,16 @@
+<view
+  class="x-cb {{disabled ? 'is-disabled' : ''}}"
+  hover-class="{{disabled ? 'none' : 'x-cb--active'}}"
+  hover-stay-time="60"
+  bindtap="onToggle"
+>
+  <view class="x-cb__box x-cb__box--{{shape}} {{checked || indeterminate ? 'is-checked' : ''}}">
+    <text wx:if="{{indeterminate}}" class="x-cb__mark">–</text>
+    <text wx:elif="{{checked}}" class="x-cb__mark">✓</text>
+  </view>
+  <view wx:if="{{label || desc}}" class="x-cb__content">
+    <view wx:if="{{label}}" class="x-cb__label">{{label}}</view>
+    <view wx:if="{{desc}}" class="x-cb__desc">{{desc}}</view>
+  </view>
+  <slot wx:else />
+</view>

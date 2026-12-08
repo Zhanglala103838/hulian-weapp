@@ -1,0 +1,6 @@
+<view class="x-aspect-ratio" style="border-radius: {{radius}};">
+  <view class="x-aspect-ratio__sizer" style="padding-top: {{paddingTop}};" />
+  <view class="x-aspect-ratio__body">
+    <slot />
+  </view>
+</view>

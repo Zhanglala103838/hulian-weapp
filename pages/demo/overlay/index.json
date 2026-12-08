@@ -1,0 +1,20 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "反馈浮层",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-base-popup": "/components/base-popup/index",
+    "x-login-popup": "/components/login-popup/index",
+    "x-page-access-guard": "/components/page-access-guard/index",
+    "x-float-menu": "/components/float-menu/index",
+    "x-policy-agreement-popup": "/components/policy-agreement-popup/index",
+    "x-success-dialog": "/components/success-dialog/index",
+    "x-rule-dialog": "/components/rule-dialog/index",
+    "x-register-form-popup": "/components/register-form-popup/index",
+    "x-media-viewer": "/components/media-viewer/index",
+    "x-popup-ad": "/components/popup-ad/index",
+    "x-draggable-sheet": "/components/draggable-sheet/index",
+    "x-action-sheet": "/components/action-sheet/index",
+    "x-icon": "/components/icon/index"
+  }
+}

@@ -1,0 +1,37 @@
+/* components/bento-grid/index.wxss — 不对称便当盒网格容器（Skyline 安全百分比等分） */
+:host {
+  display: block;
+}
+
+.bg-root {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bg-cols-2 > view,
+.bg-cols-2 > x-spotlight-card,
+.bg-cols-2 > x-metric-card,
+.bg-cols-2 > x-card {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.bg-cols-3 > view,
+.bg-cols-3 > x-spotlight-card,
+.bg-cols-3 > x-metric-card,
+.bg-cols-3 > x-card {
+  width: 31.8%;
+  box-sizing: border-box;
+}
+
+.bg-cols-4 > view,
+.bg-cols-4 > x-spotlight-card,
+.bg-cols-4 > x-metric-card,
+.bg-cols-4 > x-card {
+  width: 23.5%;
+  box-sizing: border-box;
+}

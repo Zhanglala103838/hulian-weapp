@@ -1,0 +1,12 @@
+<view
+  class="x-dot-pattern x-dot-pattern--r-{{radius}}"
+  style="{{customStyle}}"
+>
+  <view
+    class="x-dot-pattern__bg"
+    style="background-size:{{size}}rpx {{size}}rpx;opacity:{{opacity}};"
+  />
+  <view class="x-dot-pattern__content">
+    <slot />
+  </view>
+</view>

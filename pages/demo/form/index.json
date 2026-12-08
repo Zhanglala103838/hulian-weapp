@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "表单",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-brand-button": "/components/brand-button/index",
+    "x-image-upload-grid": "/components/image-upload-grid/index",
+    "x-area-picker-popup": "/components/area-picker-popup/index",
+    "x-time-slot-picker": "/components/time-slot-picker/index",
+    "x-protocol-agree-row": "/components/protocol-agree-row/index",
+    "x-search-bar": "/components/search-bar/index"
+  }
+}

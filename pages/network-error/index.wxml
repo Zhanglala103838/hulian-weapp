@@ -1,0 +1,9 @@
+<x-nav-bar title="网络异常" showBack="{{true}}" />
+<view class="flex-col flex-center error-page">
+  <view class="error-badge">
+    <x-icon name="warning-o" size="72rpx" color="#6e6e73" />
+  </view>
+  <view class="error-title">网络连接异常</view>
+  <view class="error-sub">请检查当前网络设置后重新尝试</view>
+  <view class="btn-primary btn-sm mt-lg" hover-class="btn-hover" bindtap="onRetry">重新加载</view>
+</view>

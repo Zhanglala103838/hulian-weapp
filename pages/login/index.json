@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "登录",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-icon": "/components/icon/index"
+  }
+}

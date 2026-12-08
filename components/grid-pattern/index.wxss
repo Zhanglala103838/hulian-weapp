@@ -1,0 +1,32 @@
+/* components/grid-pattern/index.wxss */
+.x-grid-pattern {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+}
+
+.x-grid-pattern--r-none { border-radius: 0; }
+.x-grid-pattern--r-sm { border-radius: var(--radius-sm, 12rpx); }
+.x-grid-pattern--r-md { border-radius: var(--radius-md, 20rpx); }
+.x-grid-pattern--r-lg { border-radius: var(--radius-lg, 28rpx); }
+.x-grid-pattern--r-xl { border-radius: var(--radius-xl, 32rpx); }
+
+.x-grid-pattern__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(29, 29, 31, 0.12) 1rpx, transparent 1rpx),
+    linear-gradient(to bottom, rgba(29, 29, 31, 0.12) 1rpx, transparent 1rpx);
+  background-position: 0 0;
+}
+
+.x-grid-pattern__content {
+  position: relative;
+  z-index: 1;
+}

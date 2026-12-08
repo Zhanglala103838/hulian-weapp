@@ -1,0 +1,27 @@
+<view wx:if="{{rendered}}" class="ad-root {{shown ? 'is-shown' : ''}}" catchtouchmove="noop">
+  <view class="ad-mask" bindtap="onMaskTap"></view>
+  <view class="ad-dialog">
+    <view wx:if="{{title}}" class="ad-title">{{title}}</view>
+    <view wx:if="{{content}}" class="ad-content">{{content}}</view>
+    <view class="ad-slot">
+      <slot />
+    </view>
+    <view class="ad-actions">
+      <view
+        wx:if="{{showCancel}}"
+        class="ad-btn ad-btn-cancel"
+        hover-class="ad-btn--hover"
+        bindtap="onCancel"
+      >
+        {{cancelText}}
+      </view>
+      <view
+        class="ad-btn {{danger ? 'ad-btn-danger' : 'ad-btn-confirm'}}"
+        hover-class="ad-btn--hover"
+        bindtap="onConfirm"
+      >
+        {{confirmText}}
+      </view>
+    </view>
+  </view>
+</view>

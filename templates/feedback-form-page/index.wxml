@@ -1,0 +1,128 @@
+<x-page-container bgMode="color" bind:scrollStateChange="handleScrollStateChange">
+  <x-nav-bar slot="nav-bar" title="建议反馈" isScrolled="{{isScrolled}}" mode="light" />
+
+  <view class="main-content">
+    <!-- 导航栏占位 -->
+    <view style="height:216rpx;"></view>
+
+    <!-- 页面顶部操作栏 -->
+    <view class="page-action-bar">
+      <view class="action-link" catch:tap="openRecordPopup">
+        <x-icon name="orders-o" size="28rpx" />
+        <text>反馈记录</text>
+      </view>
+    </view>
+
+    <!-- 反馈类型（宫格单选，枚举来自 data.feedbackTypes） -->
+    <x-content-box title="反馈类型">
+      <view class="type-grid">
+        <view
+          wx:for="{{feedbackTypes}}"
+          wx:key="id"
+          class="type-item {{selectedType === item.id ? 'active' : ''}}"
+          catch:tap="onSelectType"
+          data-type="{{item.id}}"
+        >
+          <x-icon name="{{item.icon}}" size="40rpx" />
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </x-content-box>
+
+    <!-- 反馈内容 -->
+    <x-content-box title="反馈内容">
+      <view class="textarea-wrap">
+        <textarea
+          class="feedback-textarea"
+          placeholder="请详细描述您的建议或遇到的问题（至少{{minContent}}字）"
+          maxlength="{{maxContent}}"
+          bindinput="onContentInput"
+          value="{{content}}"
+        />
+        <view class="textarea-footer">
+          <view class="textarea-hint {{content.length > 0 && content.length < minContent ? 'warning' : ''}}">
+            <text wx:if="{{content.length > 0 && content.length < minContent}}">还需输入{{minContent - content.length}}字</text>
+          </view>
+          <view class="word-count {{content.length >= 450 ? 'warning' : ''}}">{{content.length}}/{{maxContent}}</view>
+        </view>
+      </view>
+    </x-content-box>
+
+    <!-- 图片上传（九宫格，最多 maxImage 张） -->
+    <x-content-box title="上传图片（可选，最多{{maxImage}}张）">
+      <x-image-upload-grid
+        list="{{images}}"
+        maxCount="{{maxImage}}"
+        bind:choose="onChooseImage"
+        bind:change="onImageChange"
+      />
+    </x-content-box>
+
+    <!-- 联系方式 -->
+    <x-content-box title="联系方式（可选）">
+      <input
+        class="contact-input"
+        type="number"
+        placeholder="请输入手机号"
+        maxlength="11"
+        bindinput="onContactInput"
+        value="{{contact}}"
+      />
+    </x-content-box>
+
+    <!-- 底部提交按钮占位 -->
+    <view style="height:160rpx;"></view>
+  </view>
+
+  <!-- 底部提交按钮 -->
+  <x-fixed-bottom-btn
+    mode="button"
+    text="{{submitting ? '提交中...' : '提交反馈'}}"
+    disabled="{{selectedType === 0 || content.length < minContent || submitting}}"
+    bind:click="onSubmit"
+  />
+
+  <!-- 反馈记录弹窗 -->
+  <x-base-popup
+    show="{{showRecordPopup}}"
+    position="bottom"
+    round
+    height="{{70}}"
+    title="反馈记录"
+    bind:close="closeRecordPopup"
+  >
+    <scroll-view class="record-scroll" scroll-y bind:scrolltolower="loadMore">
+      <view class="record-card" wx:for="{{recordList}}" wx:key="id">
+        <view class="record-top">
+          <view class="record-type type-{{item.type}}">{{item.typeName}}</view>
+          <view class="record-status status-{{item.status}}">{{item.statusName}}</view>
+        </view>
+        <view class="record-content">{{item.content}}</view>
+        <view class="record-images" wx:if="{{item.images.length > 0}}">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:for-index="imgIdx"
+            wx:key="imgIdx"
+            src="{{img}}"
+            mode="aspectFill"
+            class="record-img"
+            data-current="{{img}}"
+            data-urls="{{item.images}}"
+            catch:tap="onPreviewRecordImage"
+          />
+        </view>
+        <!-- 官方回复 -->
+        <view class="record-reply" wx:if="{{item.adminReply}}">
+          <view class="reply-label">官方回复</view>
+          <view class="reply-text">{{item.adminReply}}</view>
+          <view class="reply-time" wx:if="{{item.replyAt}}">{{item.replyAt}}</view>
+        </view>
+        <view class="record-time">{{item.createdAt}}</view>
+      </view>
+
+      <!-- 列表状态：loading / empty / nomore / more -->
+      <x-list-state-view status="{{recordStatus}}" emptyText="暂无反馈记录" />
+    </scroll-view>
+  </x-base-popup>
+</x-page-container>

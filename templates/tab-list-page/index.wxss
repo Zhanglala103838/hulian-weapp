@@ -1,0 +1,108 @@
+/* templates/tab-list-page/index.wxss
+   骨架与入场动画走全站体系；颜色/间距/圆角一律 var(--token)，不写死。 */
+@import "/styles/skeleton.wxss";
+
+/* ========== 操作栏（可选变体：保留 N 天 + 清空） ========== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.toolbar-note {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+.toolbar-clear {
+  font-size: var(--font-sm);
+  color: var(--color-primary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+}
+
+/* ========== 列表容器 ========== */
+.list-wrap {
+  padding: var(--space-md);
+}
+
+/* ========== 列表项卡片 ========== */
+.list-item {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.item-title {
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+
+/* 状态戳章：右上角，轻微旋转 */
+.item-stamp {
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+  transform: rotate(-12deg);
+}
+
+.item-desc {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+.item-time {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+.item-amount {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ========== 行级操作按钮 ========== */
+.item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1rpx solid var(--color-border);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140rpx;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.action-btn.is-loading {
+  opacity: 0.6;
+}

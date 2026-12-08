@@ -1,0 +1,28 @@
+<view wx:if="{{expanded && fixed}}" class="x-fab__mask" bindtap="onClose" catchtouchmove="noop" />
+<view
+  class="x-fab x-fab--{{position}} {{fixed ? 'x-fab--fixed' : 'x-fab--abs'}}"
+  style="bottom: {{fixed ? 'calc(' + offsetBottom + 'rpx + env(safe-area-inset-bottom))' : offsetBottom + 'rpx'}};"
+>
+  <view wx:if="{{expanded && actions.length}}" class="x-fab__menu">
+    <view
+      wx:for="{{actions}}"
+      wx:key="key"
+      class="x-fab__item u-pressable"
+      hover-class="u-pressable--active"
+      data-index="{{index}}"
+      bindtap="onActionTap"
+    >
+      <text class="x-fab__item-label">{{item.label}}</text>
+      <view class="x-fab__item-dot">{{item.icon || '•'}}</view>
+    </view>
+  </view>
+
+  <view
+    class="x-fab__btn x-fab__btn--{{tone}} x-fab__btn--{{size}} {{label ? 'x-fab__btn--extended' : ''}} {{expanded ? 'x-fab__btn--open' : ''}} u-pressable"
+    hover-class="u-pressable--active"
+    bindtap="onMainTap"
+  >
+    <text class="x-fab__icon {{expanded ? 'x-fab__icon--rotated' : ''}}">{{icon}}</text>
+    <text wx:if="{{label}}" class="x-fab__label">{{label}}</text>
+  </view>
+</view>

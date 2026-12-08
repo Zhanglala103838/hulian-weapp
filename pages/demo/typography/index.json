@@ -1,0 +1,21 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "排版与动效文字",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-heading": "/components/heading/index",
+    "x-text": "/components/text/index",
+    "x-prose": "/components/prose/index",
+    "x-code-block": "/components/code-block/index",
+    "x-kbd": "/components/kbd/index",
+    "x-typing-text": "/components/typing-text/index",
+    "x-word-rotate": "/components/word-rotate/index",
+    "x-gradient-text": "/components/gradient-text/index",
+    "x-decrypted-text": "/components/decrypted-text/index",
+    "x-blur-text": "/components/blur-text/index",
+    "x-glitch-text": "/components/glitch-text/index",
+    "x-number-ticker": "/components/number-ticker/index",
+    "x-expandable-text": "/components/expandable-text/index",
+    "x-markdown-view": "/components/markdown-view/index"
+  }
+}

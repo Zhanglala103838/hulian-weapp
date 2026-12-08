@@ -1,0 +1,40 @@
+/* components/expandable-text/index.wxss */
+.x-expandable {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: var(--font-md, 28rpx);
+  line-height: 1.65;
+  color: var(--color-text, #1d1d1f);
+  word-break: break-all;
+}
+
+.x-expandable-body--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.x-expandable-action {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--space-xs, 8rpx);
+  padding: 4rpx 0;
+}
+
+.x-expandable-btn {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-primary, #2f5ce0);
+  line-height: 1.4;
+}
+
+.x-expandable-measure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}

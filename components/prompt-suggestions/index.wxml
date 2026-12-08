@@ -1,0 +1,16 @@
+<view class="x-sugg x-sugg--{{layout}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="index"
+    class="x-sugg-item x-sugg-item--{{layout}} u-pressable"
+    hover-class="u-pressable--active"
+    data-index="{{index}}"
+    bindtap="onItemTap"
+  >
+    <view class="x-sugg-main">
+      <text class="x-sugg-label">{{item.label}}</text>
+      <text wx:if="{{item.desc}}" class="x-sugg-desc">{{item.desc}}</text>
+    </view>
+    <text wx:if="{{layout === 'list'}}" class="x-sugg-arrow">↗</text>
+  </view>
+</view>

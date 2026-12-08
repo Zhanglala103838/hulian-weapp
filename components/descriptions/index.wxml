@@ -1,0 +1,13 @@
+<view class="ds-root">
+  <view wx:if="{{title}}" class="ds-title">{{title}}</view>
+  <view class="ds-grid {{columns === 2 ? 'ds-cols-2' : 'ds-cols-1'}} {{bordered ? 'ds-bordered' : ''}}">
+    <view
+      wx:for="{{items}}"
+      wx:key="index"
+      class="ds-item {{columns === 2 ? 'ds-item-vertical' : 'ds-item-horizontal'}} {{bordered ? 'ds-item-bordered' : ''}}"
+    >
+      <text class="ds-label">{{item.label}}</text>
+      <text class="ds-value">{{item.value}}</text>
+    </view>
+  </view>
+</view>

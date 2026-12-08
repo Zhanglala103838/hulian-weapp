@@ -1,0 +1,24 @@
+<view class="po-root">
+  <view wx:if="{{rendered}}" class="po-backdrop" bindtap="onBackdropTap"></view>
+  <view class="po-trigger" bindtap="onToggle">
+    <slot />
+  </view>
+  <view wx:if="{{rendered}}" class="po-bubble po-pos-{{placement}} {{isOpen ? 'is-open' : ''}}">
+    <view class="po-arrow po-arrow-{{placement}}"></view>
+    <view wx:if="{{items.length}}" class="po-menu">
+      <view
+        wx:for="{{items}}"
+        wx:key="index"
+        class="po-item {{item.danger ? 'is-danger' : ''}}"
+        style="transition-delay: {{isOpen ? (index * 25 + 40) : 0}}ms;"
+        hover-class="po-item--hover"
+        data-index="{{index}}"
+        bindtap="onSelectItem"
+      >
+        <text wx:if="{{item.icon}}" class="po-item-icon">{{item.icon}}</text>
+        <text class="po-item-label">{{item.label}}</text>
+      </view>
+    </view>
+    <view wx:elif="{{content}}" class="po-content">{{content}}</view>
+  </view>
+</view>

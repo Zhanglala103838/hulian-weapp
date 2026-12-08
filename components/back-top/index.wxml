@@ -1,0 +1,10 @@
+<view
+  wx:if="{{visible}}"
+  class="x-bt {{fixed ? 'x-bt--fixed' : 'x-bt--inline'}} {{label ? 'x-bt--pill' : 'x-bt--circle'}}"
+  style="{{fixed ? 'right:' + offsetRight + 'rpx;bottom:calc(' + offsetBottom + 'rpx + env(safe-area-inset-bottom));' : ''}}"
+  hover-class="x-bt--hover"
+  bindtap="onBackTop"
+>
+  <text class="x-bt-icon">↑</text>
+  <text wx:if="{{label}}" class="x-bt-label">{{label}}</text>
+</view>

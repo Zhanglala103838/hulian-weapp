@@ -1,0 +1,13 @@
+<view wx:if="{{rendered}}" class="nb-layer">
+  <view class="nb-card nb-tone-{{tone}} {{shown ? 'is-shown' : ''}}" bindtap="onCardTap">
+    <view class="nb-icon">{{iconChar}}</view>
+    <view class="nb-body">
+      <view class="nb-head">
+        <text wx:if="{{title}}" class="nb-title">{{title}}</text>
+        <text wx:if="{{time}}" class="nb-time">{{time}}</text>
+      </view>
+      <view wx:if="{{message}}" class="nb-msg">{{message}}</view>
+    </view>
+    <view wx:if="{{closable}}" class="nb-close" hover-class="nb-close--hover" catchtap="onClose">×</view>
+  </view>
+</view>

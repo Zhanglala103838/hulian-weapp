@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "个人中心",
+  "usingComponents": {
+    "x-page-container": "/components/page-container/index",
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-content-box": "/components/content-box/index",
+    "x-grid-nav": "/components/grid-nav/index",
+    "x-sub-tabs": "/components/sub-tabs/index",
+    "x-empty": "/components/empty/index",
+    "x-icon": "/components/icon/index"
+  }
+}

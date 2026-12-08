@@ -1,0 +1,29 @@
+<!-- progress-timeline 纵向步骤进度时间线 -->
+<view class="ptl">
+  <view
+    wx:for="{{_list}}"
+    wx:key="index"
+    class="ptl-item {{item.last ? 'is-last' : ''}}"
+    data-index="{{index}}"
+    bindtap="onStepTap"
+  >
+    <!-- 圆点：done 填充 / active 放大带图标 / pending 灰 -->
+    <view class="ptl-dot {{item.state}}">
+      <x-icon
+        wx:if="{{item.state === 'active'}}"
+        name="{{activeIcon}}"
+        size="28rpx"
+        color="{{activeIconColor}}"
+      />
+    </view>
+
+    <!-- 连接线：非末步才渲染，本步完成即染色 -->
+    <view wx:if="{{!item.last}}" class="ptl-line {{item.lineDone ? 'done' : ''}}"></view>
+
+    <!-- 文案 -->
+    <view class="ptl-content">
+      <view class="ptl-label {{item.state}}">{{item.label}}</view>
+      <view wx:if="{{item.desc}}" class="ptl-desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

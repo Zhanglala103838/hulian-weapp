@@ -1,0 +1,33 @@
+<x-popup
+  show="{{show}}"
+  bare="{{true}}"
+  position="bottom"
+  round
+  z-index="{{zIndex}}"
+  lock-scroll="{{true}}"
+  safe-area-inset-bottom="{{true}}"
+  bind:close="onCancel"
+>
+  <view catchtouchmove="noop">
+    <view class="area-picker-header">
+      <view class="area-picker-cancel" catch:tap="onCancel">取消</view>
+      <view class="area-picker-title">{{title}}</view>
+      <view class="area-picker-confirm" catch:tap="onConfirm">确定</view>
+    </view>
+    <picker-view
+      class="area-picker-view"
+      value="{{pickerValue}}"
+      bindchange="onPickerChange"
+    >
+      <picker-view-column>
+        <view class="area-picker-item" wx:for="{{provinceList}}" wx:key="code">{{item.name}}</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view class="area-picker-item" wx:for="{{cityList}}" wx:key="code">{{item.name}}</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view class="area-picker-item" wx:for="{{areaList}}" wx:key="code">{{item.name}}</view>
+      </picker-view-column>
+    </picker-view>
+  </view>
+</x-popup>

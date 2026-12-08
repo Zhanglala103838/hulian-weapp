@@ -1,0 +1,4 @@
+<view class="x-tag x-tag--{{tone}} x-tag--{{variant}} x-tag--{{size}}">
+  <text wx:if="{{text}}">{{text}}</text>
+  <slot wx:else></slot>
+</view>

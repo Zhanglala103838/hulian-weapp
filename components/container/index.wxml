@@ -1,0 +1,6 @@
+<view
+  class="x-container x-container--{{size}}"
+  style="padding: {{paddingY}}rpx {{paddingX}}rpx;"
+>
+  <slot />
+</view>

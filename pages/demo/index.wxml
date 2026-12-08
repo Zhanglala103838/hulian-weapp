@@ -1,0 +1,102 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="组件" showBack="{{false}}" compact="{{navCompact}}" bind:ready="onNavReady" />
+<view class="demo-page comp-page">
+  <view class="demo-header comp-header {{keyword ? 'is-searching' : ''}}">
+    <view class="demo-header-title">组件目录</view>
+    <view class="demo-header-sub">{{totalCount}} 个组件，15 个分组</view>
+  </view>
+
+  <!-- 吸顶搜索 + 分组快筛 -->
+  <view class="search-wrap sticky-search" style="top: {{navHeight}}px;">
+    <x-search-bar
+      value="{{keyword}}"
+      placeholder="搜索组件"
+      bind:input="onSearchInput"
+      bind:clear="onClearSearch"
+    />
+    <view wx:if="{{!keyword}}" class="group-chips">
+      <x-chip-bar items="{{groupChips}}" active="{{activeGroup}}" bind:change="onGroupFilter" />
+    </view>
+  </view>
+
+  <!-- 搜索态：直达匹配组件专属页 -->
+  <block wx:if="{{keyword}}">
+    <view wx:if="{{searchResults.length}}" class="result-list">
+      <view
+        wx:for="{{searchResults}}"
+        wx:key="name"
+        class="result-item card result-item--enter"
+        style="animation-delay: {{index < 10 ? index * 25 : 250}}ms;"
+        hover-class="cat-entry--hover"
+        data-cat="{{item.catId}}"
+        data-name="{{item.name}}"
+        data-desc="{{item.desc}}"
+        bindtap="onOpenComp"
+      >
+        <view class="flex-1">
+          <view class="flex-align" style="gap: 12rpx;">
+            <text class="result-name">{{item.name}}</text>
+            <x-tag text="{{item.catName}}" tone="primary" size="sm" />
+          </view>
+          <view class="result-desc">{{item.desc}}</view>
+        </view>
+        <x-icon name="arrow" size="28rpx" color="#aeaeb2" />
+      </view>
+    </view>
+    <x-empty-state
+      wx:else
+      title="未找到匹配组件"
+      subtitle="换个关键词试试，或清空后按分组浏览"
+      action-text="清空搜索"
+      bind:action="onClearSearch"
+    />
+  </block>
+
+  <!-- 浏览态：分组标题 + 组内完整组件列表 -->
+  <block wx:else>
+    <view class="theme-banner card" hover-class="cat-entry--hover" data-id="themes" bindtap="onEnter">
+      <view class="theme-banner-icon">
+        <x-icon name="brush-o" size="38rpx" color="{{themePrimary}}" />
+      </view>
+      <view class="flex-1">
+        <view class="theme-banner-title">主题与设计令牌实验室</view>
+        <view class="theme-banner-sub">4 套品牌皮肤与亮暗双模即时切换</view>
+      </view>
+      <x-icon name="arrow" size="28rpx" color="#aeaeb2" />
+    </view>
+
+    <view class="group-sections">
+      <view wx:for="{{visibleGroups}}" wx:key="id" class="group-section">
+        <view class="group-head">
+          <view class="group-head-left">
+            <text class="group-title">{{item.name}}</text>
+            <text class="group-count u-tabular-nums">{{item.items.length}}</text>
+          </view>
+          <text class="group-all" data-id="{{item.id}}" bindtap="onEnter">整组预览 ›</text>
+        </view>
+
+        <view class="group-list card">
+          <block wx:for="{{item.items}}" wx:for-item="comp" wx:for-index="cIdx" wx:key="name">
+            <view
+              class="comp-row"
+              hover-class="comp-row--hover"
+              data-cat="{{comp.catId}}"
+              data-name="{{comp.name}}"
+              data-desc="{{comp.desc}}"
+              bindtap="onOpenComp"
+            >
+              <view class="comp-row-main">
+                <text class="comp-row-name">{{comp.name}}</text>
+                <text class="comp-row-desc">{{comp.desc}}</text>
+              </view>
+              <x-icon name="arrow" size="26rpx" color="#aeaeb2" />
+            </view>
+            <view wx:if="{{cIdx < item.items.length - 1}}" class="comp-row-sep"></view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
+
+</view>

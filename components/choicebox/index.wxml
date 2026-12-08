@@ -1,0 +1,22 @@
+<view class="x-chb {{columns >= 2 ? 'x-chb--grid' : 'x-chb--stack'}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="value"
+    class="x-chb__card {{item.selected ? 'is-selected' : ''}} {{item.disabled ? 'is-disabled' : ''}} {{columns >= 2 ? 'is-half' : ''}}"
+    hover-class="{{item.disabled ? 'none' : 'x-chb__card--active'}}"
+    hover-stay-time="70"
+    data-index="{{index}}"
+    bindtap="onSelect"
+  >
+    <view class="x-chb__top">
+      <view class="x-chb__title-wrap">
+        <text class="x-chb__title">{{item.title}}</text>
+        <text wx:if="{{item.badge}}" class="x-chb__badge">{{item.badge}}</text>
+      </view>
+      <view class="x-chb__indicator {{multiple ? 'is-square' : 'is-round'}} {{item.selected ? 'is-selected' : ''}}">
+        <text wx:if="{{item.selected}}" class="x-chb__check">✓</text>
+      </view>
+    </view>
+    <view wx:if="{{item.desc}}" class="x-chb__desc">{{item.desc}}</view>
+  </view>
+</view>

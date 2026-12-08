@@ -1,0 +1,16 @@
+<view
+  class="x-meteors x-meteors--r-{{radius}}"
+  style="{{customStyle}}"
+>
+  <view class="x-meteors__sky">
+    <view
+      wx:for="{{meteors}}"
+      wx:key="id"
+      class="x-meteors__item"
+      style="left:{{item.left}}%;top:{{item.top}}%;width:{{item.width}}rpx;animation-delay:{{item.delay}}s;animation-duration:{{item.duration}}s;"
+    />
+  </view>
+  <view class="x-meteors__content">
+    <slot />
+  </view>
+</view>

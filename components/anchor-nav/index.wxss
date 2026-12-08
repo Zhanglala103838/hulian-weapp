@@ -1,0 +1,81 @@
+/* components/anchor-nav/index.wxss — 页内锚点导航条 */
+.x-anc {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg-card, #ffffff);
+}
+
+.x-anc-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.x-anc-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 4rpx;
+}
+
+.x-anc-item {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58rpx;
+  padding: 0 24rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.x-anc-item--hover {
+  opacity: 0.78;
+}
+
+.x-anc--pill .x-anc-item {
+  background: var(--color-bg-subtle, #f2f1ee);
+}
+
+.x-anc--pill .x-anc-item--active {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-anc--underline {
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.x-anc--underline .x-anc-list {
+  padding: 0 4rpx;
+  gap: 8rpx;
+}
+
+.x-anc--underline .x-anc-item {
+  height: 72rpx;
+  border-radius: 0;
+  background: transparent;
+}
+
+.x-anc--underline .x-anc-item--active {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-anc-line {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 0;
+  height: 4rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary, #2f5ce0);
+}
+
+.x-anc-label {
+  line-height: 1.2;
+}

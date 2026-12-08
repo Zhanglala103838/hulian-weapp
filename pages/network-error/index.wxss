@@ -1,0 +1,29 @@
+/* pages/network-error/index.wxss */
+.error-page {
+  min-height: 76vh;
+  padding: 0 48rpx;
+  text-align: center;
+}
+
+.error-badge {
+  width: 136rpx;
+  height: 136rpx;
+  border-radius: 50%;
+  background: var(--color-bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-title {
+  margin-top: 32rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.error-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}

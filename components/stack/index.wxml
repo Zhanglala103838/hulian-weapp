@@ -1,0 +1,6 @@
+<view
+  class="x-stack x-stack--{{direction}} x-stack--align-{{align}} x-stack--justify-{{justify}} {{wrap ? 'x-stack--wrap' : ''}} {{inline ? 'x-stack--inline' : ''}}"
+  style="gap: {{gap}}rpx; {{customStyle}}"
+>
+  <slot />
+</view>

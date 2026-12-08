@@ -1,0 +1,79 @@
+/* components/checkbox-group/index.wxss — 复选框组 */
+.x-cbg {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-cbg--column {
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.x-cbg--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20rpx 32rpx;
+}
+
+.x-cbg__item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  transition: opacity 150ms ease;
+}
+
+.x-cbg__item--active {
+  opacity: 0.78;
+}
+
+.x-cbg__item.is-disabled {
+  opacity: 0.42;
+}
+
+.x-cbg__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38rpx;
+  height: 38rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+  border-radius: 10rpx;
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.2));
+  background: var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+  transition: background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.x-cbg__box.is-checked {
+  background: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary, #2f5ce0);
+}
+
+.x-cbg__mark {
+  color: var(--color-primary-foreground, #ffffff);
+  font-size: 24rpx;
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+}
+
+.x-cbg__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.x-cbg__label {
+  font-size: var(--font-md, 28rpx);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.45;
+}
+
+.x-cbg__desc {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.45;
+}

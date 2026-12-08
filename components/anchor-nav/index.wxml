@@ -1,0 +1,25 @@
+<view class="x-anc x-anc--{{variant}}">
+  <scroll-view type="list"
+    class="x-anc-scroll"
+    scroll-x="true"
+    enable-flex="true"
+    scroll-with-animation="true"
+    scroll-into-view="{{scrollIntoId}}"
+    show-scrollbar="{{false}}"
+  >
+    <view class="x-anc-list">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        id="x-anc-{{index}}"
+        class="x-anc-item {{currentId === item.id ? 'x-anc-item--active' : ''}}"
+        hover-class="x-anc-item--hover"
+        data-index="{{index}}"
+        bindtap="onSelect"
+      >
+        <text class="x-anc-label">{{item.label}}</text>
+        <view wx:if="{{variant === 'underline' && currentId === item.id}}" class="x-anc-line"></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

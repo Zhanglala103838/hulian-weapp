@@ -1,0 +1,81 @@
+<view class="x-cas {{disabled ? 'is-disabled' : ''}}">
+  <!-- 弹层触发栏 -->
+  <view
+    wx:if="{{!inline}}"
+    class="x-cas__trigger {{disabled ? 'is-disabled' : ''}}"
+    hover-class="{{disabled ? 'none' : 'x-cas__trigger--active'}}"
+    hover-stay-time="60"
+    bindtap="onOpen"
+  >
+    <text class="x-cas__value {{displayText ? '' : 'is-placeholder'}}">{{displayText || placeholder}}</text>
+    <text class="x-cas__arrow">›</text>
+  </view>
+
+  <!-- 内联面板 -->
+  <view wx:if="{{inline}}" class="x-cas__panel x-cas__panel--inline">
+    <view class="x-cas__tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="level"
+        class="x-cas__tab {{activeLevel === item.level ? 'is-active' : ''}}"
+        data-level="{{item.level}}"
+        bindtap="onSwitchTab"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+    <scroll-view type="list" class="x-cas__list" scroll-y="{{true}}">
+      <view
+        wx:for="{{currentList}}"
+        wx:key="value"
+        class="x-cas__option {{item.selected ? 'is-selected' : ''}}"
+        hover-class="x-cas__option--active"
+        hover-stay-time="60"
+        data-index="{{index}}"
+        bindtap="onPickItem"
+      >
+        <text class="x-cas__opt-label">{{item.label}}</text>
+        <text wx:if="{{item.selected}}" class="x-cas__opt-mark">✓</text>
+        <text wx:elif="{{item.hasChildren}}" class="x-cas__opt-arrow">›</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 弹层面板 -->
+  <view wx:if="{{!inline && open}}" class="x-cas__mask" catchtouchmove="noop" bindtap="onClose">
+    <view class="x-cas__sheet" catchtap="noop">
+      <view class="x-cas__sheet-head" catchtouchmove="noop">
+        <text class="x-cas__sheet-title">{{title}}</text>
+        <view class="x-cas__close" bindtap="onClose">×</view>
+      </view>
+
+      <view class="x-cas__tabs" catchtouchmove="noop">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="level"
+          class="x-cas__tab {{activeLevel === item.level ? 'is-active' : ''}}"
+          data-level="{{item.level}}"
+          bindtap="onSwitchTab"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+
+      <scroll-view type="list" class="x-cas__list x-cas__list--sheet" scroll-y="{{true}}">
+        <view
+          wx:for="{{currentList}}"
+          wx:key="value"
+          class="x-cas__option {{item.selected ? 'is-selected' : ''}}"
+          hover-class="x-cas__option--active"
+          hover-stay-time="60"
+          data-index="{{index}}"
+          bindtap="onPickItem"
+        >
+          <text class="x-cas__opt-label">{{item.label}}</text>
+          <text wx:if="{{item.selected}}" class="x-cas__opt-mark">✓</text>
+          <text wx:elif="{{item.hasChildren}}" class="x-cas__opt-arrow">›</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

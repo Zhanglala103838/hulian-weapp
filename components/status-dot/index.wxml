@@ -1,0 +1,7 @@
+<view class="sd-root">
+  <view class="sd-dot-wrap">
+    <view wx:if="{{pulse}}" class="sd-pulse sd-tone-{{status}}" />
+    <view class="sd-dot sd-tone-{{status}}" />
+  </view>
+  <text wx:if="{{label}}" class="sd-label">{{label}}</text>
+</view>

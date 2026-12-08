@@ -1,0 +1,17 @@
+<!-- 封禁：最高优先级 -->
+<view class="guard-overlay guard-denied" wx:if="{{isBan}}" catchtouchmove="noop">
+  <x-icon name="shield-o" size="160rpx" color="#d9d9d9" />
+  <view class="guard-denied-text">账号已被限制访问</view>
+  <view class="guard-denied-desc">如有疑问请联系客服</view>
+  <view class="guard-back-btn" catch:tap="onGoBack">返回</view>
+</view>
+
+<!-- 需登录且未登录 -->
+<view class="guard-overlay guard-denied" wx:elif="{{require === 'login' && !isLogin}}" catchtouchmove="noop">
+  <x-icon name="lock" size="160rpx" color="#d9d9d9" />
+  <view class="guard-denied-text">登录后可查看</view>
+  <view class="guard-back-btn" catch:tap="onGoLogin">去登录</view>
+</view>
+
+<!-- 放行 -->
+<slot wx:else />

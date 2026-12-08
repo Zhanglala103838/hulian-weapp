@@ -1,0 +1,3 @@
+<view class="x-grid x-grid--cols-{{columns}}" style="{{gridStyle}}">
+  <slot />
+</view>

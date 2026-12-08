@@ -1,0 +1,32 @@
+/* components/streaming-text/index.wxss */
+.x-stream {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: var(--font-md, 28rpx);
+  line-height: 1.65;
+  color: var(--color-text, #1d1d1f);
+  word-break: break-all;
+}
+
+.x-stream-text {
+  white-space: normal;
+}
+
+.x-stream-cursor {
+  display: inline-flex;
+  margin-left: 4rpx;
+  color: var(--color-primary, #2f5ce0);
+  animation: x-stream-blink 0.95s step-end infinite;
+}
+
+@keyframes x-stream-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-stream-cursor {
+    animation: none;
+  }
+}

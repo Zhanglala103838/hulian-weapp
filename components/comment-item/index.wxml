@@ -1,0 +1,46 @@
+<view class="cm-root">
+  <view class="cm-avatar">
+    <image
+      wx:if="{{avatarSrc && !imgError}}"
+      class="cm-avatar-img"
+      src="{{avatarSrc}}"
+      mode="aspectFill"
+      binderror="onImageError"
+    />
+    <text wx:else class="cm-avatar-text">{{initial}}</text>
+  </view>
+  <view class="cm-body">
+    <view class="cm-header">
+      <text class="cm-author">{{author}}</text>
+      <text wx:if="{{time}}" class="cm-time">{{time}}</text>
+    </view>
+    <view class="cm-content">{{content}}</view>
+    <view class="cm-actions">
+      <view
+        class="cm-action {{liked ? 'cm-action-liked' : ''}}"
+        hover-class="cm-action-hover"
+        hover-stay-time="80"
+        bindtap="onLikeTap"
+      >
+        <text class="cm-action-icon">{{liked ? '♥' : '♡'}}</text>
+        <text class="cm-action-text">{{likes > 0 ? likes : '赞'}}</text>
+      </view>
+      <view
+        class="cm-action"
+        hover-class="cm-action-hover"
+        hover-stay-time="80"
+        bindtap="onReplyTap"
+      >
+        <text class="cm-action-text">回复</text>
+      </view>
+    </view>
+    <view wx:if="{{replies && replies.length > 0}}" class="cm-replies">
+      <view wx:for="{{replies}}" wx:key="index" class="cm-reply-row">
+        <text class="cm-reply-author">{{item.author}}</text>
+        <text class="cm-reply-sep">：</text>
+        <text class="cm-reply-text">{{item.content}}</text>
+        <text wx:if="{{item.time}}" class="cm-reply-time"> {{item.time}}</text>
+      </view>
+    </view>
+  </view>
+</view>

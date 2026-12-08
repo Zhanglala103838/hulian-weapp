@@ -1,0 +1,6 @@
+<view
+  class="x-glass-surface x-glass-surface--r-{{radius}} {{bordered ? 'x-glass-surface--bordered' : ''}}"
+  style="{{customStyle}}"
+>
+  <slot />
+</view>

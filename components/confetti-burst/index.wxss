@@ -1,0 +1,79 @@
+/* components/confetti-burst/index.wxss */
+.x-confetti-burst {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-confetti-burst__stage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.x-confetti-burst__piece {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: x-confetti-pop;
+  animation-timing-function: cubic-bezier(0.16, 0.84, 0.34, 1);
+  animation-fill-mode: forwards;
+}
+
+.x-confetti-burst__piece--rect {
+  border-radius: 3rpx;
+}
+
+.x-confetti-burst__piece--ribbon {
+  border-radius: 4rpx;
+}
+
+.x-confetti-burst__piece--round {
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+.x-confetti-burst__piece--c0 { background: var(--color-chart-1, #2f5ce0); }
+.x-confetti-burst__piece--c1 { background: var(--color-chart-2, #0d9488); }
+.x-confetti-burst__piece--c2 { background: var(--color-chart-3, #d97706); }
+.x-confetti-burst__piece--c3 { background: var(--color-chart-4, #7c3aed); }
+.x-confetti-burst__piece--c4 { background: var(--color-chart-5, #e11d48); }
+
+.x-confetti-burst__content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes x-confetti-pop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.3);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  42% {
+    transform: translate3d(var(--px), var(--py), 0) rotate(calc(var(--rot) * 0.45)) scale(1);
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(var(--ex), var(--ey), 0) rotate(var(--rot)) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-confetti-burst__piece {
+    animation: none;
+    opacity: 0;
+  }
+}

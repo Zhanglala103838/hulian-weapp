@@ -1,0 +1,49 @@
+/* components/divider/index.wxss */
+.x-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-divider__line {
+  flex: 1;
+  height: 0;
+  border-top: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-divider--dashed .x-divider__line {
+  border-top-style: dashed;
+}
+
+.x-divider--hairline .x-divider__line {
+  transform: scaleY(0.5);
+  transform-origin: center;
+}
+
+.x-divider--left .x-divider__line--left {
+  flex: 0 0 40rpx;
+}
+
+.x-divider--right .x-divider__line--right {
+  flex: 0 0 40rpx;
+}
+
+.x-divider__text {
+  padding: 0 20rpx;
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+  white-space: nowrap;
+}
+
+.x-divider-v {
+  display: inline-flex;
+  width: 0;
+  height: 28rpx;
+  vertical-align: middle;
+  border-left: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-divider-v--dashed {
+  border-left-style: dashed;
+}

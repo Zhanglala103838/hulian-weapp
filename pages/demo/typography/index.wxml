@@ -1,0 +1,309 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '排版与动效文字'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">排版与动效文字</view>
+    <view class="demo-header-sub">14 个组件，语义标题 / 文本 / 文章容器 / 代码块 / 按键徽章 / 动效文字 / 数字滚动 / 折叠文本 / Markdown</view>
+  </view>
+
+  <!-- 1. heading -->
+  <view wx:if="{{!focusComp || focusComp === 'heading'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">heading</view>
+      <view class="demo-card-desc">语义标题（level 1~6、字重、对齐与单行省略）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">标题层级（H1 ~ H6）</view>
+        <view class="v-box typo-col">
+          <x-heading level="{{1}}" text="H1 主标题，56rpx" />
+          <x-heading level="{{2}}" text="H2 二级标题，44rpx" />
+          <x-heading level="{{3}}" text="H3 三级标题，36rpx" />
+          <x-heading level="{{4}}" weight="medium" text="H4 卡片标题，32rpx" />
+          <x-heading level="{{5}}" text="H5 副标题，28rpx" />
+          <x-heading level="{{6}}" text="H6 小节标题，24rpx" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">对齐与单行省略</view>
+        <view class="v-box typo-col">
+          <x-heading level="{{5}}" align="center" text="居中对齐标题" />
+          <x-heading level="{{6}}" truncate="{{true}}" text="单行超长省略示例：这是一段很长很长的语义标题文本，超出容器宽度时自动截断显示省略号" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. text -->
+  <view wx:if="{{!focusComp || focusComp === 'text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">text</view>
+      <view class="demo-card-desc">语义色阶、尺码、多行省略、可选中与一键复制</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">层级与语义色</view>
+        <view class="v-box typo-col">
+          <view class="typo-row">
+            <x-text tone="default" text="默认正文" />
+            <x-text tone="secondary" text="次要说明" />
+            <x-text tone="tertiary" text="辅助弱化" />
+          </view>
+          <view class="typo-row">
+            <x-text tone="primary" weight="medium" text="品牌主色" />
+            <x-text tone="success" weight="medium" text="成功状态" />
+            <x-text tone="warning" weight="medium" text="预警提示" />
+            <x-text tone="danger" weight="medium" text="危险告警" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">多行省略与一键复制</view>
+        <view class="v-box typo-col">
+          <x-text tone="secondary" size="sm" lines="{{2}}" text="多行省略演示：当文本内容超过设定的两行上限时，自动在末尾显示省略号，保证列表卡片高度整洁统一、视觉节奏不凌乱。" />
+          <x-text tone="primary" size="sm" copyable="{{true}}" text="ORDER-2026-0818-9527" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. prose -->
+  <view wx:if="{{!focusComp || focusComp === 'prose'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">prose</view>
+      <view class="demo-card-desc">文章排版容器，提供舒适的阅读行高、字距与段落节奏</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">标准长文阅读</view>
+        <view class="v-box">
+          <x-prose size="sm">
+            <view>良好的移动端阅读体验来自克制的排版比例：合适的字号、1.75 倍左右的呼吸行高以及清晰的段落间隔。</view>
+            <view>借助文章排版容器，长文本内容可以保持一致的呼吸感与层次感，减少阅读疲劳。</view>
+          </x-prose>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. code-block -->
+  <view wx:if="{{!focusComp || focusComp === 'code-block'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">code-block</view>
+      <view class="demo-card-desc">行内代码与带语言标签、行号、一键复制的代码块</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">行内代码</view>
+        <view class="v-box">
+          <view class="typo-inline-line">
+            <text class="demo-note">执行命令：</text>
+            <x-code-block inline="{{true}}" code="npm run check:ui" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">多行代码块（带行号与复制）</view>
+        <x-code-block code="{{sampleCode}}" language="js" showLineNumbers="{{true}}" copyable="{{true}}" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. kbd -->
+  <view wx:if="{{!focusComp || focusComp === 'kbd'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">kbd</view>
+      <view class="demo-card-desc">立体边框快捷键徽章，支持单键与组合键</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">单键与组合键</view>
+        <view class="v-box">
+          <view class="typo-row">
+            <x-kbd text="Esc" />
+            <x-kbd keys="{{kbdSearch}}" tone="primary" />
+            <x-kbd keys="{{kbdSave}}" size="sm" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. typing-text -->
+  <view wx:if="{{!focusComp || focusComp === 'typing-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">typing-text</view>
+      <view class="demo-card-desc">打字机逐字动画，支持多句轮播与闪烁光标</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">多句循环打字</view>
+        <view class="v-box">
+          <x-typing-text texts="{{typingTexts}}" speed="{{80}}" loop="{{true}}" cursor="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. word-rotate -->
+  <view wx:if="{{!focusComp || focusComp === 'word-rotate'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">word-rotate</view>
+      <view class="demo-card-desc">垂直翻转轮换词，适合标语动态强调</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">标语词组轮换</view>
+        <view class="v-box">
+          <view class="typo-inline-line">
+            <text class="typo-hero-prefix">让小程序体验</text>
+            <x-word-rotate words="{{rotateWords}}" duration="{{2200}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. gradient-text -->
+  <view wx:if="{{!focusComp || focusComp === 'gradient-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">gradient-text</view>
+      <view class="demo-card-desc">动效渐变文字（gradient / aurora / shiny 三种变体）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">三种流光变体</view>
+        <view class="v-box typo-col">
+          <x-gradient-text variant="gradient" size="xl" text="Gradient 流光渐变标题" />
+          <x-gradient-text variant="aurora" size="xl" text="Aurora 极光呼吸文字" />
+          <x-gradient-text variant="shiny" size="lg" text="Shiny 金属扫光徽标" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. decrypted-text -->
+  <view wx:if="{{!focusComp || focusComp === 'decrypted-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">decrypted-text</view>
+      <view class="demo-card-desc">乱码逐位解码文字，点击文本可随时重放</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">入场自动解码</view>
+        <view class="v-box">
+          <x-decrypted-text text="ACCESS GRANTED 2026" trigger="mount" speed="{{42}}" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">点击触发解码</view>
+        <view class="v-box">
+          <x-decrypted-text text="TAP TO DECRYPT SECRET" trigger="tap" speed="{{38}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. blur-text -->
+  <view wx:if="{{!focusComp || focusComp === 'blur-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">blur-text</view>
+      <view class="demo-card-desc">模糊渐显入场文字，支持延迟与重复触发</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">模糊聚焦入场</view>
+        <view class="v-box typo-col">
+          <x-blur-text text="清晰度随视线自然聚焦" active="{{blurActive}}" delay="{{60}}" />
+          <view class="typo-actions">
+            <view class="typo-pill-btn" hover-class="u-pressable--active" bindtap="onReplayBlur">重播模糊渐显</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. glitch-text -->
+  <view wx:if="{{!focusComp || focusComp === 'glitch-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">glitch-text</view>
+      <view class="demo-card-desc">故障撕裂文字，双着色层切片抖动</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">动效开关控制</view>
+        <view class="v-box typo-col">
+          <x-glitch-text text="CYBER // SIGNAL" active="{{glitchActive}}" />
+          <view class="typo-actions">
+            <view class="typo-pill-btn" hover-class="u-pressable--active" bindtap="onToggleGlitch">
+              {{glitchActive ? '暂停故障动效' : '开启故障动效'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. number-ticker -->
+  <view wx:if="{{!focusComp || focusComp === 'number-ticker'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">number-ticker</view>
+      <view class="demo-card-desc">等宽数字滚动动画，支持千分位、小数位与前后缀</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">金额与计数滚动</view>
+        <view class="v-box typo-col">
+          <view class="typo-ticker-grid">
+            <view class="typo-ticker-item">
+              <view class="typo-hint">本月成交额</view>
+              <x-number-ticker value="{{tickerAmount}}" decimals="{{2}}" prefix="¥" separator="," />
+            </view>
+            <view class="typo-ticker-item">
+              <view class="typo-hint">活跃成员</view>
+              <x-number-ticker value="{{tickerUsers}}" decimals="{{0}}" suffix="人" separator="," />
+            </view>
+          </view>
+          <view class="typo-actions">
+            <view class="typo-pill-btn" hover-class="u-pressable--active" bindtap="onRandomTicker">随机刷新数值</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. expandable-text -->
+  <view wx:if="{{!focusComp || focusComp === 'expandable-text'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">expandable-text</view>
+      <view class="demo-card-desc">长文本折叠/展开组件（默认 3 行折叠）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">3 行折叠与全文展开</view>
+        <view class="v-box">
+          <x-expandable-text text="{{sampleLongText}}" lines="{{3}}" expandText="展开全文" collapseText="收起" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. markdown-view -->
+  <view wx:if="{{!focusComp || focusComp === 'markdown-view'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">markdown-view</view>
+      <view class="demo-card-desc">轻量原生 Markdown 渲染器</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">标题、列表与引用渲染</view>
+        <view class="v-box">
+          <x-markdown-view content="{{sampleMarkdown}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

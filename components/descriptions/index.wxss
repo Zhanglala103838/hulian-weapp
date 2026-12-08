@@ -1,0 +1,105 @@
+/* components/descriptions/index.wxss — 描述信息列表 */
+:host {
+  display: block;
+}
+
+.ds-root {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ds-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  margin-bottom: var(--space-2, 16rpx);
+}
+
+.ds-grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ds-cols-1 .ds-item {
+  width: 100%;
+}
+
+.ds-cols-2 {
+  justify-content: space-between;
+  row-gap: var(--space-2, 16rpx);
+}
+
+.ds-cols-2 .ds-item {
+  width: 48.5%;
+}
+
+.ds-cols-2.ds-bordered .ds-item {
+  width: 50%;
+}
+
+.ds-bordered {
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  border-radius: var(--radius-control, 20rpx);
+  overflow: hidden;
+  gap: 0;
+  background: var(--color-bg-card, #ffffff);
+}
+
+.ds-item {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ds-item-horizontal {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3, 24rpx);
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.ds-item-horizontal:last-child {
+  border-bottom: none;
+}
+
+.ds-item-vertical {
+  flex-direction: column;
+  gap: 6rpx;
+  padding: 16rpx 20rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+}
+
+.ds-item-bordered {
+  padding: 20rpx 24rpx;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.ds-cols-2.ds-bordered .ds-item-bordered {
+  border-right: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.ds-label {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  flex-shrink: 0;
+  line-height: 1.45;
+}
+
+.ds-value {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-medium, 500);
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.ds-item-horizontal .ds-value {
+  text-align: right;
+}

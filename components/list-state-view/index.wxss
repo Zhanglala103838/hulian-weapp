@@ -1,0 +1,72 @@
+/* 列表状态视图样式 — 纯 CSS，色值全部走 tokens 变量 */
+.lsv-block {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 居中态（loading / error / empty）纵向排布 */
+.lsv-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.lsv-empty {
+  padding-top: 100rpx;
+  padding-bottom: 100rpx;
+}
+
+.lsv-tip {
+  margin-top: var(--space-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  text-align: center;
+}
+
+/* 错误态可点击反馈 */
+.lsv-clickable {
+  transition: opacity 0.2s;
+}
+
+.lsv-hover {
+  opacity: 0.6;
+}
+
+/* loading 旋转动画 */
+.lsv-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: lsv-spin 0.8s linear infinite;
+}
+
+@keyframes lsv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 底部 footer（more / nomore）：横向分割线夹文案 */
+.lsv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.lsv-line {
+  width: 25%;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.lsv-footer-text {
+  padding: 0 var(--space-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+}

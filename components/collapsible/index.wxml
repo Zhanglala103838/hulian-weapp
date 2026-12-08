@@ -1,0 +1,16 @@
+<view class="x-col {{bordered ? 'x-col--bordered' : ''}} {{disabled ? 'x-col--disabled' : ''}}">
+  <view
+    class="x-col-trigger"
+    hover-class="{{disabled ? '' : 'x-col-trigger--hover'}}"
+    bindtap="onToggle"
+  >
+    <view class="x-col-heading">
+      <text class="x-col-title">{{title}}</text>
+      <text wx:if="{{subtitle}}" class="x-col-sub">{{subtitle}}</text>
+    </view>
+    <view class="x-col-chevron {{isOpen ? 'x-col-chevron--open' : ''}}">›</view>
+  </view>
+  <view wx:if="{{isOpen}}" class="x-col-content">
+    <slot></slot>
+  </view>
+</view>

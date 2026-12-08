@@ -1,0 +1,21 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "布局与移动交互",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-stack": "/components/stack/index",
+    "x-grid": "/components/grid/index",
+    "x-divider": "/components/divider/index",
+    "x-spacer": "/components/spacer/index",
+    "x-aspect-ratio": "/components/aspect-ratio/index",
+    "x-container": "/components/container/index",
+    "x-scroll-area": "/components/scroll-area/index",
+    "x-accent-scope": "/components/accent-scope/index",
+    "x-safe-area": "/components/safe-area/index",
+    "x-fab": "/components/fab/index",
+    "x-swipe-action": "/components/swipe-action/index",
+    "x-pull-to-refresh": "/components/pull-to-refresh/index",
+    "x-wheel-picker": "/components/wheel-picker/index",
+    "x-tag": "/components/tag/index"
+  }
+}

@@ -1,0 +1,108 @@
+/* components/callout/index.wxss — 文档高亮提示框 */
+.co-root {
+  position: relative;
+  display: flex;
+  border-radius: var(--radius-control, 20rpx);
+  overflow: hidden;
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+}
+
+.co-bar {
+  width: 8rpx;
+  flex-shrink: 0;
+}
+
+.co-inner {
+  flex: 1;
+  min-width: 0;
+  padding: 22rpx 26rpx;
+}
+
+.co-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.co-icon {
+  flex-shrink: 0;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+}
+
+.co-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.4;
+}
+
+.co-content {
+  margin-top: 10rpx;
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.6;
+}
+
+.co-tone-info {
+  background: var(--color-primary-soft, #eef3fd);
+}
+.co-tone-info .co-bar {
+  background: var(--color-primary, #2f5ce0);
+}
+.co-tone-info .co-icon {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.co-tone-success {
+  background: var(--color-success-soft, #ecfdf3);
+}
+.co-tone-success .co-bar {
+  background: var(--color-success, #16a34a);
+}
+.co-tone-success .co-icon {
+  background: var(--color-success, #16a34a);
+  color: var(--color-success-foreground, #ffffff);
+}
+
+.co-tone-warning {
+  background: var(--color-warning-soft, #fffbeb);
+}
+.co-tone-warning .co-bar {
+  background: var(--color-warning, #d97706);
+}
+.co-tone-warning .co-icon {
+  background: var(--color-warning, #d97706);
+  color: var(--color-warning-foreground, #ffffff);
+}
+
+.co-tone-danger {
+  background: var(--color-danger-soft, #fef2f2);
+}
+.co-tone-danger .co-bar {
+  background: var(--color-danger, #dc2626);
+}
+.co-tone-danger .co-icon {
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+}
+
+.co-tone-neutral {
+  background: var(--color-bg-subtle, #f2f1ee);
+}
+.co-tone-neutral .co-bar {
+  background: var(--color-text-secondary, #6e6e73);
+}
+.co-tone-neutral .co-icon {
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+}

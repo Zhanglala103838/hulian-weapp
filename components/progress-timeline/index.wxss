@@ -1,0 +1,76 @@
+/* progress-timeline 纵向步骤进度时间线 —— 色值/间距/圆角全部走 token */
+.ptl {
+  padding: var(--space-lg) var(--space-md) var(--space-lg) var(--space-xl);
+}
+
+.ptl-item {
+  position: relative;
+  padding-left: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.ptl-item.is-last {
+  padding-bottom: 0;
+}
+
+/* 圆点 · pending 默认灰 */
+.ptl-dot {
+  position: absolute;
+  left: 0;
+  top: 4rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.ptl-dot.done {
+  background: var(--color-success);
+}
+
+/* active · 放大主色圆点，中心对齐连接线（12rpx） */
+.ptl-dot.active {
+  width: 56rpx;
+  height: 56rpx;
+  left: -16rpx;
+  top: -12rpx;
+  background: var(--color-primary);
+}
+
+/* 连接线 · 中心 12rpx 对齐圆点中心 */
+.ptl-line {
+  position: absolute;
+  left: 11rpx;
+  top: 32rpx;
+  width: 2rpx;
+  height: calc(100% - 32rpx);
+  background: var(--color-border);
+}
+
+.ptl-line.done {
+  background: var(--color-success);
+}
+
+/* 文案 */
+.ptl-label {
+  font-size: var(--font-md);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.ptl-label.active {
+  font-size: var(--font-lg);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.ptl-desc {
+  margin-top: var(--space-xs);
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+  line-height: 1.4;
+}

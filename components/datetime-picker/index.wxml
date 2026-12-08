@@ -1,0 +1,19 @@
+<view class="x-dtp">
+  <view wx:if="{{showToolbar}}" class="x-dtp__bar">
+    <text class="x-dtp__btn x-dtp__btn--cancel" bindtap="onCancel">{{cancelText}}</text>
+    <text class="x-dtp__title">{{title}}</text>
+    <text class="x-dtp__btn x-dtp__btn--confirm" bindtap="onConfirm">{{confirmText}}</text>
+  </view>
+  <picker-view
+    class="x-dtp__view"
+    indicator-class="x-dtp__indicator"
+    value="{{pickerValue}}"
+    bindchange="onPickerChange"
+  >
+    <picker-view-column wx:for="{{columns}}" wx:key="index" wx:for-item="col">
+      <view wx:for="{{col}}" wx:key="value" class="x-dtp__item u-tabular-nums">
+        {{item.label}}
+      </view>
+    </picker-view-column>
+  </picker-view>
+</view>

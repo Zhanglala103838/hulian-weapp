@@ -1,0 +1,181 @@
+/* templates/user-center-page/index.wxss — 个人中心页样式
+   颜色/间距/圆角一律走 tokens.wxss 变量；本文件无图片资源、无 OSS 背景。 */
+@import "/styles/skeleton.wxss";
+
+.uc-page {
+  padding: var(--space-md);
+  box-sizing: border-box;
+}
+
+/* 骨架用卡片壳 */
+.uc-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.uc-sk-msg {
+  height: 96rpx;
+  margin-bottom: var(--space-md);
+}
+.uc-sk-order {
+  height: 160rpx;
+  margin-top: var(--space-sm);
+}
+
+/* ============ 用户信息卡 ============ */
+.uc-hero {
+  background: var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.uc-user {
+  display: flex;
+  align-items: center;
+}
+.uc-avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.22); /* 功能性半透明白（头像占位底），非品牌色 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.uc-avatar-img {
+  width: 100%;
+  height: 100%;
+}
+.uc-user-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--space-md);
+}
+.uc-nickname {
+  color: var(--color-bg-card);
+  font-size: var(--font-lg);
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.uc-guest-sub {
+  color: rgba(255, 255, 255, 0.8); /* 反白副文案，功能性透明 */
+  font-size: var(--font-sm);
+  margin-top: var(--space-xs);
+}
+.uc-points {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--font-sm);
+  margin-top: var(--space-xs);
+}
+.uc-points-num {
+  color: var(--color-bg-card);
+  font-size: var(--font-lg);
+  font-weight: 600;
+  margin-left: var(--space-xs);
+}
+.uc-member-tag {
+  flex-shrink: 0;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  color: var(--color-bg-card);
+  border: 1rpx solid rgba(255, 255, 255, 0.6); /* 反白描边 */
+}
+.uc-member-tag.is-member {
+  background: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-text);
+}
+.uc-member-exp {
+  margin-top: var(--space-md);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--font-xs);
+}
+
+/* ============ 消息栏 ============ */
+.uc-message {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.uc-message-text {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--space-sm);
+  color: var(--color-text);
+  font-size: var(--font-md);
+}
+.uc-message-badge {
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: var(--color-bg-card);
+  font-size: var(--font-xs);
+  line-height: 32rpx;
+  text-align: center;
+  margin-right: var(--space-sm);
+}
+.uc-message-more {
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+  margin-right: var(--space-xs);
+}
+
+/* ============ 订单预览 ============ */
+.uc-order-body {
+  margin-top: var(--space-sm);
+}
+.uc-order-item {
+  padding: var(--space-md) 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+.uc-order-item:last-child {
+  border-bottom: none;
+}
+.uc-order-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.uc-order-line--sub {
+  margin-top: var(--space-xs);
+}
+.uc-order-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--font-md);
+  font-weight: 500;
+}
+.uc-order-status {
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+  color: var(--color-primary);
+  font-size: var(--font-sm);
+}
+.uc-order-sub {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}
+.uc-order-price {
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+  color: var(--color-text);
+  font-size: var(--font-md);
+  font-weight: 600;
+}

@@ -1,0 +1,23 @@
+<view class="uc-root" hover-class="uc-active" hover-stay-time="100" bindtap="onTap">
+  <view class="uc-avatar-wrap">
+    <view class="uc-avatar">
+      <image
+        wx:if="{{avatarSrc && !imgError}}"
+        class="uc-avatar-img"
+        src="{{avatarSrc}}"
+        mode="aspectFill"
+        binderror="onImageError"
+      />
+      <text wx:else class="uc-avatar-text">{{initial}}</text>
+    </view>
+    <view wx:if="{{status}}" class="uc-status uc-status-{{status}}" />
+  </view>
+  <view class="uc-main">
+    <view class="uc-name-row">
+      <text class="uc-name">{{name}}</text>
+      <view wx:if="{{badge}}" class="uc-badge">{{badge}}</view>
+    </view>
+    <text wx:if="{{subtitle}}" class="uc-subtitle">{{subtitle}}</text>
+  </view>
+  <view wx:if="{{extra}}" class="uc-extra">{{extra}}</view>
+</view>

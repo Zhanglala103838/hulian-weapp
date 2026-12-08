@@ -1,0 +1,81 @@
+/* components/icon/index.wxss — 零依赖 HulianUI 矢量图标（SVG mask，WebView + Skyline 通用） */
+.x-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: inherit;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.x-icon__svg {
+  display: inline-flex;
+  background-color: var(--color-text, #1d1d1f);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.x-icon__img {
+  display: inline-flex;
+}
+
+.x-icon__glyph {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.x-icon--spin .x-icon__svg,
+.x-icon--spin .x-icon__img,
+.x-icon--spin .x-icon__glyph {
+  animation: x-icon-spin 1s linear infinite;
+}
+
+.x-icon__dot {
+  position: absolute;
+  top: -4rpx;
+  right: -6rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-danger, #dc2626);
+  border: 2rpx solid var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.x-icon__badge {
+  position: absolute;
+  top: -12rpx;
+  right: -16rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  padding: 0 8rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-danger, #dc2626);
+  color: var(--color-text-inverse, #ffffff);
+  font-size: 18rpx;
+  font-weight: var(--font-semibold, 600);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+@keyframes x-icon-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-icon--spin .x-icon__svg,
+  .x-icon--spin .x-icon__img,
+  .x-icon--spin .x-icon__glyph {
+    animation: none;
+  }
+}

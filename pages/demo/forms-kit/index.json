@@ -1,0 +1,26 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "表单控件套件",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-button": "/components/button/index",
+    "x-button-group": "/components/button-group/index",
+    "x-input-field": "/components/input-field/index",
+    "x-textarea-field": "/components/textarea-field/index",
+    "x-checkbox": "/components/checkbox/index",
+    "x-checkbox-group": "/components/checkbox-group/index",
+    "x-radio-group": "/components/radio-group/index",
+    "x-switch-control": "/components/switch-control/index",
+    "x-toggle-button": "/components/toggle-button/index",
+    "x-stepper-input": "/components/stepper-input/index",
+    "x-slider-field": "/components/slider-field/index",
+    "x-rating": "/components/rating/index",
+    "x-input-otp": "/components/input-otp/index",
+    "x-choicebox": "/components/choicebox/index",
+    "x-color-swatch": "/components/color-swatch/index",
+    "x-select-field": "/components/select-field/index",
+    "x-cascader": "/components/cascader/index",
+    "x-voice-record": "/components/voice-record/index",
+    "x-datetime-picker": "/components/datetime-picker/index"
+  }
+}

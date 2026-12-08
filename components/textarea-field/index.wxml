@@ -1,0 +1,27 @@
+<view class="x-ta {{disabled ? 'is-disabled' : ''}}">
+  <view wx:if="{{label}}" class="x-ta__label-row">
+    <text class="x-ta__label">{{label}}</text>
+    <text wx:if="{{required}}" class="x-ta__required">*</text>
+  </view>
+
+  <view class="x-ta__box {{focused ? 'is-focused' : ''}} {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
+    <textarea
+      class="x-ta__input {{autoHeight ? 'is-auto' : ''}}"
+      value="{{value}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="x-ta__placeholder"
+      maxlength="{{maxLength}}"
+      auto-height="{{autoHeight}}"
+      disabled="{{disabled}}"
+      show-confirm-bar="{{false}}"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+    />
+    <view wx:if="{{showCount && maxLength > 0}}" class="x-ta__footer">
+      <text class="x-ta__count {{charCount >= maxLength ? 'is-limit' : ''}}">{{charCount}}/{{maxLength}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{error}}" class="x-ta__error">{{error}}</view>
+</view>

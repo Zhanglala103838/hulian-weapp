@@ -1,0 +1,50 @@
+<wxs module="u">
+module.exports.isImg = function (v) {
+  if (!v) return false
+  return v.indexOf('/') === 0 || v.indexOf('http') === 0 || v.indexOf('data:') === 0
+}
+module.exports.pick = function (item, active) {
+  if (active && item.activeIcon) return item.activeIcon
+  return item.icon
+}
+</wxs>
+
+<view class="vtb {{show ? '' : 'vtb--hidden'}}" style="padding-bottom: {{safeBottomRpx}}rpx;">
+  <view class="vtb-inner">
+    <view
+      wx:if="{{sharedPillKey && pillReady}}"
+      class="vtb-pill {{pillAnimate ? 'is-animated' : ''}}"
+      style="width: {{pillWidth}}px; transform: translate3d({{pillX}}px, 0, 0);"
+    ></view>
+    <block wx:for="{{list}}" wx:key="index">
+      <view
+        class="vtb-item {{current === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        catch:tap="onTabClick"
+      >
+        <view class="vtb-icon-wrap">
+          <image
+            wx:if="{{u.isImg(u.pick(item, current === index))}}"
+            class="vtb-img"
+            src="{{u.pick(item, current === index)}}"
+            mode="aspectFit"
+          />
+          <x-icon
+            wx:else
+            name="{{u.pick(item, current === index)}}"
+            size="44rpx"
+            color="{{current === index ? (activeColor || '#1d1d1f') : (inactiveColor || '#6e6e73')}}"
+          />
+          <view wx:if="{{item.badge}}" class="vtb-badge">{{item.badge}}</view>
+          <view wx:elif="{{item.dot}}" class="vtb-dot"></view>
+        </view>
+        <view class="vtb-text">{{item.text}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{showLogo}}" class="vtb-logo" catch:tap="onLogoTap">
+    <image wx:if="{{logo}}" class="vtb-logo-img" src="{{logo}}" mode="aspectFit" />
+    <slot wx:else name="logo"></slot>
+  </view>
+</view>

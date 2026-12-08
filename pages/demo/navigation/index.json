@@ -1,0 +1,22 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "导航与路径",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-accordion": "/components/accordion/index",
+    "x-collapsible": "/components/collapsible/index",
+    "x-tabs": "/components/tabs/index",
+    "x-breadcrumb": "/components/breadcrumb/index",
+    "x-pagination": "/components/pagination/index",
+    "x-steps": "/components/steps/index",
+    "x-back-top": "/components/back-top/index",
+    "x-affix": "/components/affix/index",
+    "x-anchor-nav": "/components/anchor-nav/index",
+    "x-dropdown-menu": "/components/dropdown-menu/index",
+    "x-action-toolbar": "/components/action-toolbar/index",
+    "x-index-bar": "/components/index-bar/index",
+    "x-link": "/components/link/index",
+    "x-sidebar": "/components/sidebar/index",
+    "x-tree-select": "/components/tree-select/index"
+  }
+}

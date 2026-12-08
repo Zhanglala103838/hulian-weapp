@@ -1,0 +1,48 @@
+/* components/content-box/index.wxss — 现代浮卡区块容器 */
+.content-box {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 36rpx 32rpx;
+  border-radius: var(--radius-xl, 32rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: var(--shadow-md, 0 10rpx 30rpx rgba(29, 29, 31, 0.06));
+  background: var(--color-bg-card, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+.content-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.content-title {
+  color: var(--color-text, #1d1d1f);
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 42rpx;
+  text-align: left;
+  letter-spacing: -0.2rpx;
+}
+
+.content-more {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.content-more-icon {
+  margin-left: 6rpx;
+}
+
+.content-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48rpx 0;
+}

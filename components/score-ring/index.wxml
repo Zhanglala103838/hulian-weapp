@@ -1,0 +1,11 @@
+<view class="sr-root sr-tone-{{tone}}">
+  <view
+    class="sr-ring"
+    style="width: {{size}}rpx; height: {{size}}rpx; background: conic-gradient(var(--sr-accent) {{deg}}deg, var(--color-track, #ebeae6) 0deg);"
+  >
+    <view class="sr-inner" style="width: {{innerSize}}rpx; height: {{innerSize}}rpx;">
+      <text class="sr-score">{{displayScore}}</text>
+      <text wx:if="{{label}}" class="sr-label">{{label}}</text>
+    </view>
+  </view>
+</view>

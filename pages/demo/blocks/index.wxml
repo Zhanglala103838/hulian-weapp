@@ -1,0 +1,470 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="区块" showBack="{{false}}" compact="{{navCompact}}" bind:ready="onNavReady" />
+<view class="demo-page blocks-page">
+  <view class="demo-header">
+    <view class="demo-header-title">现代业务区块库</view>
+    <view class="demo-header-sub">18 组全新组装区块，覆盖 AI / 数据 / 表单 / 营销 / 社区 / 交互 6 大域</view>
+  </view>
+
+  <!-- 域切换胶囊 + 边界态切换（滚动吸顶） -->
+  <view class="blk-sticky-ctrl" style="top: {{navHeight}}px;">
+    <view class="blk-domain-bar">
+      <x-chip-bar items="{{domainChips}}" active="{{activeDomain}}" bind:change="onDomainChange" />
+    </view>
+    <view class="state-bar">
+      <x-segmented-tabs tabs="{{stateTabs}}" active="{{viewState}}" bind:change="onStateChange" />
+    </view>
+  </view>
+
+  <!-- 骨架加载态边界 -->
+  <block wx:if="{{viewState === 'loading'}}">
+    <x-page-skeleton type="home" />
+  </block>
+
+  <!-- 空态边界 -->
+  <block wx:elif="{{viewState === 'empty'}}">
+    <view class="card">
+      <x-empty-state
+        title="暂无数据"
+        action-text="恢复显示"
+        bind:action="resetNormal"
+      />
+    </view>
+  </block>
+
+  <!-- 正常数据态：按 6 大业务域渲染 18 组区块 -->
+  <block wx:else>
+
+    <!-- ==================== 域 1：AI 智能体（01 ~ 03） ==================== -->
+    <block wx:if="{{activeDomain === 'ai'}}">
+      <x-section-header title="01 AI 对话与深度推理流" subtitle="conversation + thinking-block + prompt-input" />
+      <view class="blk-stack">
+        <x-conversation height="420rpx" scrollTrigger="{{aiScrollTrigger}}">
+          <block wx:for="{{aiMessages}}" wx:key="id">
+            <x-chat-message
+              role="{{item.role || 'assistant'}}"
+              name="{{item.name || ''}}"
+              time="{{item.time || ''}}"
+              content="{{item.content || ''}}"
+              status="{{item.status || 'done'}}"
+            />
+          </block>
+        </x-conversation>
+        <x-thinking-block
+          title="推理链已完成，3 步归因"
+          content="1. 校验近 7 天 GMV 与支付成功率曲线。\n2. 识别晚间 20:00–22:00 拼团转化抬升 +3.4%。\n3. 生成定向发券时段建议。"
+          duration="{{2.8}}"
+        />
+        <x-prompt-suggestions items="{{aiSuggestions}}" layout="wrap" bind:select="onAiSuggestion" />
+        <x-prompt-input
+          value="{{aiPrompt}}"
+          placeholder="输入问题..."
+          bind:input="onAiInput"
+          bind:send="onAiSend"
+        />
+        <x-message-actions copyText="晚间 20:00–22:00 拼团转化抬升 +3.4%" liked="{{aiLiked}}" bind:feedback="onAiFeedback" />
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="02 Agent 编排与人工确认" subtitle="agent-plan + tool-call + confirm-card" />
+        <view class="blk-stack">
+          <x-agent-plan title="自动巡检与发券编排" steps="{{agentSteps}}" />
+          <x-tool-call
+            name="query_funnel_metrics"
+            status="success"
+            duration="192ms"
+            inputSummary='{"range":"7d","channel":"miniapp"}'
+            outputSummary='{"cvr":"+3.4%","peak":"21:00"}'
+          />
+          <x-confirm-card
+            title="推送定向满减券（高影响）"
+            description="审批后将向 12,480 名活跃会员派发满 199 减 30 券。"
+            fields="{{confirmFields}}"
+            status="{{confirmStatus}}"
+            bind:confirm="onConfirmApprove"
+            bind:cancel="onConfirmReject"
+          />
+        </view>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="03 知识引用与后台任务案卷" subtitle="citation + artifact-card + task-runner + dossier-card" />
+        <view class="blk-stack">
+          <x-citation items="{{citations}}" />
+          <x-artifact-card title="weekly_growth_report.sql" type="code" subtitle="PostgreSQL，42 行" badge="SQL" bind:open="onArtifactOpen" />
+          <x-task-runner
+            title="向量知识库增量索引"
+            status="{{taskStatus}}"
+            progress="{{taskProgress}}"
+            logs="{{taskLogs}}"
+            cancellable="{{true}}"
+            bind:cancel="onTaskCancel"
+          />
+          <x-dossier-card
+            title="W49 增长健康度案卷"
+            tag="自动归档"
+            summary="支付链路 P99 稳定在 142ms，晚间拼团转化率创近 30 日新高。"
+            metrics="{{dossierMetrics}}"
+            items="{{dossierItems}}"
+          />
+        </view>
+      </view>
+    </block>
+
+    <!-- ==================== 域 2：数据与看板（04 ~ 06） ==================== -->
+    <block wx:if="{{activeDomain === 'data'}}">
+      <x-section-header title="04 核心 KPI 指标墙" subtitle="grid + metric-card + sparkline + number-ticker" />
+      <view class="blk-stack">
+        <x-card title="实时经营脉冲" subtitle="每 5 秒自动同步">
+          <view class="blk-kpi-hero">
+            <view>
+              <view class="blk-kpi-label">今日成交总额 (GMV)</view>
+              <view class="blk-kpi-num">
+                <x-number-ticker value="{{gmvValue}}" prefix="¥" decimals="{{0}}" />
+              </view>
+            </view>
+            <x-status-dot status="online" label="实时流正常" pulse="{{true}}" />
+          </view>
+          <view class="mt-md">
+            <x-sparkline values="{{sparkValues}}" height="{{72}}" tone="primary" showBaseline="{{true}}" />
+          </view>
+        </x-card>
+
+        <x-grid columns="{{2}}" gap="{{16}}">
+          <x-metric-card label="日活跃用户" value="42.8K" trend="up" delta="+6.2%" caption="较昨日同期" />
+          <x-metric-card label="支付成功率" value="98.7%" trend="up" delta="+0.4%" caption="近 24 小时" />
+          <x-metric-card label="客单价" value="¥268" trend="down" delta="-1.8%" caption="促销拉低均值" />
+          <x-metric-card label="接口 P99" value="142ms" trend="flat" delta="0.0%" caption="阈值 < 300ms" />
+        </x-grid>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="05 转化漏斗与健康评分" subtitle="score-ring + funnel-chart + meter" />
+        <view class="blk-stack">
+          <x-card title="增长健康综合分" subtitle="留存、转化、履约加权">
+            <view class="blk-score-row">
+              <x-score-ring score="{{89}}" max="{{100}}" label="优秀" size="{{148}}" tone="primary" />
+              <view class="blk-score-meters">
+                <x-meter value="{{86}}" max="{{100}}" label="新客留存率" showValue="{{true}}" tone="success" />
+                <view class="mt-sm">
+                  <x-meter value="{{72}}" max="{{100}}" label="券核销进度" showValue="{{true}}" tone="primary" />
+                </view>
+                <view class="mt-sm">
+                  <x-meter value="{{44}}" max="{{100}}" label="库存水位" showValue="{{true}}" tone="warning" />
+                </view>
+              </view>
+            </view>
+          </x-card>
+          <x-card title="7 日核心转化漏斗" subtitle="曝光至支付全链路">
+            <x-funnel-chart items="{{funnelItems}}" />
+          </x-card>
+        </view>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="06 活跃热力图与结构化明细" subtitle="heatmap-grid + descriptions + tree-view" />
+        <view class="blk-stack">
+          <x-card title="近 8 周发布与活跃热力" subtitle="颜色越深代表当日提交/订单密度越高">
+            <x-heatmap-grid cells="{{heatmapCells}}" columns="{{14}}" label="近 56 天" />
+          </x-card>
+          <x-descriptions title="集群运行摘要" items="{{clusterDesc}}" columns="{{2}}" bordered="{{true}}" />
+          <x-card title="指标维度目录树" subtitle="可逐层展开/勾选">
+            <x-tree-view nodes="{{metricTree}}" defaultExpandAll="{{true}}" />
+          </x-card>
+        </view>
+      </view>
+    </block>
+
+    <!-- ==================== 域 3：现代表单（07 ~ 09） ==================== -->
+    <block wx:if="{{activeDomain === 'form'}}">
+      <x-section-header title="07 多控件项目配置表单" subtitle="input-field + select-field + choicebox + switch" />
+      <x-card title="创建应用空间" subtitle="纯原生表单套件，统一聚焦环与校验态">
+        <view class="blk-stack">
+          <x-input-field
+            label="空间名称"
+            required="{{true}}"
+            value="{{formName}}"
+            placeholder="例如：华东零售增长组"
+            clearable="{{true}}"
+            bind:input="onFormNameInput"
+          />
+          <x-select-field
+            label="部署区域"
+            options="{{regionOptions}}"
+            value="{{formRegion}}"
+            placeholder="请选择区域"
+            bind:change="onRegionChange"
+          />
+          <x-choicebox
+            options="{{planOptions}}"
+            value="{{formPlan}}"
+            columns="{{2}}"
+            bind:change="onPlanChange"
+          />
+          <view class="blk-switch-row">
+            <view>
+              <view class="blk-switch-title">开启自动异常告警</view>
+              <view class="blk-switch-sub">P99 超过 300ms 自动推送通知</view>
+            </view>
+            <x-switch-control checked="{{formAlert}}" bind:change="onFormAlertChange" />
+          </view>
+          <x-button text="保存并创建空间" variant="solid" tone="primary" block="{{true}}" bind:tap="onFormSubmit" />
+        </view>
+      </x-card>
+
+      <view class="mt-xl">
+        <x-section-header title="08 验证码与安全认证块" subtitle="alert + input-otp + button-group" />
+        <x-card title="敏感操作二次校验" subtitle="请输入发送至 138****8888 的 6 位验证码">
+          <view class="blk-stack">
+            <x-alert title="安全提示" description="修改结算账户前需完成短信验证码校验。" tone="info" />
+            <x-input-otp length="{{6}}" value="{{otpValue}}" bind:change="onOtpChange" bind:complete="onOtpComplete" />
+            <x-button-group connected="{{false}}">
+              <x-button text="重新获取" variant="outline" tone="neutral" bind:tap="onResendOtp" />
+              <x-button text="确认验证" variant="solid" tone="primary" bind:tap="onVerifyOtp" />
+            </x-button-group>
+          </view>
+        </x-card>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="09 评价打分与多模态输入" subtitle="rating + slider-field + stepper-input + voice-record" />
+        <x-card title="服务体验回访" subtitle="打分、预算滑块、数量步进与语音补充">
+          <view class="blk-stack">
+            <view class="blk-inline-row">
+              <text class="blk-field-label">综合满意度</text>
+              <x-rating value="{{rateScore}}" max="{{5}}" bind:change="onRateChange" />
+            </view>
+            <x-slider-field label="预期预算区间" value="{{budgetVal}}" min="{{100}}" max="{{1000}}" step="{{50}}" showValue="{{true}}" unit="元" bind:change="onBudgetChange" />
+            <view class="blk-inline-row">
+              <text class="blk-field-label">采购席位数</text>
+              <x-stepper-input value="{{seatCount}}" min="{{1}}" max="{{50}}" bind:change="onSeatChange" />
+            </view>
+            <x-textarea-field label="文字补充" value="{{reviewText}}" placeholder="写下你的改进建议..." maxLength="{{120}}" showCount="{{true}}" bind:input="onReviewInput" />
+            <x-voice-record idleText="按住补充语音说明" bind:finish="onVoiceFinish" />
+          </view>
+        </x-card>
+      </view>
+    </block>
+
+    <!-- ==================== 域 4：营销与视觉装饰（10 ~ 12） ==================== -->
+    <block wx:if="{{activeDomain === 'marketing'}}">
+      <x-section-header title="10 极光流光 Hero 横幅" subtitle="aurora-bg + border-beam + gradient-text + typing-text" />
+      <x-border-beam duration="{{6}}" radius="lg">
+        <x-aurora-bg variant="primary" radius="lg">
+          <view class="blk-hero-box">
+            <x-tag text="2026 FLAGSHIP" tone="primary" variant="solid" size="sm" />
+            <view class="mt-md">
+              <x-gradient-text text="原生组件驱动的旗舰体验" variant="gradient" size="xl" weight="bold" />
+            </view>
+            <view class="mt-sm blk-hero-typing">
+              <x-typing-text texts="{{heroTypingTexts}}" speed="{{75}}" loop="{{true}}" />
+            </view>
+            <view class="mt-lg">
+              <x-button text="立即体验新品" variant="solid" tone="primary" round="{{true}}" bind:tap="onTriggerConfetti" />
+            </view>
+          </view>
+        </x-aurora-bg>
+      </x-border-beam>
+
+      <view class="mt-xl">
+        <x-section-header title="11 虚拟黑卡与聚光 Bento 矩阵" subtitle="credit-card + bento-grid + spotlight-card" />
+        <view class="blk-stack">
+          <x-credit-card
+            bankName="HULIAN PRIVATE"
+            cardNumber="6228 4800 8821 9024"
+            holder="LIN ZHIWEI"
+            expiry="12/29"
+            tier="dark"
+            badge="黑金尊享"
+          />
+          <x-bento-grid columns="{{2}}" gap="{{16}}">
+            <x-spotlight-card tone="primary">
+              <view class="blk-spot-inner">
+                <x-tag text="权益" tone="primary" size="sm" />
+                <view class="blk-spot-title">贵宾厅无限次</view>
+                <view class="blk-spot-sub">覆盖全国 68 座机场与高铁站</view>
+              </view>
+            </x-spotlight-card>
+            <x-spotlight-card tone="warm">
+              <view class="blk-spot-inner">
+                <x-tag text="积分" tone="warning" size="sm" />
+                <view class="blk-spot-title">5 倍消费积分</view>
+                <view class="blk-spot-sub">周末及生日月自动翻倍</view>
+              </view>
+            </x-spotlight-card>
+          </x-bento-grid>
+        </view>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="12 公告跑马灯与互动反应条" subtitle="banner + marquee + floating-reactions + confetti-burst" />
+        <view class="blk-stack">
+          <x-banner text="双十二会员日开启：全场享 5 倍积分与免运费礼遇" tone="info" actionText="查看" bind:action="onBannerAction" />
+          <x-marquee items="{{marqueeItems}}" duration="{{18}}" />
+          <x-confetti-burst active="{{confettiActive}}" tapToReplay="{{false}}">
+            <x-card title="发布会实时互动" subtitle="点击表情触发飘屏，点击按钮触发礼花">
+              <view class="blk-react-row">
+                <x-floating-reactions emojis="{{reactEmojis}}" />
+                <x-button text="发射礼花" variant="soft" tone="primary" size="sm" bind:tap="onTriggerConfetti" />
+              </view>
+            </x-card>
+          </x-confetti-burst>
+        </view>
+      </view>
+    </block>
+
+    <!-- ==================== 域 5：社区与内容阅读（13 ~ 15） ==================== -->
+    <block wx:if="{{activeDomain === 'community'}}">
+      <x-section-header title="13 作者名片与协作成员墙" subtitle="user-card + avatar-group + badge + callout" />
+      <view class="blk-stack">
+        <x-user-card
+          name="林知微"
+          subtitle="设计系统架构师，杭州"
+          avatarText="林"
+          badge="核心作者"
+          status="online"
+          extra="已关注"
+        />
+        <x-card title="本期参与评审成员" subtitle="共 7 位设计师与前端工程师">
+          <view class="blk-inline-row">
+            <x-avatar-group items="{{avatarList}}" max="{{5}}" size="md" />
+            <x-badge text="活跃" tone="success" standalone="{{true}}" />
+          </view>
+        </x-card>
+        <x-callout
+          title="专栏阅读提示"
+          content="本专栏持续更新设计系统实践与真实业务案例，欢迎收藏订阅。"
+          tone="info"
+        />
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="14 长文折叠与评论互动区" subtitle="expandable-text + comment-item + relative-time + action-toolbar" />
+        <view class="blk-stack">
+          <x-card title="版本演进手记" subtitle="发布于">
+            <view class="blk-time-row">
+              <x-relative-time timestamp="{{postTime}}" />
+            </view>
+            <x-expandable-text
+              text="本期更新汇总了近期视觉层级、暗色模式对比度与多端交互细节的完整迭代记录，覆盖对话流、数据看板、表单向导与内容社区等高频场景，帮助团队更快完成一致的页面搭建。"
+              lines="{{2}}"
+            />
+          </x-card>
+          <x-card>
+            <x-comment-item
+              author="陈设计"
+              avatarText="陈"
+              time="12 分钟前"
+              content="暗色模式下的边框发丝与卡片层次非常克制，完全没有传统组件的厚重感！"
+              likes="{{commentLikes}}"
+              liked="{{commentLiked}}"
+              replies="{{commentReplies}}"
+              bind:like="onCommentLike"
+            />
+          </x-card>
+          <x-action-toolbar items="{{toolbarItems}}" variant="bar" bind:select="onToolbarSelect" />
+        </view>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="15 技术文档与代码阅读块" subtitle="markdown-view + code-block + kbd" />
+        <view class="blk-stack">
+          <x-card title="接入文档片段">
+            <x-markdown-view content="{{mdSample}}" />
+            <view class="mt-md">
+              <x-code-block code="{{codeSample}}" language="js" showLineNumbers="{{true}}" copyable="{{true}}" />
+            </view>
+            <view class="blk-kbd-row mt-md">
+              <text class="blk-field-label">快捷运行五重门禁</text>
+              <x-kbd keys="{{kbdKeys}}" />
+            </view>
+          </x-card>
+        </view>
+      </view>
+    </block>
+
+    <!-- ==================== 域 6：导航与交互反馈（16 ~ 18） ==================== -->
+    <block wx:if="{{activeDomain === 'interaction'}}">
+      <x-section-header title="16 路径步骤与常见问题 FAQ" subtitle="breadcrumb + steps + accordion" />
+      <view class="blk-stack">
+        <x-breadcrumb items="{{breadcrumbItems}}" />
+        <x-card title="审批进度追踪">
+          <x-steps items="{{stepItems}}" current="{{stepCurrent}}" />
+          <view class="mt-md">
+            <x-button text="推进到下一步" variant="soft" tone="primary" size="sm" bind:tap="onNextStep" />
+          </view>
+        </x-card>
+        <x-accordion items="{{faqItems}}" value="{{faqValue}}" bordered="{{true}}" bind:change="onFaqChange" />
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="17 下拉筛选与左滑待办列表" subtitle="dropdown-menu + swipe-action + pagination" />
+        <view class="blk-stack">
+          <x-dropdown-menu items="{{dropdownItems}}" bind:change="onDropdownChange" />
+          <x-card padding="{{false}}">
+            <x-swipe-action right="{{swipeRightActions}}" bind:action="onSwipeAction">
+              <view class="blk-swipe-item">
+                <view class="blk-swipe-title">审核「华东大促活动页」发版申请</view>
+                <view class="blk-swipe-sub">向左滑动可快速归档或删除，2 分钟前</view>
+              </view>
+            </x-swipe-action>
+            <x-divider hairline="{{true}}" margin="0" />
+            <x-swipe-action right="{{swipeRightActions}}" bind:action="onSwipeAction">
+              <view class="blk-swipe-item">
+                <view class="blk-swipe-title">确认 Q4 积分兑换规则文案变更</view>
+                <view class="blk-swipe-sub">向左滑动可快速归档或删除，18 分钟前</view>
+              </view>
+            </x-swipe-action>
+          </x-card>
+          <x-pagination current="{{pageNum}}" total="{{48}}" pageSize="{{10}}" showTotal="{{true}}" bind:change="onPageChange" />
+        </view>
+      </view>
+
+      <view class="mt-xl">
+        <x-section-header title="18 结果反馈与抽屉/二次确认" subtitle="progress + result + popconfirm + drawer + toast-bar" />
+        <view class="blk-stack">
+          <x-card title="批处理导入进度">
+            <x-progress percent="{{78}}" tone="primary" showLabel="{{true}}" striped="{{true}}" label="已同步 780 / 1,000 条" />
+          </x-card>
+          <x-card>
+            <x-result
+              status="success"
+              title="配置已发布生效"
+              subtitle="全部节点已完成灰度同步，预计 10 秒内全量可见"
+              primaryText="打开详情抽屉"
+              secondaryText="触发顶部轻提示"
+              bind:primary="openDrawer"
+              bind:secondary="showToastBar"
+            />
+          </x-card>
+          <x-card title="危险操作气泡确认" overflowVisible="{{true}}">
+            <x-popconfirm
+              title="确定清空当前演示缓存吗？"
+              confirmText="确认清空"
+              cancelText="取消"
+              danger="{{true}}"
+              bind:confirm="onPopConfirm"
+            >
+              <x-button text="清空演示缓存" variant="outline" tone="danger" size="sm" />
+            </x-popconfirm>
+          </x-card>
+        </view>
+      </view>
+    </block>
+
+  </block>
+
+  <!-- 联动抽屉与轻提示 -->
+  <x-drawer visible="{{drawerVisible}}" placement="bottom" title="发布节点详情" bind:close="closeDrawer">
+    <view class="blk-drawer-body">
+      <x-descriptions items="{{clusterDesc}}" columns="{{1}}" bordered="{{true}}" />
+      <view class="mt-lg">
+        <x-button text="我知道了" variant="solid" tone="primary" block="{{true}}" bind:tap="closeDrawer" />
+      </view>
+    </view>
+  </x-drawer>
+
+  <x-toast-bar visible="{{toastVisible}}" message="{{toastMsg}}" tone="success" bind:close="closeToastBar" />
+</view>
+
+</view>

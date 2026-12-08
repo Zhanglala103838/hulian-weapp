@@ -1,0 +1,26 @@
+<view class="rs-root">
+  <view class="rs-halo rs-status-{{status}}">
+    <view class="rs-badge">{{iconChar}}</view>
+  </view>
+  <view wx:if="{{title}}" class="rs-title">{{title}}</view>
+  <view wx:if="{{subtitle}}" class="rs-subtitle">{{subtitle}}</view>
+  <slot />
+  <view wx:if="{{primaryText || secondaryText}}" class="rs-actions">
+    <view
+      wx:if="{{primaryText}}"
+      class="rs-btn rs-btn-primary"
+      hover-class="rs-btn--hover"
+      bindtap="onPrimary"
+    >
+      {{primaryText}}
+    </view>
+    <view
+      wx:if="{{secondaryText}}"
+      class="rs-btn rs-btn-secondary"
+      hover-class="rs-btn--hover"
+      bindtap="onSecondary"
+    >
+      {{secondaryText}}
+    </view>
+  </view>
+</view>

@@ -1,0 +1,182 @@
+#!/usr/bin/env node
+// scripts/check-component-health.js — 小程序组件库视觉与结构自动化体检雷达（npm run check:ui）
+// 机械化拦截 5 类高频视觉/结构坑：
+//   1. root-portal-bare-var : 使用 <root-portal> 的组件 WXSS 中出现裸 var(--xxx)（无字面量 fallback），真机必丢样式
+//   2. button-missing-width : 使用原生 <button> 的组件 WXSS 中未声明 width: ... !important（style:v2 强制 184px 坑）
+//   3. slot-fallback-node   : WXML 中 <slot> 内部含子元素（微信小程序原生不支持 slot fallback，会被直接吞掉）
+//   4. unregistered-demo    : components/<name> 未在 pages/demo/ 中注册活示例
+//   5. hardcode-hex-in-wxss : 组件 WXSS 中不在 var(..., #hex) fallback 内且非 #fff/#ffffff/#000/#000000 的硬编码 hex
+//
+// 行尾注释 `/* allow-ui */` 或 `<!-- allow-ui -->` 可按需豁免。
+
+const fs = require('fs')
+const path = require('path')
+
+// 第三方 vendor 或内置基础库包装组件，豁免部分规则
+const VENDOR_COMPONENTS = new Set(['poster'])
+// 允许不单独在 demo 页注册的内部/框架专用组件（如已被其他组件内嵌或特殊演示）
+const DEMO_EXEMPT = new Set(['nav-bar', 'page-container'])
+
+const RE_BARE_VAR = /var\(\s*--[a-zA-Z0-9-]+\s*\)/g
+const RE_SLOT_FALLBACK = /<slot[^>]*>[^<]*<[a-zA-Z]/
+const RE_HEX_COLOR = /#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g
+const SAFE_HEX = new Set(['#fff', '#ffffff', '#000', '#000000'])
+
+function listComponentDirs(root) {
+  const compRoot = path.join(root, 'components')
+  if (!fs.existsSync(compRoot)) return []
+  return fs
+    .readdirSync(compRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+    .map((d) => d.name)
+    .sort()
+}
+
+function collectDemoRegisteredComponents(root) {
+  const demoRoot = path.join(root, 'pages', 'demo')
+  const registered = new Set()
+  if (!fs.existsSync(demoRoot)) return registered
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else if (entry.name.endsWith('.json')) {
+        try {
+          const json = JSON.parse(fs.readFileSync(full, 'utf8'))
+          const uc = json.usingComponents || {}
+          for (const target of Object.values(uc)) {
+            const m = String(target).match(/\/components\/([^/]+)\//)
+            if (m) registered.add(m[1])
+          }
+        } catch (e) {}
+      }
+    }
+  }
+  walk(demoRoot)
+  return registered
+}
+
+function checkComponentSource({ name, wxml = '', wxss = '' }) {
+  const violations = []
+  if (VENDOR_COMPONENTS.has(name)) return violations
+
+  const hasRootPortal = /<root-portal\b/.test(wxml)
+  const hasButton = /<button\b/.test(wxml)
+
+  // 1. 检查 WXML 中 <slot> fallback 节点
+  const wxmlLines = wxml.split(/\r?\n/)
+  for (let i = 0; i < wxmlLines.length; i++) {
+    const line = wxmlLines[i]
+    if (line.includes('allow-ui') || line.trim().startsWith('<!--')) continue
+    if (RE_SLOT_FALLBACK.test(line)) {
+      violations.push({
+        component: name,
+        file: `components/${name}/index.wxml`,
+        line: i + 1,
+        kind: 'slot-fallback-node',
+        snippet: line.trim(),
+      })
+    }
+  }
+
+  // 2. 检查 WXSS 行级规则（跳过 /* ... */ 多行块注释）
+  const wxssLines = wxss.split(/\r?\n/)
+  let inBlockComment = false
+  for (let i = 0; i < wxssLines.length; i++) {
+    const line = wxssLines[i]
+    const trimmed = line.trim()
+    if (inBlockComment) {
+      if (trimmed.includes('*/')) inBlockComment = false
+      continue
+    }
+    if (trimmed.startsWith('/*')) {
+      if (!trimmed.includes('*/')) inBlockComment = true
+      continue
+    }
+    if (!trimmed || trimmed.startsWith('*') || line.includes('allow-ui')) continue
+
+    // 2a. <root-portal> 组件内禁止裸 var(--xxx) 无 fallback
+    if (hasRootPortal && RE_BARE_VAR.test(line)) {
+      RE_BARE_VAR.lastIndex = 0
+      violations.push({
+        component: name,
+        file: `components/${name}/index.wxss`,
+        line: i + 1,
+        kind: 'root-portal-bare-var',
+        snippet: trimmed,
+      })
+    }
+    RE_BARE_VAR.lastIndex = 0
+
+    // 2b. 检查非 var(..., #hex) fallback 的硬编码 hex（跳过 linear-gradient / rgba / var fallback）
+    if (!hasRootPortal && !trimmed.includes('var(') && !trimmed.includes('linear-gradient')) {
+      const matches = line.match(RE_HEX_COLOR) || []
+      const bad = matches.filter((h) => !SAFE_HEX.has(h.toLowerCase()))
+      if (bad.length > 0) {
+        violations.push({
+          component: name,
+          file: `components/${name}/index.wxss`,
+          line: i + 1,
+          kind: 'hardcode-hex-in-wxss',
+          snippet: `${bad.join(', ')} | ${trimmed}`,
+        })
+      }
+    }
+  }
+
+  // 3. <button> 组件检查是否处理了 style:v2 下的 width: ... !important
+  if (hasButton && !/width\s*:[^;]*!important/.test(wxss) && !wxss.includes('allow-ui-button')) {
+    violations.push({
+      component: name,
+      file: `components/${name}/index.wxss`,
+      line: 1,
+      kind: 'button-missing-width',
+      snippet: '组件使用原生 <button>，WXSS 需显式声明 width: auto/100% !important 以防 style:v2 强制 184px',
+    })
+  }
+
+  return violations
+}
+
+function scanComponentHealth(root, options = {}) {
+  const names = options.components || listComponentDirs(root)
+  const registered = options.skipDemoCheck ? null : collectDemoRegisteredComponents(root)
+  const all = []
+
+  for (const name of names) {
+    const dir = path.join(root, 'components', name)
+    const wxmlPath = path.join(dir, 'index.wxml')
+    const wxssPath = path.join(dir, 'index.wxss')
+    const wxml = fs.existsSync(wxmlPath) ? fs.readFileSync(wxmlPath, 'utf8') : ''
+    const wxss = fs.existsSync(wxssPath) ? fs.readFileSync(wxssPath, 'utf8') : ''
+
+    all.push(...checkComponentSource({ name, wxml, wxss }))
+
+    if (registered && !DEMO_EXEMPT.has(name) && !registered.has(name)) {
+      all.push({
+        component: name,
+        file: `components/${name}`,
+        line: 1,
+        kind: 'unregistered-demo',
+        snippet: `组件 ${name} 未在 pages/demo/ 中注册活示例`,
+      })
+    }
+  }
+  return all
+}
+
+if (require.main === module) {
+  const root = path.resolve(__dirname, '..')
+  const violations = scanComponentHealth(root)
+  if (violations.length) {
+    console.error(`[check-component-health] 发现 ${violations.length} 处组件视觉/结构隐患：`)
+    for (const v of violations) {
+      console.error(`  ${v.file}:${v.line} [${v.kind}] ${v.snippet}`)
+    }
+    process.exit(1)
+  }
+  console.log('[check-component-health] PASS (0 violations)')
+}
+
+module.exports = { checkComponentSource, scanComponentHealth, listComponentDirs }

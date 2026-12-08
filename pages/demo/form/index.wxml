@@ -1,0 +1,131 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '表单'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">表单</view>
+    <view class="demo-header-sub">6 个组件，品牌按钮 / 图片上传 / 地区选择 / 预约时间 / 协议勾选 / 搜索栏</view>
+  </view>
+
+  <!-- 1. brand-button -->
+  <view wx:if="{{!focusComp || focusComp === 'brand-button'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">brand-button</view>
+      <view class="demo-card-desc">品牌按钮，主色/描边两型与三档尺寸</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">按钮类型</view>
+        <view class="v-stack">
+          <x-brand-button size="normal" type="primary" text="常规主按钮" bind:tap="onBrandTap" />
+          <x-brand-button size="normal" type="default" text="描边按钮" bind:tap="onBrandTap" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">按钮尺寸</view>
+        <view class="v-stack">
+          <x-brand-button size="mini" type="primary" text="小号按钮" bind:tap="onBrandTap" />
+          <x-brand-button size="full" type="primary" text="通栏按钮（获取手机号）" openType="getPhoneNumber" bind:getphonenumber="onBrandGetPhone" bind:tap="onBrandTap" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">禁用状态</view>
+        <x-brand-button size="normal" type="primary" text="禁用状态" disabled="{{true}}" bind:tap="onBrandTap" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. image-upload-grid -->
+  <view wx:if="{{!focusComp || focusComp === 'image-upload-grid'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">image-upload-grid</view>
+      <view class="demo-card-desc">图片上传九宫格，支持预览、删除与上限控制</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">最多上传 6 张图片</view>
+        <view class="v-box">
+          <x-image-upload-grid list="{{uploadList}}" max-count="{{6}}" bind:choose="onUploadChoose" bind:change="onUploadChange" bind:preview="onUploadPreview" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. area-picker-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'area-picker-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">area-picker-popup</view>
+      <view class="demo-card-desc">省市区三级联动弹窗</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础用法</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openAreaPicker">选择省市区</button>
+          <view class="demo-note mt-sm">当前选择：{{areaPicked || '未选择'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. time-slot-picker -->
+  <view wx:if="{{!focusComp || focusComp === 'time-slot-picker'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">time-slot-picker</view>
+      <view class="demo-card-desc">预约时间弹窗，日期横滑 + 时段网格选择</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">预约时段选择</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openTs">选择预约时间</button>
+          <view class="demo-note mt-sm">当前预约：{{tsPicked || '未选择'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. protocol-agree-row -->
+  <view wx:if="{{!focusComp || focusComp === 'protocol-agree-row'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">protocol-agree-row</view>
+      <view class="demo-card-desc">协议勾选行，支持多协议链接点击</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">协议阅读与勾选</view>
+        <view class="v-box">
+          <x-protocol-agree-row checked="{{agreeChecked}}" protocols="{{agreeProtocols}}" bind:change="onAgreeRowChange" bind:linktap="onAgreeLinkTap" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. search-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'search-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">search-bar</view>
+      <view class="demo-card-desc">独立胶囊搜索栏，支持输入、清除与右侧操作按钮</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带右侧搜索按钮</view>
+        <view class="v-box">
+          <x-search-bar value="{{searchVal}}" placeholder="搜索组件、商品或服务" actionText="搜索" bind:input="onSearchInput" bind:confirm="onSearchConfirm" bind:action="onSearchConfirm" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">纯搜索框</view>
+        <view class="v-box">
+          <x-search-bar value="" placeholder="请输入关键词" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮层实例区 -->
+  <x-area-picker-popup show="{{areaShow}}" bind:confirm="onAreaConfirm" bind:cancel="onAreaCancel" />
+  <x-time-slot-picker show="{{tsShow}}" slots="{{tsSlots}}" bind:confirm="onTsConfirm" bind:close="onTsClose" />
+</view>
+
+</view>

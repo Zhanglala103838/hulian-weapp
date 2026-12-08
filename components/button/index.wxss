@@ -1,0 +1,250 @@
+/* components/button/index.wxss — 语义按钮（防 style:v2 184px 陷阱 + 5 变体 5 语义色） */
+:host {
+  display: inline-flex;
+}
+
+.x-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1, 8rpx);
+  width: auto !important;
+  min-width: 0;
+  margin: 0;
+  padding: 0 32rpx;
+  border-radius: var(--radius-control, 20rpx);
+  font-family: var(--font-sans);
+  font-weight: var(--font-semibold, 600);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1rpx solid transparent;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 150ms ease;
+}
+
+.x-btn::after {
+  border: none;
+}
+
+.x-btn--active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
+
+.x-btn.is-block {
+  display: flex;
+  width: 100% !important;
+}
+
+.x-btn.is-round {
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+/* 尺寸 */
+.x-btn--sm {
+  height: 64rpx;
+  padding: 0 24rpx;
+  font-size: var(--font-sm, 24rpx);
+  border-radius: var(--radius-sm, 12rpx);
+}
+
+.x-btn--md {
+  height: 80rpx;
+  padding: 0 32rpx;
+  font-size: var(--font-md, 28rpx);
+}
+
+.x-btn--lg {
+  height: 92rpx;
+  padding: 0 40rpx;
+  font-size: var(--font-lg, 32rpx);
+}
+
+.x-btn--sm.is-round,
+.x-btn--md.is-round,
+.x-btn--lg.is-round {
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+/* ===== Solid & Shimmer 语义色 ===== */
+.x-btn--solid.x-btn--primary,
+.x-btn--shimmer.x-btn--primary {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.04));
+}
+
+.x-btn--solid.x-btn--neutral,
+.x-btn--shimmer.x-btn--neutral {
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.04));
+}
+
+.x-btn--solid.x-btn--success,
+.x-btn--shimmer.x-btn--success {
+  background: var(--color-success, #16a34a);
+  color: var(--color-success-foreground, #ffffff);
+}
+
+.x-btn--solid.x-btn--warning,
+.x-btn--shimmer.x-btn--warning {
+  background: var(--color-warning, #d97706);
+  color: var(--color-warning-foreground, #ffffff);
+}
+
+.x-btn--solid.x-btn--danger,
+.x-btn--shimmer.x-btn--danger {
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+}
+
+/* ===== Soft 语义色 ===== */
+.x-btn--soft.x-btn--primary {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-btn--soft.x-btn--neutral {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-btn--soft.x-btn--success {
+  background: var(--color-success-soft, #ecfdf3);
+  color: var(--color-success, #16a34a);
+}
+
+.x-btn--soft.x-btn--warning {
+  background: var(--color-warning-soft, #fffbeb);
+  color: var(--color-warning, #d97706);
+}
+
+.x-btn--soft.x-btn--danger {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+}
+
+/* ===== Outline 语义色 ===== */
+button.x-btn.x-btn--outline {
+  background: var(--color-bg-card, #ffffff);
+  border-style: solid;
+  border-width: 1rpx;
+}
+
+button.x-btn.x-btn--outline.x-btn--primary {
+  color: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary-border, #c7d7fa);
+}
+
+button.x-btn.x-btn--outline.x-btn--neutral {
+  color: var(--color-text, #1d1d1f);
+  border-color: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+button.x-btn.x-btn--outline.x-btn--success {
+  color: var(--color-success, #16a34a);
+  border-color: var(--color-success-border, #bbf7d0);
+}
+
+button.x-btn.x-btn--outline.x-btn--warning {
+  color: var(--color-warning, #d97706);
+  border-color: var(--color-warning-border, #fde68a);
+}
+
+button.x-btn.x-btn--outline.x-btn--danger {
+  color: var(--color-danger, #dc2626);
+  border-color: var(--color-danger-border, #fecaca);
+}
+
+/* ===== Ghost 语义色 ===== */
+button.x-btn.x-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+button.x-btn.x-btn--ghost.x-btn--primary {
+  color: var(--color-primary, #2f5ce0);
+}
+
+button.x-btn.x-btn--ghost.x-btn--neutral {
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+button.x-btn.x-btn--ghost.x-btn--success {
+  color: var(--color-success, #16a34a);
+}
+
+button.x-btn.x-btn--ghost.x-btn--warning {
+  color: var(--color-warning, #d97706);
+}
+
+button.x-btn.x-btn--ghost.x-btn--danger {
+  color: var(--color-danger, #dc2626);
+}
+
+/* ===== Shimmer 光泽扫过层 ===== */
+.x-btn__shimmer {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: xBtnShimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes xBtnShimmer {
+  0% {
+    left: -80%;
+  }
+  55%,
+  100% {
+    left: 130%;
+  }
+}
+
+/* ===== Loading 旋转环 ===== */
+.x-btn__spinner {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 3rpx solid var(--color-primary-foreground, #ffffff);
+  border-top-color: transparent;
+  box-sizing: border-box;
+  animation: xBtnSpin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes xBtnSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.x-btn__text {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Disabled / Loading 态 ===== */
+.x-btn.is-disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.x-btn.is-loading {
+  opacity: 0.78;
+}

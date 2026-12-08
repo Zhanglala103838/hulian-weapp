@@ -1,0 +1,18 @@
+<view class="x-swatch">
+  <view
+    wx:for="{{items}}"
+    wx:key="color"
+    class="x-swatch__ring x-swatch__ring--{{shape}} {{item.selected ? 'is-selected' : ''}}"
+    hover-class="x-swatch__ring--active"
+    hover-stay-time="60"
+    data-index="{{index}}"
+    bindtap="onSelect"
+  >
+    <view
+      class="x-swatch__dot x-swatch__dot--{{shape}}"
+      style="width: {{swatchSize}}rpx; height: {{swatchSize}}rpx; background: {{item.color}};"
+    >
+      <text wx:if="{{item.selected}}" class="x-swatch__check">✓</text>
+    </view>
+  </view>
+</view>

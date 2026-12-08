@@ -1,0 +1,9 @@
+<view
+  class="x-text x-text--t-{{tone}} x-text--s-{{size}} x-text--w-{{weight}} {{lines > 0 ? 'x-text--clamp' : ''}} {{copyable ? 'x-text--copyable' : ''}}"
+  style="{{lines > 0 ? '-webkit-line-clamp:' + lines + ';' : ''}}{{customStyle}}"
+  bindtap="onTap"
+>
+  <text wx:if="{{text}}" user-select="{{selectable}}">{{text}}</text>
+  <slot wx:else />
+  <text wx:if="{{copyable}}" class="x-text-copy-tag">{{copied ? '已复制' : '复制'}}</text>
+</view>

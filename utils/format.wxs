@@ -1,0 +1,86 @@
+/**
+ * utils/format.wxs — 通用视图层格式化纯函数
+ *
+ * WXS 语言限制备注：
+ *   - 仅支持 ES5 语法（var / function），不可使用 let/const/箭头函数；
+ *   - 创建日期/正则必须用 getDate() / getRegExp()，不可用 new Date() / 字面量正则；
+ *   - 部分基础库 String.prototype.trim 不可用，用正则替代；
+ *   - iOS 不支持 'YYYY-MM-DD' 连字符日期解析，需先替换为 '/'。
+ *
+ * 用法 (WXML):
+ *   <wxs src="../../utils/format.wxs" module="fmt" />
+ *   {{fmt.maskPhone(mobile)}}
+ *   {{fmt.fmtMoney(price)}}
+ *   {{fmt.fmtThousands(count)}}
+ *   {{fmt.daysAgo(createdAt)}}
+ */
+
+function safeTrim(val) {
+  if (val === undefined || val === null) return '';
+  return ('' + val).replace(getRegExp('^\\s+|\\s+$', 'g'), '');
+}
+
+function hasText(val) {
+  return safeTrim(val).length > 0;
+}
+
+/** 手机号中间四位脱敏：13812345678 -> 138****5678 */
+function maskPhone(phone) {
+  var s = safeTrim(phone);
+  if (s.length !== 11) return s;
+  return s.slice(0, 3) + '****' + s.slice(7);
+}
+
+/** 金额格式化：防 NaN / undefined / Infinity，默认保留 2 位小数 */
+function fmtMoney(val, decimals) {
+  var d = decimals === undefined ? 2 : decimals;
+  var n = parseFloat(val);
+  if (isNaN(n) || !isFinite(n)) return d > 0 ? '0.' + (d === 1 ? '0' : '00') : '0';
+  return n.toFixed(d);
+}
+
+/** 千分位整数/数字格式化：12345 -> 12,345 */
+function fmtThousands(val) {
+  var n = parseFloat(val);
+  if (isNaN(n) || !isFinite(n)) return '0';
+  var parts = ('' + n).split('.');
+  parts[0] = parts[0].replace(getRegExp('\\B(?=(\\d{3})+(?!\\d))', 'g'), ',');
+  return parts.join('.');
+}
+
+/** 销量/大数简写：12345 -> 1.2万 */
+function fmtCompactCount(val) {
+  var n = parseFloat(val);
+  if (isNaN(n) || !isFinite(n) || n < 0) return '0';
+  if (n >= 10000) return (n / 10000).toFixed(1).replace(getRegExp('\\.0$'), '') + '万';
+  return '' + Math.floor(n);
+}
+
+/** 相对天数（iOS 安全解析）：支持时间戳或 'YYYY-MM-DD HH:mm:ss' 字符串 */
+function daysAgo(dateInput) {
+  if (!dateInput) return '';
+  var ts;
+  if (typeof dateInput === 'number') {
+    ts = dateInput;
+  } else {
+    var normalized = ('' + dateInput).replace(getRegExp('-', 'g'), '/');
+    ts = getDate(normalized).getTime();
+  }
+  if (isNaN(ts)) return '';
+  var diff = Math.floor((getDate().getTime() - ts) / 86400000);
+  if (diff <= 0) return '今天';
+  if (diff === 1) return '昨天';
+  if (diff < 30) return diff + '天前';
+  if (diff < 365) return Math.floor(diff / 30) + '个月前';
+  return Math.floor(diff / 365) + '年前';
+}
+
+module.exports = {
+  safeTrim: safeTrim,
+  hasText: hasText,
+  maskPhone: maskPhone,
+  fmtMoney: fmtMoney,
+  fmtThousands: fmtThousands,
+  fmtCompactCount: fmtCompactCount,
+  daysAgo: daysAgo
+};

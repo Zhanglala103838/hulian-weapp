@@ -1,0 +1,79 @@
+/* components/meteors/index.wxss */
+.x-meteors {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-titanium, linear-gradient(155deg, #212124 0%, #171719 100%));
+  border: 1rpx solid var(--color-titanium-border, rgba(255, 255, 255, 0.08));
+  color: var(--color-on-dark, #ffffff);
+  box-sizing: border-box;
+}
+
+.x-meteors--r-none { border-radius: 0; }
+.x-meteors--r-sm { border-radius: var(--radius-sm, 12rpx); }
+.x-meteors--r-md { border-radius: var(--radius-md, 20rpx); }
+.x-meteors--r-lg { border-radius: var(--radius-lg, 28rpx); }
+.x-meteors--r-xl { border-radius: var(--radius-xl, 32rpx); }
+
+.x-meteors__sky {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.x-meteors__item {
+  position: absolute;
+  height: 3rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(199, 215, 250, 0.45) 35%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  transform: rotate(-35deg) translate3d(0, 0, 0);
+  animation-name: x-meteor-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.x-meteors__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6rpx;
+  height: 6rpx;
+  margin-top: -3rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: #ffffff;
+  box-shadow: 0 0 12rpx 2rpx rgba(199, 215, 250, 0.85);
+}
+
+.x-meteors__content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes x-meteor-fall {
+  0% {
+    transform: rotate(-35deg) translate3d(180rpx, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(-35deg) translate3d(-420rpx, 0, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-meteors__item {
+    animation: none;
+    opacity: 0.35;
+  }
+}

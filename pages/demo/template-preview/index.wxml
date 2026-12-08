@@ -1,0 +1,263 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{pageTitle}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" bind:ready="onNavReady" />
+<view class="demo-page tp-page">
+
+  <!-- ==================== 1. 首页门户模板 ==================== -->
+  <block wx:if="{{tplId === 'home-portal-page'}}">
+    <view class="tp-stack">
+      <x-banner text="会员季限时礼遇，全场满 299 赠随行体验装" tone="info" actionText="领取" bind:action="onSimpleToast" />
+
+      <x-border-beam duration="{{6}}" radius="lg">
+        <x-aurora-bg variant="primary" radius="lg">
+          <view class="tp-hero">
+            <x-tag text="AUTUMN / WINTER 2026" tone="primary" variant="solid" size="sm" />
+            <view class="mt-md">
+              <x-gradient-text text="微光修护，焕新系列" variant="gradient" size="2xl" weight="bold" />
+            </view>
+            <view class="tp-hero-sub">当季臻选，静享质感生活</view>
+            <view class="mt-lg">
+              <x-button text="立即探索新品" variant="solid" tone="primary" round="{{true}}" bind:tap="onSimpleToast" />
+            </view>
+          </view>
+        </x-aurora-bg>
+      </x-border-beam>
+
+      <x-section-header title="快捷服务" />
+      <x-bento-grid columns="{{2}}" gap="{{16}}">
+        <x-spotlight-card tone="primary" bind:tap="onSimpleToast">
+          <view class="tp-spot">
+            <x-tag text="TOP 1" tone="primary" size="sm" />
+            <view class="tp-spot-t">积分礼遇馆</view>
+            <view class="tp-spot-s">12,480 积分可兑正装好礼</view>
+          </view>
+        </x-spotlight-card>
+        <x-spotlight-card tone="warm" bind:tap="onSimpleToast">
+          <view class="tp-spot">
+            <x-tag text="3 张可用" tone="danger" size="sm" />
+            <view class="tp-spot-t">会员领券中心</view>
+            <view class="tp-spot-s">满 199 减 30 顺丰包邮</view>
+          </view>
+        </x-spotlight-card>
+      </x-bento-grid>
+
+      <x-section-header title="当季精选" />
+      <view class="tp-sticky-bar" style="top: {{navHeight}}px;">
+        <x-tabs items="{{hpTabs}}" activeKey="{{hpActiveCat}}" variant="pill" bind:change="onHpCatChange" />
+      </view>
+
+      <x-grid columns="{{2}}" gap="{{16}}">
+        <block wx:for="{{hpFilteredProducts}}" wx:key="id">
+          <x-card title="{{item.title}}" subtitle="{{item.subtitle}}" pressable="{{true}}" bind:tap="onSimpleToast">
+            <view class="tp-prod-foot">
+              <text class="tp-price u-tabular-nums">¥{{item.price}}</text>
+              <x-tag text="{{item.tag}}" tone="primary" variant="soft" size="sm" />
+            </view>
+          </x-card>
+        </block>
+      </x-grid>
+    </view>
+  </block>
+
+  <!-- ==================== 2. Tab 列表模板 ==================== -->
+  <block wx:elif="{{tplId === 'tab-list-page'}}">
+    <view class="tp-sticky-bar tp-sticky-stack" style="top: {{navHeight}}px;">
+      <x-input-field
+        value="{{listKeyword}}"
+        placeholder="搜索商品名称或功效关键词..."
+        clearable="{{true}}"
+        bind:input="onListSearch"
+      />
+      <x-segmented-tabs tabs="{{listSegTabs}}" active="{{listSegActive}}" bind:change="onListSegChange" />
+    </view>
+    <view class="tp-stack">
+      <x-dropdown-menu items="{{listDropdown}}" bind:change="onListDropdown" />
+
+      <block wx:if="{{listFiltered.length}}">
+        <x-card padding="{{false}}">
+          <block wx:for="{{listFiltered}}" wx:key="id">
+            <x-swipe-action right="{{listSwipeActions}}" bind:action="onListSwipe">
+              <view class="tp-list-row">
+                <view class="tp-list-main">
+                  <view class="tp-list-title">{{item.title}}</view>
+                  <view class="tp-list-sub">{{item.subtitle}}</view>
+                </view>
+                <view class="tp-list-right">
+                  <view class="tp-price u-tabular-nums">¥{{item.price}}</view>
+                  <x-tag text="{{item.tag}}" tone="primary" variant="soft" size="sm" />
+                </view>
+              </view>
+            </x-swipe-action>
+            <x-divider wx:if="{{index < listFiltered.length - 1}}" hairline="{{true}}" margin="0" />
+          </block>
+        </x-card>
+        <x-pagination current="{{listPage}}" total="{{24}}" pageSize="{{8}}" showTotal="{{true}}" bind:change="onListPageChange" />
+      </block>
+
+      <block wx:else>
+        <x-card>
+          <x-empty-state title="未找到匹配商品" subtitle="试试清空关键词或切换其他分类" action-text="重置筛选" bind:action="onListReset" />
+        </x-card>
+      </block>
+    </view>
+  </block>
+
+  <!-- ==================== 3. 个人中心模板 ==================== -->
+  <block wx:elif="{{tplId === 'user-center-page'}}">
+    <view class="tp-stack">
+      <x-user-card
+        name="林知微"
+        subtitle="黑金尊享会员，杭州"
+        avatarText="林"
+        badge="LV.5"
+        status="online"
+        extra="会员码 ›"
+      />
+
+      <x-credit-card
+        bankName="HULIAN CLUB"
+        cardNumber="8800 2026 9941 0512"
+        holder="LIN ZHIWEI"
+        expiry="12/28"
+        tier="dark"
+        badge="黑金年卡"
+      />
+
+      <view class="tp-asset-strip">
+        <view class="tp-asset-cell" bindtap="onSimpleToast">
+          <view class="tp-asset-val u-tabular-nums">12,480</view>
+          <text class="tp-asset-key">可用积分</text>
+        </view>
+        <view class="tp-asset-sep"></view>
+        <view class="tp-asset-cell" bindtap="onSimpleToast">
+          <view class="tp-asset-val u-tabular-nums">4</view>
+          <text class="tp-asset-key">优惠券</text>
+        </view>
+        <view class="tp-asset-sep"></view>
+        <view class="tp-asset-cell" bindtap="onSimpleToast">
+          <view class="tp-asset-val u-tabular-nums">2</view>
+          <text class="tp-asset-key">待收货</text>
+        </view>
+      </view>
+
+      <x-card title="会员成长值" subtitle="再获 520 成长值升级至年度私享会员">
+        <x-meter value="{{82}}" max="{{100}}" label="当前等级进度" showValue="{{true}}" tone="primary" />
+      </x-card>
+
+      <x-section-header title="权益与服务中心" />
+      <x-accordion items="{{userAccordion}}" value="{{userAccVal}}" bordered="{{true}}" bind:change="onUserAccChange" />
+    </view>
+  </block>
+
+  <!-- ==================== 4. 资料编辑模板 ==================== -->
+  <block wx:elif="{{tplId === 'account-profile-page'}}">
+    <view class="tp-stack">
+      <x-user-card
+        name="{{profileName || '林知微'}}"
+        subtitle="{{profileRegion}}，实名认证已通过"
+        avatarText="林"
+        badge="已认证"
+        status="online"
+      />
+
+      <x-card title="基础资料">
+        <view class="tp-stack">
+          <x-input-field label="用户昵称" required="{{true}}" value="{{profileName}}" clearable="{{true}}" bind:input="onProfName" />
+          <x-select-field label="所在城市" options="{{regionOptions}}" value="{{profileRegion}}" bind:change="onProfRegion" />
+          <x-textarea-field label="个人简介" value="{{profileBio}}" maxLength="{{80}}" showCount="{{true}}" bind:input="onProfBio" />
+          <view class="tp-switch-row">
+            <view>
+              <view class="tp-switch-t">接收会员活动通知</view>
+              <view class="tp-switch-s">新品首发与生日月礼遇第一时间提醒</view>
+            </view>
+            <x-switch-control checked="{{profileNotify}}" bind:change="onProfNotify" />
+          </view>
+        </view>
+      </x-card>
+    </view>
+
+    <view class="tp-fixed-bottom">
+      <x-button text="保存个人资料" variant="solid" tone="primary" block="{{true}}" bind:tap="onProfSave" />
+    </view>
+  </block>
+
+  <!-- ==================== 5. 意见反馈模板 ==================== -->
+  <block wx:elif="{{tplId === 'feedback-form-page'}}">
+    <view class="tp-stack">
+      <block wx:if="{{!fbSubmitted}}">
+        <x-callout title="我们重视每一条建议" content="提交后产品与研发团队将在 24 小时内跟进回复。" tone="info" />
+
+        <x-card title="反馈分类与评分">
+          <view class="tp-stack">
+            <x-choicebox options="{{fbTypeOptions}}" value="{{fbType}}" columns="{{2}}" bind:change="onFbType" />
+            <view class="tp-inline-row">
+              <text class="tp-label">当前使用满意度</text>
+              <x-rating value="{{fbRating}}" max="{{5}}" bind:change="onFbRating" />
+            </view>
+            <x-textarea-field label="详细描述" required="{{true}}" value="{{fbText}}" placeholder="请描述你遇到的问题或优化建议..." maxLength="{{200}}" showCount="{{true}}" bind:input="onFbText" />
+            <x-voice-record idleText="按住录制语音补充" bind:finish="onSimpleToast" />
+            <x-input-field label="联系方式（选填）" value="{{fbContact}}" placeholder="手机号或微信" clearable="{{true}}" bind:input="onFbContact" />
+          </view>
+        </x-card>
+
+        <view class="tp-fixed-bottom">
+          <x-button text="提交反馈" variant="solid" tone="primary" block="{{true}}" bind:tap="onFbSubmit" />
+        </view>
+      </block>
+
+      <block wx:else>
+        <x-confetti-burst active="{{fbConfetti}}" tapToReplay="{{false}}">
+          <x-card>
+            <x-result
+              status="success"
+              title="感谢你的反馈"
+              subtitle="工单编号 #FB-20261208，我们将在 24 小时内处理"
+              primaryText="再写一条"
+              bind:primary="onFbReset"
+            />
+          </x-card>
+        </x-confetti-burst>
+      </block>
+    </view>
+  </block>
+
+  <!-- ==================== 6. 登录授权模板 ==================== -->
+  <block wx:elif="{{tplId === 'auth-login-page'}}">
+    <view class="tp-stack">
+      <x-aurora-bg variant="primary" radius="lg">
+        <view class="tp-hero">
+          <x-tag text="MEMBER ACCESS" tone="primary" variant="solid" size="sm" />
+          <view class="mt-md">
+            <x-gradient-text text="登录" variant="gradient" size="2xl" weight="bold" />
+          </view>
+        </view>
+      </x-aurora-bg>
+
+      <x-card title="手机号登录">
+        <view class="tp-stack">
+          <x-input-field label="手机号码" required="{{true}}" value="{{authPhone}}" placeholder="请输入 11 位手机号" clearable="{{true}}" bind:input="onAuthPhone" />
+          <view class="tp-label">6 位短信验证码</view>
+          <x-input-otp length="{{6}}" value="{{authOtp}}" bind:change="onAuthOtp" />
+        </view>
+      </x-card>
+
+      <view class="tp-fixed-bottom tp-auth-dock">
+        <view class="tp-agree-row">
+          <x-checkbox checked="{{authAgreed}}" label="我已阅读并同意《用户协议》与《隐私政策》" bind:change="onAuthAgree" />
+          <text class="tp-link" bindtap="openPolicyDrawer">查看条款</text>
+        </view>
+        <x-button text="立即登录" variant="solid" tone="primary" block="{{true}}" bind:tap="onAuthSubmit" />
+      </view>
+
+      <x-drawer visible="{{policyDrawer}}" placement="bottom" title="用户协议与隐私政策" bind:close="closePolicyDrawer">
+        <view class="tp-drawer-pad tp-stack">
+          <x-alert title="最小必要权限原则" description="我们仅收集提供登录与资产同步所必需的基础信息，不会向任何第三方共享。" tone="info" />
+          <x-button text="我已阅读并同意" variant="solid" tone="primary" block="{{true}}" bind:tap="agreeFromDrawer" />
+        </view>
+      </x-drawer>
+    </view>
+  </block>
+
+  <x-toast-bar visible="{{toastVisible}}" message="{{toastMsg}}" tone="success" bind:close="closeToast" />
+</view>
+
+</view>

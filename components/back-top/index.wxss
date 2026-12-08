@@ -1,0 +1,51 @@
+/* components/back-top/index.wxss — 回到顶部悬浮钮 */
+.x-bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-text, #1d1d1f);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  box-shadow: var(--shadow-lg, 0 12rpx 38rpx rgba(29, 29, 31, 0.09));
+  box-sizing: border-box;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.x-bt--fixed {
+  position: fixed;
+  z-index: 90;
+}
+
+.x-bt--inline {
+  position: relative;
+}
+
+.x-bt--circle {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+.x-bt--pill {
+  height: 76rpx;
+  padding: 0 28rpx;
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+.x-bt--hover {
+  transform: scale(0.94);
+  opacity: 0.85;
+}
+
+.x-bt-icon {
+  font-size: 32rpx;
+  font-weight: var(--font-semibold, 600);
+  line-height: 1;
+}
+
+.x-bt-label {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  line-height: 1;
+}

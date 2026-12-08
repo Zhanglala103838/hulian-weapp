@@ -1,0 +1,104 @@
+<x-page-container
+  bgMode="color"
+  refresherEnabled="{{true}}"
+  refresherTriggered="{{isRefreshing}}"
+  bind:scrollStateChange="handleScrollStateChange"
+  bind:refresherrefresh="onRefresh"
+  bind:scrolltolower="loadMore"
+>
+  <x-nav-bar slot="nav-bar" title="列表页" mode="light" isScrolled="{{isScrolled}}" />
+
+  <!-- 状态 Tab（tabs 项 { name, badge }；badge>0 显徽标） -->
+  <x-sub-tabs tabs="{{tabs}}" active="{{activeTab}}" bind:change="onTabChange" />
+
+  <!-- 可选变体：操作栏（保留 N 天提示 + 清空）。不需要时删掉本块或置 showToolbar=false -->
+  <view class="toolbar" wx:if="{{showToolbar}}">
+    <text class="toolbar-note">{{toolbarText}}</text>
+    <view class="toolbar-clear" hover-class="press-feedback--active" hover-stay-time="120" bindtap="onClearAll">清空</view>
+  </view>
+
+  <view class="list-wrap">
+    <!-- ========== 首屏骨架（卡片式，来自 styles/skeleton.wxss） ========== -->
+    <view class="skeleton" wx:if="{{showSkeleton}}">
+      <view class="sk-card" wx:for="{{4}}" wx:key="index">
+        <view class="sk-card__media sk-block sk-shimmer"></view>
+        <view class="sk-line sk-line--title sk-shimmer"></view>
+        <view class="sk-line sk-shimmer"></view>
+        <view class="sk-line sk-line--short sk-shimmer"></view>
+      </view>
+    </view>
+
+    <!-- ========== 真实内容 ========== -->
+    <block wx:else>
+      <view
+        class="list-item stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+        style="--delay: {{index * 0.06}}s"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="press-feedback--active"
+        hover-stay-time="120"
+        bindtap="onItemTap"
+      >
+        <!-- ============================================================
+             列表项内容：以下为示例卡片结构，替换为你自己的字段/布局即可。
+             槽位包含：标题行 + 状态戳章、描述、金额、时间、行级操作按钮。
+             ============================================================ -->
+        <view class="item-header">
+          <text class="item-title">{{item.title}}</text>
+          <!-- 可选变体：状态戳章（1=进行中 / 2=已完成） -->
+          <x-icon
+            wx:if="{{item.status === 1}}"
+            name="clock-o"
+            class="item-stamp"
+            color="var(--color-primary)"
+            size="72rpx"
+          />
+          <x-icon
+            wx:else
+            name="checked"
+            class="item-stamp"
+            color="var(--color-success)"
+            size="72rpx"
+          />
+        </view>
+
+        <text class="item-desc">{{item.desc}}</text>
+
+        <view class="item-footer">
+          <text class="item-time">{{item.time}}</text>
+          <text class="item-amount">¥{{item.amount}}</text>
+        </view>
+
+        <!-- 可选变体：行级操作按钮（btnLoading[id_action] 控制单行 loading） -->
+        <view class="item-actions" wx:if="{{item.status === 2}}">
+          <view
+            class="action-btn {{btnLoading[item.id + '_detail'] ? 'is-loading' : ''}}"
+            data-id="{{item.id}}"
+            data-action="detail"
+            catch:tap="onRowAction"
+          >
+            <x-icon wx:if="{{btnLoading[item.id + '_detail']}}" name="loader-2" size="24rpx" spin="{{true}}" color="var(--color-text-secondary)" custom-style="margin-right:8rpx;" />
+            <text>查看</text>
+          </view>
+          <view
+            class="action-btn {{btnLoading[item.id + '_again'] ? 'is-loading' : ''}}"
+            data-id="{{item.id}}"
+            data-action="again"
+            catch:tap="onRowAction"
+          >
+            <x-icon wx:if="{{btnLoading[item.id + '_again']}}" name="loader-2" size="24rpx" spin="{{true}}" color="var(--color-text-secondary)" custom-style="margin-right:8rpx;" />
+            <text>再来一单</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部列表态：loading / error / empty / nomore / more，error 点击 retry -->
+      <x-list-state-view
+        status="{{listStatus}}"
+        emptyText="暂无记录"
+        bind:retry="onRetry"
+      />
+    </block>
+  </view>
+</x-page-container>

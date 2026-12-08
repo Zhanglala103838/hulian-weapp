@@ -1,0 +1,15 @@
+<!-- 角色工作台顶部导航栏 -->
+<view class="role-nav-bar">
+  <view class="status-bar-placeholder" style="height: {{statusBarHeight}}px;"></view>
+  <view class="nav-bar-content">
+    <view class="nav-bar-left">
+      <text class="nav-bar-title">{{title}}</text>
+      <text class="nav-bar-name">{{displayName}}</text>
+    </view>
+    <view class="nav-bar-right" wx:if="{{showRight}}">
+      <slot name="right"></slot>
+    </view>
+  </view>
+  <!-- 额外内容插槽，用于放置 tab 等 -->
+  <slot name="extra"></slot>
+</view>

@@ -1,0 +1,17 @@
+<view class="fn-root">
+  <view wx:for="{{stages}}" wx:key="index" class="fn-row">
+    <view class="fn-meta">
+      <text class="fn-label">{{item.label}}</text>
+      <view class="fn-stats">
+        <text class="fn-value">{{item.value}}</text>
+        <text class="fn-rate">{{item.rate}}</text>
+      </view>
+    </view>
+    <view class="fn-track">
+      <view
+        class="fn-bar fn-step-{{item.stepIdx}}"
+        style="width: {{item.widthPct}}%;"
+      />
+    </view>
+  </view>
+</view>

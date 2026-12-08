@@ -1,0 +1,14 @@
+<view
+  wx:if="{{position === 'top'}}"
+  class="x-safe-area x-safe-area--top"
+  style="padding-top: {{statusBarPx ? statusBarPx + 'px' : 'env(safe-area-inset-top)'}}; min-height: {{minHeight}}rpx; background: {{background}};"
+>
+  <slot />
+</view>
+<view
+  wx:else
+  class="x-safe-area x-safe-area--bottom"
+  style="min-height: {{minHeight}}rpx; background: {{background}};"
+>
+  <slot />
+</view>

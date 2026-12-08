@@ -1,0 +1,72 @@
+/* components/badge/index.wxss — 角标与小红点 */
+:host {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.bd-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.bd-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  box-sizing: border-box;
+  border: 2rpx solid var(--color-bg-card, #ffffff);
+  box-shadow: var(--shadow-xs, 0 1rpx 4rpx rgba(29, 29, 31, 0.04));
+}
+
+.bd-pill-inline {
+  border: none;
+}
+
+.bd-pill-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(45%, -45%);
+  z-index: 2;
+}
+
+.bd-dot {
+  min-width: 16rpx;
+  width: 16rpx;
+  height: 16rpx;
+  padding: 0;
+}
+
+.bd-text {
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-semibold, 600);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bd-tone-danger {
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+}
+
+.bd-tone-primary {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.bd-tone-success {
+  background: var(--color-success, #16a34a);
+  color: var(--color-success-foreground, #ffffff);
+}
+
+.bd-tone-warning {
+  background: var(--color-warning, #d97706);
+  color: var(--color-warning-foreground, #ffffff);
+}

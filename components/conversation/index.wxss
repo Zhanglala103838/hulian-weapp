@@ -1,0 +1,56 @@
+/* components/conversation/index.wxss */
+.x-conv {
+  position: relative;
+  width: 100%;
+  background: var(--color-bg, #fafaf9);
+  border-radius: var(--radius-container, 28rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-conv-scroll {
+  width: 100%;
+  height: 100%;
+}
+
+.x-conv-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 24rpx);
+  padding: var(--space-3, 24rpx);
+  box-sizing: border-box;
+}
+
+.x-conv-anchor {
+  height: 4rpx;
+  width: 100%;
+}
+
+.x-conv-back {
+  position: absolute;
+  right: var(--space-3, 24rpx);
+  bottom: var(--space-3, 24rpx);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 22rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-text, #1d1d1f);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  box-shadow: var(--shadow-lg, 0 10rpx 36rpx rgba(29, 29, 31, 0.08));
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+}
+
+.x-conv-back-icon {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-primary, #2f5ce0);
+  line-height: 1;
+}
+
+.x-conv-back-text {
+  line-height: 1;
+}

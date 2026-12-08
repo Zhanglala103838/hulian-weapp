@@ -1,0 +1,17 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "主题与设计 Token",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-chip-bar": "/components/chip-bar/index",
+    "x-segmented-tabs": "/components/segmented-tabs/index",
+    "x-tag": "/components/tag/index",
+    "x-section-header": "/components/section-header/index",
+    "x-reflective-card": "/components/reflective-card/index",
+    "x-stats-panel": "/components/stats-panel/index",
+    "x-calendar": "/components/calendar/index",
+    "x-protocol-agree-row": "/components/protocol-agree-row/index",
+    "x-search-bar": "/components/search-bar/index",
+    "x-icon": "/components/icon/index"
+  }
+}

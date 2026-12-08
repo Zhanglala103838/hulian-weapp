@@ -1,0 +1,4 @@
+/* components/accent-scope/index.wxss */
+.x-accent-scope {
+  display: block;
+}

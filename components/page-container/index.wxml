@@ -1,0 +1,36 @@
+<view class="page-wrapper {{isScrolled ? 'page-scrolled' : ''}}">
+  <!-- Background Layer -->
+  <view class="page-bg" wx:if="{{bgMode === 'image' && bgImg}}" style="background-image: url('{{bgImg}}'); background-size: cover; background-position: center; background-repeat: no-repeat;"></view>
+  <view class="page-bg" wx:elif="{{bgMode === 'color' && colorStyle}}" style="background: {{colorStyle}};"></view>
+  <view class="page-bg" wx:else style="background-color: var(--color-bg, #fafaf9);"></view> <!-- Default Gray Fallback -->
+
+  <!-- Sticky/Fixed Nav Slot (Z-Index High) -->
+  <view class="page-nav-bar">
+    <slot name="nav-bar"></slot>
+  </view>
+
+  <!-- Content Scroll Area -->
+  <scroll-view type="list"
+      class="page-scroll-container"
+      scroll-y="{{true}}"
+      enhanced="{{true}}"
+      bounces="{{false}}"
+      show-scrollbar="{{false}}"
+      throttle="{{false}}"
+      refresher-enabled="{{refresherEnabled}}"
+      refresher-triggered="{{refresherTriggered}}"
+      refresher-default-style="black"
+      bindrefresherrefresh="onRefresherRefresh"
+      bindscrolltolower="onScrollToLower"
+  >
+      <view class="scroll-sentinel"></view>
+      <view class="page-content">
+        <slot></slot>
+      </view>
+      
+      <!-- Safe Area Inset Bottom -->
+      <view class="safe-area-bottom"></view>
+  </scroll-view>
+
+  <!-- 去业务化：原 大型项目 版在此内嵌 <login-popup />，模板解耦——需要登录弹窗的页面自行引入 -->
+</view>

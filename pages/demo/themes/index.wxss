@@ -1,0 +1,673 @@
+@import "../shared.wxss";
+
+.theme-stage {
+  min-height: 100vh;
+  background: var(--color-bg);
+  transition: background-color 0.28s ease;
+}
+
+.tk-control-card {
+  padding: 28rpx;
+  border: 1rpx solid var(--color-hairline);
+}
+
+.tk-ctrl-label {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.tk-nav-bar {
+  margin-bottom: 32rpx;
+}
+
+.tk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.tag-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 14rpx;
+}
+
+/* ===== 01. 总览 ===== */
+.tk-layer-card {
+  padding: 26rpx 28rpx;
+  border: 1rpx solid var(--color-hairline);
+}
+
+.tk-layer-num {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  padding: 4rpx 12rpx;
+  border-radius: 9999rpx;
+}
+
+.tk-layer-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-layer-file {
+  font-size: 20rpx;
+  color: var(--color-text-tertiary);
+}
+
+.tk-layer-desc {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* ===== 02. 颜色 ===== */
+.tk-swatch-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 20rpx;
+  padding: 26rpx;
+}
+.tk-swatch-grid > view {
+  width: 31.8%;
+  box-sizing: border-box;
+}
+
+.tk-swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tk-swatch-box {
+  width: 100%;
+  height: 84rpx;
+  border-radius: var(--radius-control);
+  border: 1rpx solid var(--color-border-strong);
+  box-sizing: border-box;
+}
+
+.sw-bg { background: var(--color-bg); }
+.sw-card { background: var(--color-bg-card); }
+.sw-track { background: var(--color-track); }
+.sw-subtle { background: var(--color-bg-subtle); }
+.sw-border { background: var(--color-bg-card); border: 3rpx solid var(--color-border-strong); }
+.sw-hairline { background: var(--color-bg-card); border: 2rpx dashed var(--color-hairline); box-shadow: var(--shadow-sm); }
+
+.tk-swatch-name {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-swatch-token {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: var(--color-text-tertiary);
+  word-break: break-all;
+}
+
+.tk-status-list {
+  padding: 22rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.tk-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tk-status-label {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-status-pills {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.tk-chart-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 12rpx;
+}
+.tk-ramp-grid > view {
+  width: 18.4%;
+  box-sizing: border-box;
+  padding: 24rpx;
+}
+
+.tk-chart-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.tk-chart-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+}
+
+.tk-chart-dot--1 { background: var(--color-chart-1); }
+.tk-chart-dot--2 { background: var(--color-chart-2); }
+.tk-chart-dot--3 { background: var(--color-chart-3); }
+.tk-chart-dot--4 { background: var(--color-chart-4); }
+.tk-chart-dot--5 { background: var(--color-chart-5); }
+
+.tk-chart-code {
+  font-size: 18rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* ===== 03. 暗色模式就地作用域 ===== */
+.tk-dual-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 20rpx;
+}
+.tk-dual-grid > view {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.tk-scope-card {
+  padding: 24rpx;
+  border-radius: var(--radius-container);
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border-strong);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.tk-scope-badge {
+  align-self: flex-start;
+  padding: 4rpx 14rpx;
+  border-radius: 9999rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.tk-scope-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-scope-desc {
+  font-size: 21rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.tk-scope-track {
+  display: flex;
+  padding: 6rpx;
+  border-radius: 9999rpx;
+  background: var(--color-track);
+}
+
+.tk-scope-pill {
+  flex: 1;
+  text-align: center;
+  font-size: 20rpx;
+  padding: 8rpx 0;
+  border-radius: 9999rpx;
+  color: var(--color-text-secondary);
+}
+
+.tk-scope-pill.is-on {
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.tk-scope-btns {
+  display: flex;
+  gap: 10rpx;
+  margin-top: 6rpx;
+}
+
+.tk-scope-btn-pri {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.tk-scope-btn-sec {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+  font-size: 21rpx;
+}
+
+.tk-rule-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 12rpx;
+}
+
+.tk-rule-item {
+  font-size: 23rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-top: 8rpx;
+}
+
+/* ===== 04. 排版 ===== */
+.tk-typo-list {
+  padding: 24rpx 28rpx;
+}
+
+.tk-typo-row {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.tk-typo-row:last-child {
+  border-bottom: none;
+}
+
+.tk-typo-sample {
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tk-typo-meta {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--color-text-tertiary);
+}
+
+.tk-weight-row {
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.tk-mono-box {
+  padding: 20rpx 22rpx;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+}
+
+/* ===== 05. 间距 ===== */
+.tk-space-list {
+  padding: 24rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.tk-space-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.tk-space-token {
+  width: 150rpx;
+  font-size: 21rpx;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.tk-space-bar-wrap {
+  flex: 1;
+  height: 22rpx;
+  border-radius: 9999rpx;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.tk-space-bar {
+  height: 100%;
+  border-radius: 9999rpx;
+  background: var(--color-primary);
+}
+
+.tk-space-val {
+  width: 78rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* ===== 06. 断点 ===== */
+.tk-bp-now-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.tk-bp-now-val {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.tk-bp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tk-bp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 20rpx;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+}
+
+.tk-bp-row.is-hit {
+  background: var(--color-primary-soft);
+  border: 1rpx solid var(--color-primary-border);
+}
+
+.tk-bp-key {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.tk-bp-device {
+  font-size: 24rpx;
+  color: var(--color-text);
+}
+
+.tk-bp-range {
+  font-size: 21rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* ===== 07. 圆角 ===== */
+.tk-concentric-demo {
+  padding: 28rpx;
+}
+
+.tk-concentric-outer {
+  padding: 20rpx;
+  border-radius: var(--radius-container);
+  background: var(--color-primary-soft);
+  border: 2rpx solid var(--color-primary-border);
+}
+
+.tk-concentric-label {
+  font-size: 20rpx;
+  color: var(--color-primary);
+  margin-bottom: 14rpx;
+}
+
+.tk-concentric-inner {
+  padding: 24rpx;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border-strong);
+  font-size: 22rpx;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.tk-radius-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 20rpx;
+  padding: 24rpx;
+}
+.tk-radius-grid > view {
+  width: 23.5%;
+  box-sizing: border-box;
+}
+
+.tk-radius-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tk-radius-box {
+  width: 84rpx;
+  height: 84rpx;
+  background: var(--color-primary-soft);
+  border: 2rpx solid var(--color-primary);
+}
+
+/* ===== 08. 阴影 ===== */
+.tk-shadow-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 22rpx;
+}
+.tk-shadow-grid > view {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.tk-shadow-card {
+  padding: 28rpx 24rpx;
+  border-radius: var(--radius-container);
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-hairline);
+}
+
+.tk-shadow--xs { box-shadow: var(--shadow-xs); }
+.tk-shadow--sm { box-shadow: var(--shadow-sm); }
+.tk-shadow--md { box-shadow: var(--shadow-md); }
+.tk-shadow--lg { box-shadow: var(--shadow-lg); }
+.tk-shadow--xl { box-shadow: var(--shadow-xl); }
+.tk-shadow--2xl { box-shadow: var(--shadow-2xl); }
+
+.tk-shadow-name {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tk-shadow-desc {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: var(--color-text-secondary);
+}
+
+/* ===== 09. 动效 ===== */
+.tk-freq-list {
+  padding: 20rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.tk-freq-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.tk-freq-title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-freq-scene {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--color-text-secondary);
+}
+
+.tk-curve-list {
+  padding: 24rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.tk-curve-name {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-curve-track {
+  margin-top: 12rpx;
+  height: 44rpx;
+  padding: 6rpx;
+  box-sizing: border-box;
+  border-radius: 9999rpx;
+  background: var(--color-track);
+  position: relative;
+}
+
+.tk-curve-ball {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: translateX(0);
+}
+
+.tk-curve-ball--out { transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1); }
+.tk-curve-ball--inout { transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1); }
+.tk-curve-ball--drawer { transition: transform 650ms 0.24s; }
+.tk-curve-ball.is-end { transform: translateX(520rpx); }
+
+.tk-dur-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 16rpx;
+}
+.tk-dur-grid > view {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.tk-dur-item {
+  padding: 20rpx;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+}
+
+.tk-dur-ms {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.tk-dur-key {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: var(--color-text);
+}
+
+.tk-dur-desc {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--color-text-secondary);
+}
+
+.tk-press-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.tk-press-btn {
+  padding: 22rpx;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  text-align: center;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.tk-press-card {
+  padding: 24rpx;
+  border-radius: var(--radius-container);
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* ===== 10. 交互反馈（光标映射） ===== */
+.tk-afford-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 18rpx;
+}
+.tk-afford-grid > view {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.tk-afford-card {
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.tk-afford-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tk-afford-desc {
+  font-size: 21rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.is-disabled {
+  opacity: 0.48;
+}

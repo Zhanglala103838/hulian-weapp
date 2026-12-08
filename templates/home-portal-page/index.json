@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-icon": "/components/icon/index",
+    "x-grid-nav": "/components/grid-nav/index",
+    "x-media-banner": "/components/media-banner/index",
+    "x-content-box": "/components/content-box/index",
+    "x-base-popup": "/components/base-popup/index"
+  }
+}

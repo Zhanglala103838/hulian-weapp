@@ -1,0 +1,9 @@
+<view class="bd-root {{standalone ? 'bd-standalone' : 'bd-wrapper'}}">
+  <slot wx:if="{{!standalone}}" />
+  <view
+    wx:if="{{visible}}"
+    class="bd-pill bd-tone-{{tone}} {{dot ? 'bd-dot' : ''}} {{standalone ? 'bd-pill-inline' : 'bd-pill-overlay'}}"
+  >
+    <text wx:if="{{!dot}}" class="bd-text">{{displayText}}</text>
+  </view>
+</view>

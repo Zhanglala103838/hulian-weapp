@@ -1,0 +1,124 @@
+/* components/avatar-group/index.wxss — 堆叠头像组 */
+:host {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.ag-root {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ag-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 4rpx solid var(--color-bg-card, #ffffff);
+  overflow: hidden;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-left: -18rpx;
+}
+
+.ag-item-first {
+  margin-left: 0;
+}
+
+.ag-size-xs .ag-item {
+  width: 48rpx;
+  height: 48rpx;
+  font-size: var(--font-2xs, 20rpx);
+  margin-left: -12rpx;
+}
+.ag-size-xs .ag-item-first {
+  margin-left: 0;
+}
+
+.ag-size-sm .ag-item {
+  width: 60rpx;
+  height: 60rpx;
+  font-size: var(--font-xs, 22rpx);
+  margin-left: -14rpx;
+}
+.ag-size-sm .ag-item-first {
+  margin-left: 0;
+}
+
+.ag-size-md .ag-item {
+  width: 72rpx;
+  height: 72rpx;
+  font-size: var(--font-sm, 24rpx);
+  margin-left: -18rpx;
+}
+.ag-size-md .ag-item-first {
+  margin-left: 0;
+}
+
+.ag-size-lg .ag-item {
+  width: 88rpx;
+  height: 88rpx;
+  font-size: var(--font-md, 28rpx);
+  margin-left: -22rpx;
+}
+.ag-size-lg .ag-item-first {
+  margin-left: 0;
+}
+
+.ag-size-xl .ag-item {
+  width: 104rpx;
+  height: 104rpx;
+  font-size: var(--font-lg, 32rpx);
+  margin-left: -26rpx;
+}
+.ag-size-xl .ag-item-first {
+  margin-left: 0;
+}
+
+.ag-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ag-initial {
+  font-weight: var(--font-semibold, 600);
+  line-height: 1;
+}
+
+.ag-tone-0 {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.ag-tone-1 {
+  background: var(--color-success-soft, #ecfdf3);
+  color: var(--color-success, #16a34a);
+}
+
+.ag-tone-2 {
+  background: var(--color-warning-soft, #fffbeb);
+  color: var(--color-warning, #d97706);
+}
+
+.ag-tone-3 {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+}
+
+.ag-tone-4 {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+}
+
+.ag-overflow {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.ag-overflow-text {
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}

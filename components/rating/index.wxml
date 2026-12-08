@@ -1,0 +1,17 @@
+<view class="x-rate {{readonly ? 'is-readonly' : ''}}">
+  <view class="x-rate__stars">
+    <view
+      wx:for="{{stars}}"
+      wx:key="index"
+      class="x-rate__star {{item.active ? 'is-active' : ''}}"
+      style="font-size: {{starSize}}rpx;"
+      hover-class="{{readonly ? 'none' : 'x-rate__star--active'}}"
+      hover-stay-time="60"
+      data-score="{{item.index}}"
+      bindtap="onSelect"
+    >
+      <text>{{item.active ? '★' : '☆'}}</text>
+    </view>
+  </view>
+  <text wx:if="{{showText && activeLabel}}" class="x-rate__text">{{activeLabel}}</text>
+</view>

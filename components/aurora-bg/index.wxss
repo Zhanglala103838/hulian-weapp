@@ -1,0 +1,123 @@
+/* components/aurora-bg/index.wxss */
+.x-aurora-bg {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+}
+
+.x-aurora-bg--r-none { border-radius: 0; }
+.x-aurora-bg--r-sm { border-radius: var(--radius-sm, 12rpx); }
+.x-aurora-bg--r-md { border-radius: var(--radius-md, 20rpx); }
+.x-aurora-bg--r-lg { border-radius: var(--radius-lg, 28rpx); }
+.x-aurora-bg--r-xl { border-radius: var(--radius-xl, 32rpx); }
+
+.x-aurora-bg__layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.x-aurora-bg__blob {
+  position: absolute;
+  border-radius: var(--radius-full, 9999rpx);
+  filter: blur(48rpx);
+  opacity: 0.72;
+}
+
+.x-aurora-bg__blob--1 {
+  width: 340rpx;
+  height: 340rpx;
+  top: -120rpx;
+  left: -80rpx;
+}
+
+.x-aurora-bg__blob--2 {
+  width: 320rpx;
+  height: 320rpx;
+  top: -80rpx;
+  right: -60rpx;
+}
+
+.x-aurora-bg__blob--3 {
+  width: 300rpx;
+  height: 300rpx;
+  bottom: -140rpx;
+  left: 28%;
+}
+
+/* primary 极光：蓝紫青 */
+.x-aurora-bg--primary .x-aurora-bg__blob--1 {
+  background: radial-gradient(circle, rgba(47, 92, 224, 0.38) 0%, rgba(47, 92, 224, 0) 70%);
+}
+.x-aurora-bg--primary .x-aurora-bg__blob--2 {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.34) 0%, rgba(124, 58, 237, 0) 70%);
+}
+.x-aurora-bg--primary .x-aurora-bg__blob--3 {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.28) 0%, rgba(13, 148, 136, 0) 70%);
+}
+
+/* sunset 极光：琥珀玫瑰紫 */
+.x-aurora-bg--sunset .x-aurora-bg__blob--1 {
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.36) 0%, rgba(217, 119, 6, 0) 70%);
+}
+.x-aurora-bg--sunset .x-aurora-bg__blob--2 {
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.32) 0%, rgba(225, 29, 72, 0) 70%);
+}
+.x-aurora-bg--sunset .x-aurora-bg__blob--3 {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.26) 0%, rgba(124, 58, 237, 0) 70%);
+}
+
+/* mint 极光：薄荷翠绿天青 */
+.x-aurora-bg--mint .x-aurora-bg__blob--1 {
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.36) 0%, rgba(13, 148, 136, 0) 70%);
+}
+.x-aurora-bg--mint .x-aurora-bg__blob--2 {
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.3) 0%, rgba(22, 163, 74, 0) 70%);
+}
+.x-aurora-bg--mint .x-aurora-bg__blob--3 {
+  background: radial-gradient(circle, rgba(47, 92, 224, 0.26) 0%, rgba(47, 92, 224, 0) 70%);
+}
+
+.x-aurora-bg--animated .x-aurora-bg__blob--1 {
+  animation: x-aurora-drift-1 10s ease-in-out infinite alternate;
+}
+.x-aurora-bg--animated .x-aurora-bg__blob--2 {
+  animation: x-aurora-drift-2 12s ease-in-out infinite alternate;
+}
+.x-aurora-bg--animated .x-aurora-bg__blob--3 {
+  animation: x-aurora-drift-3 14s ease-in-out infinite alternate;
+}
+
+.x-aurora-bg__content {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes x-aurora-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(48rpx, 28rpx, 0) scale(1.12); }
+}
+
+@keyframes x-aurora-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1.04); }
+  100% { transform: translate3d(-44rpx, 36rpx, 0) scale(0.94); }
+}
+
+@keyframes x-aurora-drift-3 {
+  0% { transform: translate3d(0, 0, 0) scale(0.96); }
+  100% { transform: translate3d(32rpx, -32rpx, 0) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-aurora-bg--animated .x-aurora-bg__blob--1,
+  .x-aurora-bg--animated .x-aurora-bg__blob--2,
+  .x-aurora-bg--animated .x-aurora-bg__blob--3 {
+    animation: none;
+  }
+}

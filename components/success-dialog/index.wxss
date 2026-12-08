@@ -1,0 +1,82 @@
+/* components/success-dialog/index.wxss — 克制高级感操作成功弹窗 */
+.sd-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-mask, rgba(15, 23, 42, 0.42));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sd-card {
+  width: 580rpx;
+  box-sizing: border-box;
+  padding: 56rpx 44rpx 44rpx;
+  background-color: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-xl, 32rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: var(--shadow-lg, 0 10rpx 36rpx rgba(29, 29, 31, 0.08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sd-hero-img {
+  width: 220rpx;
+  height: 220rpx;
+  display: block;
+  border-radius: var(--radius-lg, 28rpx);
+}
+
+.sd-hero-badge {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-success, #16a34a);
+  box-shadow: 0 0 0 20rpx var(--color-success-soft, #ecfdf3);
+}
+
+.sd-title {
+  margin-top: 40rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+  text-align: center;
+  letter-spacing: -0.4rpx;
+}
+
+.sd-subtitle {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  text-align: center;
+  line-height: 1.55;
+}
+
+.sd-btn {
+  margin-top: 44rpx;
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-inverse, #ffffff);
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-text, #1d1d1f);
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+}
+
+.sd-btn:active {
+  transform: scale(0.97);
+  opacity: 0.86;
+}

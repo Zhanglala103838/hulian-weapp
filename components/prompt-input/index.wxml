@@ -1,0 +1,38 @@
+<view class="x-prompt-wrap {{safeArea ? 'x-prompt-wrap--safe' : ''}}">
+  <view class="x-prompt-box {{focused ? 'x-prompt-box--focused' : ''}} {{disabled ? 'x-prompt-box--disabled' : ''}}">
+    <textarea
+      class="x-prompt-textarea"
+      value="{{innerValue}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="x-prompt-placeholder"
+      disabled="{{disabled}}"
+      maxlength="{{maxLength}}"
+      auto-height="{{true}}"
+      show-confirm-bar="{{false}}"
+      cursor-spacing="{{20}}"
+      confirm-type="send"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+      bindconfirm="onConfirm"
+    />
+
+    <view class="x-prompt-bar">
+      <view class="x-prompt-left">
+        <slot />
+        <text wx:if="{{innerValue.length > 0}}" class="x-prompt-count u-tabular-nums">
+          {{innerValue.length}}/{{maxLength}}
+        </text>
+      </view>
+
+      <view
+        class="x-prompt-action {{sending && showStop ? 'x-prompt-action--stop' : (innerValue.length > 0 && !disabled && !sending ? 'x-prompt-action--active' : 'x-prompt-action--idle')}} u-pressable"
+        hover-class="u-pressable--active"
+        bindtap="onSendTap"
+      >
+        <view wx:if="{{sending && showStop}}" class="x-prompt-stop-icon"></view>
+        <text wx:else class="x-prompt-send-icon">↑</text>
+      </view>
+    </view>
+  </view>
+</view>

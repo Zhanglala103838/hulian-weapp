@@ -1,0 +1,117 @@
+/* components/policy-agreement-popup/index.wxss
+   注意：组件使用 <root-portal>，脱离 page 树后读不到 page 级 CSS 变量，
+   所有 var(--xxx, fallback) 必须带完整字面量 fallback！ */
+.policy-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.policy-header {
+  position: relative;
+  flex-shrink: 0;
+  padding: 28rpx 96rpx 24rpx;
+  text-align: center;
+}
+
+.policy-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.4;
+}
+
+.policy-close {
+  position: absolute;
+  top: 50%;
+  right: 32rpx;
+  transform: translateY(-50%);
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 9999rpx;
+  background: var(--color-bg-subtle, #f2f1ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.policy-tab-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 8rpx;
+  padding: 0 32rpx;
+  flex-shrink: 0;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.policy-tab-item {
+  padding: 20rpx 24rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.policy-tab-active {
+  color: var(--color-text, #1d1d1f);
+  font-weight: 600;
+}
+
+.policy-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44rpx;
+  height: 4rpx;
+  border-radius: 9999rpx;
+  background: var(--color-text, #1d1d1f);
+}
+
+.policy-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.policy-content {
+  padding: 32rpx 36rpx;
+  font-size: 28rpx;
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.policy-scroll-tail {
+  height: 40rpx;
+}
+
+.policy-bottom-bar {
+  flex-shrink: 0;
+  padding: 24rpx 36rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: var(--color-bg-card, #ffffff);
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-sizing: border-box;
+}
+
+.policy-agree-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: 9999rpx;
+  box-sizing: border-box;
+}
+
+.policy-agree-btn:active {
+  opacity: 0.85;
+}

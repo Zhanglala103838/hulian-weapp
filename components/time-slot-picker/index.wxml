@@ -1,0 +1,46 @@
+<x-base-popup
+  show="{{ show }}"
+  position="bottom"
+  round
+  title="{{ title }}"
+  height="70"
+  bind:close="onClose"
+>
+  <view class="tsp-content">
+    <!-- 日期选择（横向滚动） -->
+    <scroll-view type="list" class="tsp-date-scroll" scroll-x="true" enhanced="true" show-scrollbar="false" enable-flex="{{true}}">
+      <view class="tsp-date-list">
+        <view
+          class="tsp-date-item {{ activeDateIndex === index ? 'is-active' : '' }}"
+          wx:for="{{ dateList }}"
+          wx:key="value"
+          data-index="{{ index }}"
+          bind:tap="onDateSelect"
+        >
+          <view class="tsp-date-label">{{ item.label }}</view>
+          <view class="tsp-date-sub">{{ item.subLabel }}</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 时段选择（网格布局） -->
+    <scroll-view type="list" class="tsp-grid-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+      <view class="tsp-grid">
+        <view
+          wx:for="{{ displaySlots }}"
+          wx:key="time"
+          class="tsp-slot {{ activeTimeIndex === index ? 'is-active' : '' }} {{ item.disabled ? 'is-disabled' : '' }}"
+          data-index="{{ index }}"
+          data-disabled="{{ item.disabled }}"
+          bind:tap="onTimeSelect"
+        >
+          {{ item.time }}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="tsp-footer">
+    <x-brand-button size="full" type="primary" text="{{ confirmText }}" bind:tap="onConfirm" />
+  </view>
+</x-base-popup>

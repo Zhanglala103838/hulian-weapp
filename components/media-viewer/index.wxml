@@ -1,0 +1,49 @@
+<!-- media-viewer 图片/视频全屏浏览浮层：swiper 翻页 + 双指缩放 + 视频自适应 + 长按保存 + 页码计数 -->
+<root-portal wx:if="{{list.length}}" enable="{{true}}">
+<view hidden="{{!show}}" class="mv-mask {{show ? 'mv-mask--enter' : ''}}" catchtouchmove="noop">
+  <swiper
+    class="mv-swiper"
+    duration="{{300}}"
+    current="{{innerIndex}}"
+    bindchange="onSwiperChange"
+  >
+    <block wx:for="{{list}}" wx:key="index">
+      <swiper-item>
+        <view class="mv-item">
+          <!-- 视频：按元数据自适应高度 -->
+          <video
+            wx:if="{{item.video}}"
+            class="mv-video"
+            src="{{item.video}}"
+            object-fit="contain"
+            play-btn-position="center"
+            style="height:{{videoHeight}}rpx"
+            bindloadedmetadata="onVideoLoaded"
+          ></video>
+          <!-- 图片：自适应展示 + 长按保存（Skyline 兼容，无 movable-area） -->
+          <view wx:else class="mv-area">
+            <view class="mv-view">
+              <image
+                class="mv-image"
+                src="{{item.img}}"
+                mode="aspectFit"
+                lazy-load="{{true}}"
+                data-src="{{item.img}}"
+                bindlongpress="onLongPressSave"
+              ></image>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <!-- 关闭 -->
+  <view class="mv-close" catchtap="onClose">
+    <x-icon name="cross" color="#ffffff" size="18px" />
+  </view>
+
+  <!-- 页码计数 -->
+  <view wx:if="{{list.length > 1}}" class="mv-counter">{{innerIndex + 1}} / {{list.length}}</view>
+</view>
+</root-portal>

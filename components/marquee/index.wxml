@@ -1,0 +1,19 @@
+<view class="mq-root" bindtap="onTogglePause">
+  <view
+    class="mq-track {{paused ? 'mq-paused' : ''}}"
+    style="animation-duration: {{duration}}s;"
+  >
+    <view class="mq-group">
+      <view wx:for="{{items}}" wx:key="index" class="mq-item">
+        <text class="mq-text">{{item}}</text>
+        <text class="mq-sep">·</text>
+      </view>
+    </view>
+    <view class="mq-group" aria-hidden="true">
+      <view wx:for="{{items}}" wx:key="index" class="mq-item">
+        <text class="mq-text">{{item}}</text>
+        <text class="mq-sep">·</text>
+      </view>
+    </view>
+  </view>
+</view>

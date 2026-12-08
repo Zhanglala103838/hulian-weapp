@@ -1,0 +1,212 @@
+/* pages/demo/data-kit/index.wxss — 数据展示与可视化演示页样式 */
+@import "../shared.wxss";
+
+.dk-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.dk-wrap {
+  flex-wrap: wrap;
+}
+
+.dk-between {
+  justify-content: space-between;
+}
+
+.dk-gap-lg {
+  gap: 28rpx;
+  flex-wrap: wrap;
+}
+
+.dk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.dk-divider {
+  height: 1rpx;
+  background: var(--color-border, rgba(29, 29, 31, 0.07));
+  margin: 24rpx 0;
+}
+
+.dk-mt {
+  margin-top: 24rpx;
+}
+
+.dk-hint {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.dk-icon-box {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dk-body-text {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.55;
+}
+
+.dk-time-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.dk-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 20rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+}
+
+.dk-time-label {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text, #1d1d1f);
+}
+
+.dk-grid-2 {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 16rpx;
+}
+
+.dk-grid-2 > view,
+.dk-grid-2 > x-metric-card {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.dk-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.dk-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  padding: 0 26rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+}
+
+.dk-pill-active {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.dk-pill-btn--hover {
+  opacity: 0.8;
+}
+
+.dk-ring-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8rpx 0;
+}
+
+.dk-spark-box {
+  padding: 20rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.dk-spark-title {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  font-weight: var(--font-medium, 500);
+}
+
+.dk-bento-tile {
+  width: 48.5%;
+  padding: 24rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  box-sizing: border-box;
+}
+
+.dk-bento-wide {
+  width: 100% !important;
+  background: var(--color-primary-soft, #eef3fd);
+  border-color: var(--color-primary-border, #c7d7fa);
+}
+
+.dk-bento-kicker {
+  font-size: 18rpx;
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-primary, #2f5ce0);
+  letter-spacing: 1.5rpx;
+}
+
+.dk-bento-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.dk-bento-num {
+  font-size: var(--font-2xl, 44rpx);
+  font-weight: var(--font-bold, 700);
+  color: var(--color-text, #1d1d1f);
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-bento-desc {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.dk-watermark-box {
+  position: relative;
+  padding: 40rpx 28rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.dk-watermark-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.dk-watermark-desc {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.6;
+}

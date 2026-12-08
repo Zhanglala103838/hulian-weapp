@@ -1,0 +1,42 @@
+<view class="x-mact">
+  <view
+    wx:if="{{showCopy}}"
+    class="x-mact-btn {{copied ? 'x-mact-btn--active' : ''}} u-pressable"
+    hover-class="u-pressable--active"
+    bindtap="onCopyTap"
+  >
+    <text class="x-mact-icon">{{copied ? '✓' : '❐'}}</text>
+    <text class="x-mact-text">{{copied ? '已复制' : '复制'}}</text>
+  </view>
+
+  <view
+    wx:if="{{showRegenerate}}"
+    class="x-mact-btn u-pressable"
+    hover-class="u-pressable--active"
+    bindtap="onRegenerateTap"
+  >
+    <text class="x-mact-icon">↻</text>
+    <text class="x-mact-text">重试</text>
+  </view>
+
+  <view wx:if="{{showFeedback}}" class="x-mact-group">
+    <view
+      class="x-mact-btn {{currentLiked === 'up' ? 'x-mact-btn--up' : ''}} u-pressable"
+      hover-class="u-pressable--active"
+      data-value="up"
+      bindtap="onFeedbackTap"
+    >
+      <text class="x-mact-icon">▲</text>
+      <text class="x-mact-text">有用</text>
+    </view>
+
+    <view
+      class="x-mact-btn {{currentLiked === 'down' ? 'x-mact-btn--down' : ''}} u-pressable"
+      hover-class="u-pressable--active"
+      data-value="down"
+      bindtap="onFeedbackTap"
+    >
+      <text class="x-mact-icon">▼</text>
+    </view>
+  </view>
+</view>

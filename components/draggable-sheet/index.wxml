@@ -1,0 +1,31 @@
+<root-portal wx:if="{{rendered}}" enable="{{true}}">
+  <view class="ds-root {{visible ? 'is-visible' : ''}}" style="{{originStyle}}">
+    <view class="ds-mask" bindtap="onMaskTap" catchtouchmove="noop"></view>
+    <view class="ds-panel {{dragging ? 'is-dragging' : ''}}" style="{{dragStyle}}">
+      <view
+        class="ds-header-drag"
+        bind:touchstart="onDragStart"
+        bind:touchmove="onDragMove"
+        bind:touchend="onDragEnd"
+        bind:touchcancel="onDragEnd"
+      >
+        <view wx:if="{{showHandle}}" class="ds-handle"></view>
+        <view wx:if="{{title || showClose}}" class="ds-header">
+          <view class="ds-title">{{title}}</view>
+          <slot name="header"></slot>
+          <view wx:if="{{showClose}}" class="ds-close" bindtap="onCloseTap">
+            <x-icon name="cross" size="18px" color="#6e6e73" />
+          </view>
+        </view>
+      </view>
+
+      <view class="ds-body {{contentReady ? 'is-ready' : ''}}">
+        <slot></slot>
+      </view>
+
+      <view class="ds-footer">
+        <slot name="footer"></slot>
+      </view>
+    </view>
+  </view>
+</root-portal>

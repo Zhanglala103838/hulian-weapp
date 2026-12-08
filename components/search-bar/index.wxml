@@ -1,0 +1,20 @@
+<view class="sb-wrap">
+  <view class="sb-box" bindtap="onWrapTap">
+    <x-icon name="search" size="32rpx" color="#86868b" />
+    <view wx:if="{{readonly}}" class="sb-placeholder">{{value || placeholder}}</view>
+    <input
+      wx:else
+      class="sb-input"
+      value="{{value}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="sb-ph"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+    <view wx:if="{{!readonly && clearable && value}}" class="sb-clear" catchtap="onClear">
+      <x-icon name="clear" size="30rpx" color="#aeaeb2" />
+    </view>
+  </view>
+  <view wx:if="{{actionText}}" class="sb-action" bindtap="onAction">{{actionText}}</view>
+</view>

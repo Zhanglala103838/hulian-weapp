@@ -1,0 +1,23 @@
+name: CI
+
+# 与本地 pre-commit 同款三检门禁，防止绕过 --no-verify 的改动混进主干。
+on:
+  push:
+  pull_request:
+
+jobs:
+  three-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: 防污染守卫
+        run: npm run check
+      - name: ESLint
+        run: npm run lint
+      - name: 单测
+        run: npm test

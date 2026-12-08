@@ -1,0 +1,321 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '数据展示'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">数据展示</view>
+    <view class="demo-header-sub">15 个组件，瀑布流 / 倒计时 / 月历 / 轮播 / 卡片 / 统计 / 明细 / 时间线 / 表格 / 优惠券 / 商品卡 / 结算栏</view>
+  </view>
+
+  <!-- 1. water-fall -->
+  <view wx:if="{{!focusComp || focusComp === 'water-fall'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">water-fall</view>
+      <view class="demo-card-desc">双列瀑布流，支持点击与点赞事件</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">双列内容流</view>
+        <x-water-fall mock bind:itemtap="onWfItemTap" bind:praise="onWfPraise" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. count-down -->
+  <view wx:if="{{!focusComp || focusComp === 'count-down'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">count-down</view>
+      <view class="demo-card-desc">倒计时组件，支持时间戳与日期字符串</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">活动倒计时</view>
+        <view class="v-box">
+          <x-count-down end-time="{{cdEnd}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. calendar -->
+  <view wx:if="{{!focusComp || focusComp === 'calendar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">calendar</view>
+      <view class="demo-card-desc">月历选择器，支持外部标记日程点</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">月历与标记日期</view>
+        <view class="v-box">
+          <x-calendar markedDates="{{calMarked}}" bind:select="onCalSelect" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. media-banner -->
+  <view wx:if="{{!focusComp || focusComp === 'media-banner'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">media-banner</view>
+      <view class="demo-card-desc">图文/视频混合轮播，带页码指示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">轮播展示</view>
+        <x-media-banner list="{{mediaBannerList}}" show-page="{{true}}" bind:itemtap="onMediaBannerTap" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. media-card -->
+  <view wx:if="{{!focusComp || focusComp === 'media-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">media-card</view>
+      <view class="demo-card-desc">活动封面卡片，角标与倒计时插槽</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带限时角标与倒计时</view>
+        <x-media-card cover="{{mediaCardCover}}" badge-text="限时" bind:tap="onMediaCardTap">
+          <x-count-down slot="countdown" end-time="{{cdEnd}}" />
+        </x-media-card>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. stats-panel -->
+  <view wx:if="{{!focusComp || focusComp === 'stats-panel'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">stats-panel</view>
+      <view class="demo-card-desc">多列统计面板，竖分隔线与点击事件</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">数据汇总面板</view>
+        <view class="v-box">
+          <x-stats-panel items="{{statsItems}}" bind:itemtap="onStatsTap" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. price-breakdown-list -->
+  <view wx:if="{{!focusComp || focusComp === 'price-breakdown-list'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">price-breakdown-list</view>
+      <view class="demo-card-desc">费用明细列表，含优惠强调与合计高亮行</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">订单费用清单</view>
+        <view class="v-box">
+          <x-price-breakdown-list items="{{priceBreakdownItems}}" total="{{priceBreakdownTotal}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. progress-timeline -->
+  <view wx:if="{{!focusComp || focusComp === 'progress-timeline'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">progress-timeline</view>
+      <view class="demo-card-desc">纵向步骤时间线，已完成与进行中双态染色</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">服务进度追踪</view>
+        <view class="v-box">
+          <x-progress-timeline steps="{{ptlSteps}}" current="{{ptlCurrent}}" bind:steptap="onPtlTap" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. table -->
+  <view wx:if="{{!focusComp || focusComp === 'table'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">table</view>
+      <view class="demo-card-desc">配置化数据表格，支持行展开子表与操作列</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">可展开子表与操作项</view>
+        <view class="v-box">
+          <x-table columns="{{tableColumns}}" data="{{tableData}}" childColumns="{{tableChildColumns}}" showHandle="{{true}}" loaded="{{true}}" bind:getMore="onTableGetMore" bind:expand="onTableExpand" bind:handletap="onTableHandleTap" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. coupon-card -->
+  <view wx:if="{{!focusComp || focusComp === 'coupon-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">coupon-card</view>
+      <view class="demo-card-desc">优惠券卡，满减/折扣双形态与三态展示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">可领取与已领取</view>
+        <view class="v-stack">
+          <x-coupon-card name="新人满减券" amount="10" couponType="full" threshold="满100可用" expireText="有效期至 2026-12-31" actionText="立即领取" bind:action="onCouponAction" />
+          <x-coupon-card name="折扣券" amount="8.5" couponType="discount" threshold="最多减20元" expireText="有效期至 2026-12-31" actionText="已领取" actionDisabled="{{true}}" bind:action="onCouponAction" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">已使用与已过期</view>
+        <view class="v-stack">
+          <x-coupon-card name="通用券" amount="20" threshold="满200可用" expireText="有效期至 2026-06-30" status="used" actionText="已使用" note="2026-03-21 使用" />
+          <x-coupon-card name="限时券" amount="5" threshold="无门槛" expireText="已于 2026-01-01 过期" status="expired" actionText="已过期" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. product-card -->
+  <view wx:if="{{!focusComp || focusComp === 'product-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">product-card</view>
+      <view class="demo-card-desc">商品/服务卡，封面、标题、划线价与评分</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">列表形态</view>
+        <view class="v-box">
+          <x-product-card mode="list" cover="https://img.yzcdn.cn/vant/ipad.jpeg" title="示例商品名称，超出两行自动省略显示效果" subtitle="口碑精选，限时特惠" price="99.00" originPrice="199.00" unit="¥" rate="{{5}}" bind:tap="onProductTap" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. editorial-card -->
+  <view wx:if="{{!focusComp || focusComp === 'editorial-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">editorial-card</view>
+      <view class="demo-card-desc">杂志感商品卡，双列网格与横排列表双布局</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">双列网格布局</view>
+        <view style="display: flex; gap: 20rpx;">
+          <view style="flex: 1; min-width: 0;">
+            <x-editorial-card
+              tone="sand"
+              tag="2026 新品"
+              code="01"
+              caption="BOTANICAL"
+              title="琥珀修护精华油"
+              subtitle="轻盈质地，夜间焕亮"
+              price="328"
+              originPrice="398"
+              bind:tap="onEditorialTap"
+              bind:action="onEditorialAction"
+            />
+          </view>
+          <view style="flex: 1; min-width: 0;">
+            <x-editorial-card
+              tone="sage"
+              tag="精选"
+              code="02"
+              caption="CALMING"
+              title="雪松舒缓保湿霜"
+              subtitle="敏感肌专研，48h 锁水"
+              price="268"
+              bind:tap="onEditorialTap"
+              bind:action="onEditorialAction"
+            />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">横排列表布局</view>
+        <x-editorial-card
+          layout="row"
+          tone="mist"
+          tag="口碑 TOP"
+          code="03"
+          caption="ESSENCE"
+          title="冰川微分子保湿精华液"
+          subtitle="多重玻尿酸复配，轻拍即吸收"
+          price="218"
+          originPrice="268"
+          bind:tap="onEditorialTap"
+          bind:action="onEditorialAction"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. guarantee-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'guarantee-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">guarantee-bar</view>
+      <view class="demo-card-desc">服务保障信任条，图标与短文案横排</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础保障条</view>
+        <view class="v-box">
+          <x-guarantee-bar items="{{guaranteeItems}}" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. submit-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'submit-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">submit-bar</view>
+      <view class="demo-card-desc">提交订单结算栏，优惠提示、加载与禁用态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">带优惠提示与划线原价</view>
+        <x-submit-bar
+          price="269.00"
+          originPrice="299.00"
+          tip="已自动为您减免 ¥30 会员满减券"
+          buttonText="提交订单"
+          bind:submit="onSubmitBarTap"
+        />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">加载状态</view>
+        <x-submit-bar
+          price="189.50"
+          label="实付"
+          buttonText="去结算"
+          loading="{{true}}"
+        />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">禁用状态</view>
+        <x-submit-bar
+          price="0.00"
+          buttonText="请选择商品"
+          disabled="{{true}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 15. goods-action -->
+  <view wx:if="{{!focusComp || focusComp === 'goods-action'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">goods-action</view>
+      <view class="demo-card-desc">商品详情底部导航，图标角标组与双色胶囊按钮</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">标准商品操作栏</view>
+        <x-goods-action
+          icons="{{goodsIcons}}"
+          buttons="{{goodsButtons}}"
+          bind:icon-tap="onGoodsIconTap"
+          bind:button-tap="onGoodsBtnTap"
+        />
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

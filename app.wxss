@@ -1,0 +1,13 @@
+@import './styles/tokens.wxss';
+@import './styles/themes.wxss';
+@import './styles/main.wxss';
+@import './styles/animation.wxss';
+
+page {
+  background: var(--color-bg);
+  font-size: var(--font-md);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}

@@ -1,0 +1,22 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "反馈与浮层",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-alert": "/components/alert/index",
+    "x-banner": "/components/banner/index",
+    "x-callout": "/components/callout/index",
+    "x-toast-bar": "/components/toast-bar/index",
+    "x-notification-banner": "/components/notification-banner/index",
+    "x-alert-dialog": "/components/alert-dialog/index",
+    "x-drawer": "/components/drawer/index",
+    "x-popover": "/components/popover/index",
+    "x-popconfirm": "/components/popconfirm/index",
+    "x-result": "/components/result/index",
+    "x-spinner": "/components/spinner/index",
+    "x-progress": "/components/progress/index",
+    "x-tour": "/components/tour/index",
+    "x-floating-reactions": "/components/floating-reactions/index",
+    "x-overlay": "/components/overlay/index"
+  }
+}

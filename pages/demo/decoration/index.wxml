@@ -1,0 +1,332 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '装饰与微交互'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">装饰与微交互</view>
+    <view class="demo-header-sub">12 个组件，点阵 / 网格 / 斜条纹 / 极光 / 流光描边 / 脉冲圆环 / 流星 / 磨砂玻璃 / 高光卡片 / 渐隐遮罩 / 轨道环绕 / 礼花</view>
+  </view>
+
+  <!-- 1. dot-pattern -->
+  <view wx:if="{{!focusComp || focusComp === 'dot-pattern'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">dot-pattern</view>
+      <view class="demo-card-desc">点阵装饰背景容器（密度、透明度与圆角）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">标准点阵底板</view>
+        <x-dot-pattern size="{{24}}" opacity="{{0.55}}" radius="lg">
+          <view class="deco-box">
+            <view class="deco-box-title">点阵纹理底板</view>
+            <view class="deco-box-sub">适合数据概览卡片、空状态画布与特性说明区</view>
+          </view>
+        </x-dot-pattern>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">疏密对比</view>
+        <x-dot-pattern size="{{36}}" opacity="{{0.7}}" radius="md">
+          <view class="deco-box">
+            <view class="deco-box-title">宽松点阵（36rpx 间距）</view>
+            <view class="deco-box-sub">大间距配合高透明度，视觉更透气</view>
+          </view>
+        </x-dot-pattern>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. grid-pattern -->
+  <view wx:if="{{!focusComp || focusComp === 'grid-pattern'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">grid-pattern</view>
+      <view class="demo-card-desc">网格装饰背景容器（间距、透明度与圆角）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">坐标网格底板</view>
+        <x-grid-pattern size="{{36}}" opacity="{{0.65}}" radius="lg">
+          <view class="deco-box">
+            <view class="deco-box-title">坐标网格底板</view>
+            <view class="deco-box-sub">轻量线性渐变网格，适合工程架构、指标与画布卡片</view>
+          </view>
+        </x-grid-pattern>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">细密方格</view>
+        <x-grid-pattern size="{{20}}" opacity="{{0.5}}" radius="md">
+          <view class="deco-box">
+            <view class="deco-box-title">细密方格（20rpx）</view>
+            <view class="deco-box-sub">适合紧凑卡片与图表背景衬底</view>
+          </view>
+        </x-grid-pattern>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. striped-pattern -->
+  <view wx:if="{{!focusComp || focusComp === 'striped-pattern'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">striped-pattern</view>
+      <view class="demo-card-desc">斜条纹装饰背景容器</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">斜纹占位容器</view>
+        <x-striped-pattern opacity="{{0.65}}" radius="lg">
+          <view class="deco-box">
+            <view class="deco-box-title">斜纹占位容器</view>
+            <view class="deco-box-sub">常用于禁用区域、待开放模块或状态强调提示</view>
+          </view>
+        </x-striped-pattern>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. aurora-bg -->
+  <view wx:if="{{!focusComp || focusComp === 'aurora-bg'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">aurora-bg</view>
+      <view class="demo-card-desc">柔和极光渐变背景（primary / sunset / mint）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">色调与漂移动效切换</view>
+        <view class="deco-col">
+          <x-aurora-bg variant="{{auroraVariant}}" animated="{{auroraAnimated}}" radius="lg">
+            <view class="deco-box deco-box--tall">
+              <view class="deco-box-title">Aurora {{auroraVariant}}</view>
+              <view class="deco-box-sub">多层柔和径向光斑缓动漂移，克制不抢读</view>
+            </view>
+          </x-aurora-bg>
+          <view class="deco-actions">
+            <view
+              class="deco-chip {{auroraVariant === 'primary' ? 'deco-chip--active' : ''}}"
+              data-variant="primary"
+              bindtap="onSelectAurora"
+            >Primary</view>
+            <view
+              class="deco-chip {{auroraVariant === 'sunset' ? 'deco-chip--active' : ''}}"
+              data-variant="sunset"
+              bindtap="onSelectAurora"
+            >Sunset</view>
+            <view
+              class="deco-chip {{auroraVariant === 'mint' ? 'deco-chip--active' : ''}}"
+              data-variant="mint"
+              bindtap="onSelectAurora"
+            >Mint</view>
+            <view class="deco-chip" bindtap="onToggleAuroraAnim">
+              {{auroraAnimated ? '暂停漂移' : '开启漂移'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. border-beam -->
+  <view wx:if="{{!focusComp || focusComp === 'border-beam'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">border-beam</view>
+      <view class="demo-card-desc">流光描边卡片容器（时长、圆角与开关）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">流光开关控制</view>
+        <view class="deco-col">
+          <x-border-beam duration="{{5}}" radius="lg" active="{{beamActive}}">
+            <view class="deco-box">
+              <view class="deco-box-title">Pro 权益卡</view>
+              <view class="deco-box-sub">纯 CSS 锥形流光描边，突出关键推荐方案与高价值卡片</view>
+            </view>
+          </x-border-beam>
+          <view class="deco-actions">
+            <view class="deco-pill-btn" hover-class="u-pressable--active" bindtap="onToggleBeam">
+              {{beamActive ? '关闭流光' : '开启流光'}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. ripple-rings -->
+  <view wx:if="{{!focusComp || focusComp === 'ripple-rings'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">ripple-rings</view>
+      <view class="demo-card-desc">同心脉冲扩散圆环（primary / success / danger）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">三语义脉冲波纹</view>
+        <view class="v-box">
+          <view class="deco-ripple-row">
+            <x-ripple-rings tone="primary" size="{{156}}">
+              <view class="deco-core deco-core--primary">搜索</view>
+            </x-ripple-rings>
+            <x-ripple-rings tone="success" size="{{156}}">
+              <view class="deco-core deco-core--success">在线</view>
+            </x-ripple-rings>
+            <x-ripple-rings tone="danger" size="{{156}}">
+              <view class="deco-core deco-core--danger">告警</view>
+            </x-ripple-rings>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. meteors -->
+  <view wx:if="{{!focusComp || focusComp === 'meteors'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">meteors</view>
+      <view class="demo-card-desc">轻量流星雨深色卡片</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">夜间星轨卡片</view>
+        <x-meteors count="{{8}}" radius="lg">
+          <view class="deco-box deco-box--tall">
+            <view class="deco-dark-title">Titanium 夜间流星卡片</view>
+            <view class="deco-dark-sub">纯 CSS 斜向星轨滑落，适合会员黑卡、活动横幅与成就展示</view>
+          </view>
+        </x-meteors>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. glass-surface -->
+  <view wx:if="{{!focusComp || focusComp === 'glass-surface'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">glass-surface</view>
+      <view class="demo-card-desc">磨砂玻璃卡片容器，适配多彩背景叠加</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">极光背景上的毛玻璃层</view>
+        <x-aurora-bg variant="sunset" animated="{{true}}" radius="lg">
+          <view class="deco-glass-stage">
+            <x-glass-surface radius="md" bordered="{{true}}">
+              <view class="deco-glass-inner">
+                <view class="deco-box-title">Frosted Glass</view>
+                <view class="deco-box-sub">半透表面与高光描边，适配多彩渐变与图片叠加</view>
+              </view>
+            </x-glass-surface>
+          </view>
+        </x-aurora-bg>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. spotlight-card -->
+  <view wx:if="{{!focusComp || focusComp === 'spotlight-card'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">spotlight-card</view>
+      <view class="demo-card-desc">径向高光焦点卡片（primary / warm / mint）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">三种聚光色调</view>
+        <view class="v-stack">
+          <x-spotlight-card tone="primary" radius="lg">
+            <view class="deco-box">
+              <view class="deco-box-title">Primary 品牌高光</view>
+              <view class="deco-box-sub">左上角径向聚光与顶部发丝高光，强化主推内容层级</view>
+            </view>
+          </x-spotlight-card>
+          <x-spotlight-card tone="warm" radius="lg">
+            <view class="deco-box">
+              <view class="deco-box-title">Warm 暖金焦点</view>
+              <view class="deco-box-sub">适合促销权益、会员尊享与限时推荐模块</view>
+            </view>
+          </x-spotlight-card>
+          <x-spotlight-card tone="mint" radius="lg">
+            <view class="deco-box">
+              <view class="deco-box-title">Mint 清新薄荷</view>
+              <view class="deco-box-sub">适合健康报告、节能数据与正向反馈卡片</view>
+            </view>
+          </x-spotlight-card>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. fade-mask -->
+  <view wx:if="{{!focusComp || focusComp === 'fade-mask'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">fade-mask</view>
+      <view class="demo-card-desc">渐隐边缘遮罩容器（bottom / top / horizontal）</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">底部渐隐截断</view>
+        <view class="v-box">
+          <x-fade-mask direction="bottom" size="{{72}}">
+            <view class="deco-fade-text">
+              第一行：渐隐遮罩常用于内容预览截断、滚动列表边缘过渡与条款折叠提示。
+              第二行：无需生硬的边框裁切，让内容自然淡出融入卡片底色，视觉更柔和连贯。
+              第三行：支持底部、顶部与左右双向三种方向配置，轻量零开销。
+            </view>
+          </x-fade-mask>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">横向滚动边缘渐隐</view>
+        <view class="v-box">
+          <x-fade-mask direction="horizontal" size="{{56}}">
+            <scroll-view type="list" scroll-x="{{true}}" class="deco-fade-scroll" enable-flex="{{true}}">
+              <view class="deco-fade-track">
+                <view wx:for="{{fadeTags}}" wx:key="*this" class="deco-fade-pill">{{item}}</view>
+              </view>
+            </scroll-view>
+          </x-fade-mask>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. orbit-ring -->
+  <view wx:if="{{!focusComp || focusComp === 'orbit-ring'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">orbit-ring</view>
+      <view class="demo-card-desc">轨道环绕动效展示器</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">行星轨道环绕</view>
+        <view class="v-box deco-center">
+          <x-orbit-ring items="{{orbitItems}}" radius="{{96}}" duration="{{12}}">
+            <view class="deco-orbit-hub">HL</view>
+          </x-orbit-ring>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. confetti-burst -->
+  <view wx:if="{{!focusComp || focusComp === 'confetti-burst'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">confetti-burst</view>
+      <view class="demo-card-desc">礼花庆祝动效，点击卡片或按钮重放</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">互动庆祝卡片</view>
+        <view class="deco-col">
+          <x-confetti-burst active="{{confettiActive}}" bind:replay="onConfettiReplay">
+            <view class="deco-confetti-card">
+              <view class="deco-box-title">恭喜完成任务</view>
+              <view class="deco-box-sub">点击卡片任意位置重放礼花，已庆祝 {{confettiCount}} 次</view>
+            </view>
+          </x-confetti-burst>
+          <view class="deco-actions">
+            <view class="deco-pill-btn" hover-class="u-pressable--active" bindtap="onTriggerConfetti">
+              再次燃放礼花
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+</view>

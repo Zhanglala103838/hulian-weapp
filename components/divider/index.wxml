@@ -1,0 +1,14 @@
+<view
+  wx:if="{{direction === 'vertical'}}"
+  class="x-divider-v {{dashed ? 'x-divider-v--dashed' : ''}}"
+  style="margin: 0 {{margin}}rpx;"
+/>
+<view
+  wx:else
+  class="x-divider x-divider--{{orientation}} {{dashed ? 'x-divider--dashed' : ''}} {{hairline ? 'x-divider--hairline' : ''}}"
+  style="margin: {{margin}}rpx 0;"
+>
+  <view class="x-divider__line x-divider__line--left" />
+  <text wx:if="{{text}}" class="x-divider__text">{{text}}</text>
+  <view wx:if="{{text}}" class="x-divider__line x-divider__line--right" />
+</view>

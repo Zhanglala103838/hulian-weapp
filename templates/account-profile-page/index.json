@@ -1,0 +1,17 @@
+{
+  "usingComponents": {
+    "x-page-container": "/components/page-container/index",
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-content-box": "/components/content-box/index",
+    "x-base-cell": "/components/base-cell/index",
+    "x-brand-button": "/components/brand-button/index",
+    "x-base-popup": "/components/base-popup/index",
+    "x-policy-agreement-popup": "/components/policy-agreement-popup/index",
+    "x-icon": "/components/icon/index",
+    "x-tag": "/components/tag/index",
+    "x-action-sheet": "/components/action-sheet/index",
+    "x-datetime-picker": "/components/datetime-picker/index"
+  },
+  "navigationStyle": "custom",
+  "disableScroll": true
+}

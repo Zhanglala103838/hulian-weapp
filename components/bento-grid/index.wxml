@@ -1,0 +1,6 @@
+<view
+  class="bg-root bg-cols-{{columns}}"
+  style="row-gap: {{gap}}rpx;"
+>
+  <slot />
+</view>

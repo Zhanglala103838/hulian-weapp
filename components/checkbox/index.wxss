@@ -1,0 +1,72 @@
+/* components/checkbox/index.wxss — 复选框 */
+.x-cb {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 6rpx 0;
+  box-sizing: border-box;
+  transition: opacity 150ms ease;
+}
+
+.x-cb--active {
+  opacity: 0.78;
+}
+
+.x-cb.is-disabled {
+  opacity: 0.45;
+}
+
+.x-cb__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38rpx;
+  height: 38rpx;
+  margin-top: 2rpx;
+  flex-shrink: 0;
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.2));
+  background: var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+  transition: background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-cb__box--square {
+  border-radius: 10rpx;
+}
+
+.x-cb__box--round {
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+.x-cb__box.is-checked {
+  background: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary, #2f5ce0);
+}
+
+.x-cb__mark {
+  color: var(--color-primary-foreground, #ffffff);
+  font-size: 24rpx;
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+}
+
+.x-cb__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.x-cb__label {
+  font-size: var(--font-md, 28rpx);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.45;
+}
+
+.x-cb__desc {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.45;
+}

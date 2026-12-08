@@ -1,0 +1,45 @@
+/* Skyline 自绘底部 tabbar —— 三要点：
+   ① 自己 fixed 到底部（Skyline 不自动 fixed）
+   ② 色值走字面值/style（组件读不到 page 的 var(--token)）
+   ③ base64 image 必须显式宽高，否则塌 0 */
+.stb {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  border-top: 2rpx solid #EDEDED; /* 颜色由内联 style 覆盖 */
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.05);
+  padding-bottom: env(safe-area-inset-bottom); /* iPhone X+ 底部安全区避让 */
+}
+
+.stb-item {
+  flex: 1;
+  height: 100rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stb-ind {
+  position: absolute;
+  top: 0;
+  width: 40rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+}
+
+.stb-ico {
+  width: 44rpx; /* ③ 显式宽高，base64 image 不塌 0 */
+  height: 44rpx;
+}
+
+.stb-lbl {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  line-height: 1;
+}

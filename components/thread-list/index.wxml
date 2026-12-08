@@ -1,0 +1,40 @@
+<view class="x-threads">
+  <view wx:if="{{items.length === 0}}" class="x-threads-empty">
+    <text class="x-threads-empty-text">{{emptyText}}</text>
+  </view>
+
+  <view
+    wx:for="{{items}}"
+    wx:key="id"
+    class="x-thread-wrap {{item.id === activeId ? 'x-thread-wrap--active' : ''}}"
+  >
+    <x-swipe-action
+      right="{{showDelete ? swipeActions : []}}"
+      disabled="{{!showDelete}}"
+      data-index="{{index}}"
+      bind:action="onSwipeAction"
+    >
+      <view
+        class="x-thread-item {{item.id === activeId ? 'x-thread-item--active' : ''}} u-pressable"
+        hover-class="u-pressable--active"
+        data-index="{{index}}"
+        bindtap="onSelectTap"
+      >
+        <view class="x-thread-main">
+          <view class="x-thread-top">
+            <view class="x-thread-title-wrap">
+              <text wx:if="{{item.pinned}}" class="x-thread-pin">置顶</text>
+              <text class="x-thread-title">{{item.title}}</text>
+            </view>
+            <text wx:if="{{item.time}}" class="x-thread-time u-tabular-nums">{{item.time}}</text>
+          </view>
+
+          <view class="x-thread-bottom">
+            <text class="x-thread-preview">{{item.preview}}</text>
+            <view wx:if="{{item.unread > 0}}" class="x-thread-unread u-tabular-nums">{{item.unread > 99 ? '99+' : item.unread}}</view>
+          </view>
+        </view>
+      </view>
+    </x-swipe-action>
+  </view>
+</view>

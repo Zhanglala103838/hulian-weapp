@@ -1,0 +1,6 @@
+<view
+  class="x-prose x-prose--{{size}}"
+  style="{{maxWidth ? 'max-width:' + maxWidth + ';' : ''}}{{customStyle}}"
+>
+  <slot />
+</view>

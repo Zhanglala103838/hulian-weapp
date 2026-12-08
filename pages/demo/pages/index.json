@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "页面",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-segmented-tabs": "/components/segmented-tabs/index",
+    "x-section-header": "/components/section-header/index",
+    "x-chip-bar": "/components/chip-bar/index",
+    "x-page-skeleton": "/components/page-skeleton/index",
+    "x-tag": "/components/tag/index",
+    "x-icon": "/components/icon/index"
+  }
+}

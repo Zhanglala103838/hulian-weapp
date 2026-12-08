@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "x-swipe-action": "/components/swipe-action/index"
+  }
+}

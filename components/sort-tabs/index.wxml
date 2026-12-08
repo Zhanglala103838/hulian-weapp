@@ -1,0 +1,11 @@
+<view class="st">
+  <view class="st-item {{active === 'default' ? 'st-item-on' : ''}}" bindtap="onTapDefault">{{labels.default}}</view>
+  <view class="st-item {{active === 'sales' ? 'st-item-on' : ''}}" bindtap="onTapSales">{{labels.sales}}</view>
+  <view class="st-item st-item-price {{active === 'price' ? 'st-item-on' : ''}}" bindtap="onTapPrice">
+    <text>{{labels.price}}</text>
+    <view class="st-arrow">
+      <view class="st-arrow-up {{active === 'price' && priceDir === 'asc' ? 'st-arrow-active' : ''}}"></view>
+      <view class="st-arrow-down {{active === 'price' && priceDir === 'desc' ? 'st-arrow-active' : ''}}"></view>
+    </view>
+  </view>
+</view>

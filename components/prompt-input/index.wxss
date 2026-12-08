@@ -1,0 +1,102 @@
+/* components/prompt-input/index.wxss */
+.x-prompt-wrap {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-prompt-wrap--safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.x-prompt-box {
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  border-radius: var(--radius-container, 28rpx);
+  padding: 20rpx 22rpx 16rpx;
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.03));
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-sizing: border-box;
+}
+
+.x-prompt-box--focused {
+  border-color: var(--color-primary, #2f5ce0);
+  box-shadow: 0 0 0 4rpx var(--color-ring, rgba(47, 92, 224, 0.16));
+}
+
+.x-prompt-box--disabled {
+  background: var(--color-bg-subtle, #f2f1ee);
+  opacity: 0.72;
+}
+
+.x-prompt-textarea {
+  width: 100%;
+  min-height: 52rpx;
+  max-height: 240rpx;
+  font-size: var(--font-md, 28rpx);
+  line-height: 1.5;
+  color: var(--color-text, #1d1d1f);
+  box-sizing: border-box;
+}
+
+.x-prompt-placeholder {
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+  gap: var(--space-2, 16rpx);
+}
+
+.x-prompt-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.x-prompt-count {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-prompt-action {
+  flex-shrink: 0;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease;
+}
+
+.x-prompt-action--idle {
+  background: var(--color-track, #ebeae6);
+  color: var(--color-text-disabled, #aeaeb2);
+}
+
+.x-prompt-action--active {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.x-prompt-action--stop {
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+}
+
+.x-prompt-send-icon {
+  font-size: var(--font-lg, 32rpx);
+  font-weight: var(--font-bold, 700);
+  line-height: 1;
+}
+
+.x-prompt-stop-icon {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: 4rpx;
+  background: var(--color-text-inverse, #ffffff);
+}

@@ -1,0 +1,3 @@
+<view class="x-accent-scope" style="{{scopeStyle}}">
+  <slot />
+</view>

@@ -1,0 +1,48 @@
+/* components/stats-panel/index.wxss — 等宽数字统计面板 */
+.stats-panel {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  border: 1rpx solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: 36rpx 0;
+}
+
+.stats-panel__item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stats-panel__item::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1rpx;
+  height: 48rpx;
+  margin-top: -24rpx;
+  background: var(--color-border);
+}
+
+.stats-panel__item:last-child::after {
+  display: none;
+}
+
+.stats-panel__value {
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-panel__label {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}

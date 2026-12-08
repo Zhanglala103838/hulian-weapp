@@ -1,0 +1,25 @@
+<view class="ec ec--{{layout}}" hover-class="ec--hover" bindtap="onCardTap">
+  <view class="ec-media ec-tone--{{tone}}">
+    <image wx:if="{{cover}}" class="ec-img" src="{{cover}}" mode="aspectFill" lazy-load />
+    <block wx:else>
+      <view wx:if="{{tag}}" class="ec-tag">{{tag}}</view>
+      <view wx:if="{{code}}" class="ec-code">{{code}}</view>
+      <view wx:if="{{caption}}" class="ec-cap">{{caption}}</view>
+    </block>
+  </view>
+
+  <view class="ec-body">
+    <text class="ec-title" max-lines="{{2}}" overflow="ellipsis">{{title}}</text>
+    <text wx:if="{{subtitle}}" class="ec-sub" max-lines="{{1}}" overflow="ellipsis">{{subtitle}}</text>
+    <view class="ec-foot">
+      <view wx:if="{{price}}" class="ec-price-wrap">
+        <text class="ec-yen">¥</text>
+        <text class="ec-price">{{price}}</text>
+        <text wx:if="{{originPrice}}" class="ec-origin">¥{{originPrice}}</text>
+      </view>
+      <view wx:if="{{showAction}}" class="ec-add" catchtap="onActionTap">
+        <x-icon name="plus" size="24rpx" />
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,93 @@
+/* components/funnel-chart/index.wxss — 漏斗转化图 */
+:host {
+  display: block;
+}
+
+.fn-root {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.fn-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.fn-label {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-medium, 500);
+}
+
+.fn-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-value {
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.fn-rate {
+  font-size: var(--font-2xs, 20rpx);
+  color: var(--color-primary, #2f5ce0);
+  background: var(--color-primary-soft, #eef3fd);
+  padding: 2rpx 10rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  font-weight: var(--font-semibold, 600);
+}
+
+.fn-track {
+  width: 100%;
+  height: 28rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 4rpx;
+  box-sizing: border-box;
+}
+
+.fn-bar {
+  height: 20rpx;
+  border-radius: var(--radius-xs, 8rpx);
+  background: var(--color-primary, #2f5ce0);
+  transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fn-step-0 {
+  opacity: 1;
+}
+
+.fn-step-1 {
+  opacity: 0.82;
+}
+
+.fn-step-2 {
+  opacity: 0.66;
+}
+
+.fn-step-3 {
+  opacity: 0.5;
+}
+
+.fn-step-4 {
+  opacity: 0.36;
+}

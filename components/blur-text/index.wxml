@@ -1,0 +1,7 @@
+<view
+  class="x-blur-text {{revealed ? 'x-blur-text--in' : ''}}"
+  style="transition-duration:{{duration}}ms;{{customStyle}}"
+>
+  <text wx:if="{{text}}">{{text}}</text>
+  <slot wx:else />
+</view>

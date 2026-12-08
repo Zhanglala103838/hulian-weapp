@@ -1,0 +1,27 @@
+<view class="x-step x-step--{{size}} {{disabled ? 'is-disabled' : ''}}">
+  <view
+    class="x-step__btn {{minusDisabled ? 'is-btn-disabled' : ''}}"
+    hover-class="{{minusDisabled ? 'none' : 'x-step__btn--active'}}"
+    hover-stay-time="60"
+    bindtap="onMinus"
+  >
+    <text class="x-step__sign">−</text>
+  </view>
+
+  <input
+    class="x-step__input"
+    type="digit"
+    value="{{innerValue}}"
+    disabled="{{disabled}}"
+    bindblur="onBlur"
+  />
+
+  <view
+    class="x-step__btn {{plusDisabled ? 'is-btn-disabled' : ''}}"
+    hover-class="{{plusDisabled ? 'none' : 'x-step__btn--active'}}"
+    hover-stay-time="60"
+    bindtap="onPlus"
+  >
+    <text class="x-step__sign">+</text>
+  </view>
+</view>

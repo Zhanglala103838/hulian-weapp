@@ -1,0 +1,135 @@
+/* 页内虚拟底部导航栏（毛玻璃 + 跨页共享胶囊滑移 + 未读红点） */
+.vtb {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  background: var(--color-bg-card, #ffffff);
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: 0 -4rpx 20rpx rgba(29, 29, 31, 0.05);
+  z-index: 100;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.vtb--hidden {
+  opacity: 0;
+  transform: translate3d(0, 24rpx, 0);
+  pointer-events: none;
+}
+
+.vtb-inner {
+  position: relative;
+  height: 104rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.vtb-pill {
+  position: absolute;
+  top: 10rpx;
+  bottom: 10rpx;
+  left: 0;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vtb-pill.is-animated {
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+              width 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+.vtb-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.vtb-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vtb-img {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.vtb-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -20rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  padding: 0 8rpx;
+  border-radius: 9999rpx;
+  background: var(--color-danger, #dc2626);
+  color: #ffffff;
+  font-size: 18rpx;
+  font-weight: 600;
+  line-height: 28rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.vtb-dot {
+  position: absolute;
+  top: -4rpx;
+  right: -8rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--color-danger, #dc2626);
+}
+
+.vtb-text {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1;
+}
+
+.vtb-item.active .vtb-text {
+  color: var(--color-text, #1d1d1f);
+  font-weight: 600;
+}
+
+/* 中间凸起 logo */
+.vtb-logo {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -42rpx);
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-card, #ffffff);
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vtb-logo-img {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: var(--radius-full, 9999rpx);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vtb-pill.is-animated {
+    transition: opacity 0.15s ease !important;
+  }
+}

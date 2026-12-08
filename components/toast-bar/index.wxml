@@ -1,0 +1,7 @@
+<view wx:if="{{rendered}}" class="tb-layer tb-pos-{{position}}">
+  <view class="tb-pill tb-tone-{{tone}} {{shown ? 'is-shown' : ''}}">
+    <view wx:if="{{tone === 'loading'}}" class="tb-spin"></view>
+    <view wx:elif="{{iconChar}}" class="tb-icon">{{iconChar}}</view>
+    <text class="tb-msg">{{message}}</text>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "数据展示与可视化",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-avatar": "/components/avatar/index",
+    "x-avatar-group": "/components/avatar-group/index",
+    "x-badge": "/components/badge/index",
+    "x-status-dot": "/components/status-dot/index",
+    "x-card": "/components/card/index",
+    "x-descriptions": "/components/descriptions/index",
+    "x-user-card": "/components/user-card/index",
+    "x-comment-item": "/components/comment-item/index",
+    "x-relative-time": "/components/relative-time/index",
+    "x-metric-card": "/components/metric-card/index",
+    "x-meter": "/components/meter/index",
+    "x-score-ring": "/components/score-ring/index",
+    "x-sparkline": "/components/sparkline/index",
+    "x-funnel-chart": "/components/funnel-chart/index",
+    "x-heatmap-grid": "/components/heatmap-grid/index",
+    "x-marquee": "/components/marquee/index",
+    "x-bento-grid": "/components/bento-grid/index",
+    "x-tree-view": "/components/tree-view/index",
+    "x-watermark": "/components/watermark/index",
+    "x-credit-card": "/components/credit-card/index"
+  }
+}

@@ -1,0 +1,32 @@
+<view
+  class="x-orbit-ring"
+  style="width:{{stageSize}}rpx;height:{{stageSize}}rpx;{{customStyle}}"
+>
+  <view
+    class="x-orbit-ring__track"
+    style="width:{{trackSize}}rpx;height:{{trackSize}}rpx;"
+  />
+  <view
+    class="x-orbit-ring__rotor"
+    style="animation-duration:{{duration}}s;"
+  >
+    <view
+      wx:for="{{nodes}}"
+      wx:key="id"
+      class="x-orbit-ring__arm"
+      style="transform:rotate({{item.angle}}deg) translateY(-{{radius}}rpx) rotate(-{{item.angle}}deg);"
+    >
+      <view class="x-orbit-ring__anchor">
+        <view
+          class="x-orbit-ring__badge"
+          style="animation-duration:{{duration}}s;"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="x-orbit-ring__center">
+    <slot />
+  </view>
+</view>

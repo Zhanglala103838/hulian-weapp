@@ -1,0 +1,113 @@
+/* custom-tab-bar/index.wxss — 5 Tab Apple 式悬浮毛玻璃胶囊底栏（共享滑移胶囊） */
+@import "../styles/themes.wxss";
+
+.tabbar-dock {
+  width: 100%;
+  padding: 10rpx 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: transparent;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.tabbar-dock.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, 120%, 0);
+  pointer-events: none;
+}
+
+.tabbar-dock.is-hidden .tabbar-pill {
+  pointer-events: none;
+}
+
+.tabbar-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8rpx;
+  border-radius: 9999rpx;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1rpx solid rgba(29, 29, 31, 0.06);
+  box-shadow: 0 10rpx 36rpx rgba(29, 29, 31, 0.08);
+  pointer-events: auto;
+}
+
+.mode-dark .tabbar-pill {
+  background: rgba(24, 24, 28, 0.88);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.48);
+}
+
+.tabbar-indicator {
+  position: absolute;
+  top: 8rpx;
+  bottom: 8rpx;
+  left: 8rpx;
+  width: calc(20% - 3.2rpx);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tabbar-indicator.is-animated {
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.tabbar-indicator-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999rpx;
+  background: var(--color-primary, #2f5ce0);
+  transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.tabbar-indicator-inner.is-squashed {
+  transform: scaleX(1.06) scaleY(0.88);
+}
+
+.tabbar-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 9999rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  transition: color 0.24s ease;
+}
+
+.tabbar-item.is-active {
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.tabbar-text {
+  font-size: 20rpx;
+  font-weight: 500;
+  margin-top: 4rpx;
+  line-height: 1;
+}
+
+.tabbar-item.is-active .tabbar-text {
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .tabbar-indicator.is-animated {
+    transition-duration: 0.25s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabbar-indicator.is-animated,
+  .tabbar-indicator-inner {
+    transition: opacity 0.15s ease !important;
+  }
+  .tabbar-indicator-inner.is-squashed {
+    transform: none !important;
+  }
+}

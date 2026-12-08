@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "导航",
+  "usingComponents": {
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-grid-nav": "/components/grid-nav/index",
+    "x-sub-tabs": "/components/sub-tabs/index",
+    "x-virtual-tab-bar": "/components/virtual-tab-bar/index",
+    "x-skyline-tab-bar": "/components/skyline-tab-bar/index",
+    "x-sort-tabs": "/components/sort-tabs/index",
+    "x-sticky-search-tabs": "/components/sticky-search-tabs/index",
+    "x-segmented-tabs": "/components/segmented-tabs/index",
+    "x-chip-bar": "/components/chip-bar/index"
+  }
+}

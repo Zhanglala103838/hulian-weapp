@@ -1,0 +1,33 @@
+/* components/grid/index.wxss — 栅格布局容器（Skyline 安全百分比等分） */
+.x-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-grid--cols-2 > view,
+.x-grid--cols-2 > x-metric-card,
+.x-grid--cols-2 > x-card,
+.x-grid--cols-2 > x-spotlight-card {
+  width: 48.5%;
+  box-sizing: border-box;
+}
+
+.x-grid--cols-3 > view,
+.x-grid--cols-3 > x-metric-card,
+.x-grid--cols-3 > x-card,
+.x-grid--cols-3 > x-spotlight-card {
+  width: 31.8%;
+  box-sizing: border-box;
+}
+
+.x-grid--cols-4 > view,
+.x-grid--cols-4 > x-metric-card,
+.x-grid--cols-4 > x-card,
+.x-grid--cols-4 > x-spotlight-card {
+  width: 23.5%;
+  box-sizing: border-box;
+}

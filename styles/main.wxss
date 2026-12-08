@@ -1,0 +1,137 @@
+/* styles/main.wxss — 全局布局、表面、卡片与按钮视觉底座 */
+@import "./skeleton.wxss"; /* 全局加载体验体系（骨架/入场/按压），见 README-skeleton.md */
+
+.flex-box { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-align { display: flex; align-items: center; }
+.flex-1 { flex: 1; min-width: 0; }
+.flex-wrap { flex-wrap: wrap; }
+
+.text-ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.text-ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+
+/* 标准浮卡：暖白底 + 极淡 1rpx 描边 + 双层弥散阴影 + overflow:hidden 防内部直角组件刺穿圆角 */
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  padding: 36rpx;
+  border: 1rpx solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* 深墨高定 Hero 卡（Titanium 质感） */
+.card-titanium {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-titanium);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-xl);
+  padding: 40rpx 36rpx;
+  border: 1rpx solid var(--color-titanium-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 磨砂玻璃表面 */
+.surface-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1rpx solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 体系按钮（替代微信默认大绿按钮） */
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 36rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-md);
+  font-weight: 600;
+  line-height: 1;
+  box-sizing: border-box;
+  border: none;
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+}
+
+.btn-primary::after,
+.btn-secondary::after,
+.btn-ghost::after {
+  border: none;
+}
+
+.btn-primary {
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.btn-primary--brand {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.btn-secondary {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1rpx solid var(--color-border-strong);
+}
+
+.btn-sm {
+  display: inline-flex;
+  height: 64rpx;
+  padding: 0 28rpx;
+  font-size: var(--font-sm);
+}
+
+.btn-hover {
+  transform: scale(0.97);
+  opacity: 0.86;
+}
+
+.btn-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* 柔和状态徽章 */
+.pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: 500;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.pill-tag--primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.pill-tag--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}

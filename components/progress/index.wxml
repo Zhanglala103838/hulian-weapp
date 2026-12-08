@@ -1,0 +1,12 @@
+<view class="pg-root">
+  <view wx:if="{{label || showLabel}}" class="pg-head">
+    <text class="pg-label">{{label}}</text>
+    <text wx:if="{{showLabel}}" class="pg-percent">{{safePercent}}%</text>
+  </view>
+  <view class="pg-track" style="height: {{height}}rpx;">
+    <view
+      class="pg-fill pg-tone-{{tone}} {{striped ? 'pg-striped' : ''}}"
+      style="width: {{safePercent}}%;"
+    ></view>
+  </view>
+</view>

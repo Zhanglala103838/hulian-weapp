@@ -1,0 +1,191 @@
+/* styles/tokens.wxss — 三层设计令牌体系（Primitives → Semantic → Preset）
+ * 借鉴 Hulian UI 主题与设计 Token 架构，针对微信小程序（750rpx / 无 Tailwind）完整落地：
+ *   01 原始层 Primitives：明暗共用调色盘，禁止组件直接消费
+ *   02 语义层 Semantic  ：按用途命名的表面/文字/品牌/状态/图表令牌，亮暗与换肤只换这一层
+ *   03 预设层 Preset    ：排版/间距/两档圆角/6 档阴影/动效曲线与时长/触控反馈工具类
+ */
+page {
+  /* ===== 01 · 原始层 Primitives（调色盘） ===== */
+  --raw-white: #ffffff;
+  --raw-black: #000000;
+  --raw-gray-50: #fafaf9;
+  --raw-gray-100: #f2f1ee;
+  --raw-gray-200: #e7e5e0;
+  --raw-gray-400: #a1a1aa;
+  --raw-gray-500: #86868b;
+  --raw-gray-600: #6e6e73;
+  --raw-gray-800: #27272a;
+  --raw-gray-900: #18181b;
+  --raw-gray-950: #0c0c0e;
+
+  /* ===== 02 · 语义层 Semantic（颜色） ===== */
+  /* 界面 / 表面阶梯 */
+  --color-bg: #fafaf9;
+  --color-bg-card: #ffffff;
+  --color-surface-hover: #f2f1ee;
+  /* 凹槽轨道底：恒比卡片表面沉一档（Segmented / Switch 轨道），保证浮起药丸始终更靠近观察者 */
+  --color-track: #ebeae6;
+  --color-bg-subtle: #f2f1ee;
+  --color-bg-mask: rgba(15, 23, 42, 0.42);
+  --color-border: rgba(29, 29, 31, 0.07);
+  --color-border-strong: rgba(29, 29, 31, 0.14);
+  /* 发丝边框：浅色下透明靠阴影分层，暗色下显形勾勒带阴影卡片的轮廓 */
+  --color-hairline: transparent;
+
+  /* 文字色阶 */
+  --color-text: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #86868b;
+  --color-text-disabled: #aeaeb2;
+  --color-text-inverse: #ffffff;
+  /* 固定深色表面（如 Titanium 深墨卡）上的常驻纯白文字，暗色模式下不反转 */
+  --color-on-dark: #ffffff;
+
+  /* 品牌 / 状态语义色（规范：solid 用 bg-x + color-x-foreground；soft 用 bg-x-soft + color-x；outline 用 border-x + color-x） */
+  --color-primary: #2f5ce0;
+  --color-primary-hover: #254cc2;
+  --color-primary-soft: #eef3fd;
+  --color-primary-border: #c7d7fa;
+  --color-primary-foreground: #ffffff;
+  --color-ring: rgba(47, 92, 224, 0.36);
+
+  --color-success: #16a34a;
+  --color-success-hover: #15803d;
+  --color-success-soft: #ecfdf3;
+  --color-success-border: #bbf7d0;
+  --color-success-foreground: #ffffff;
+
+  --color-warning: #d97706;
+  --color-warning-hover: #b45309;
+  --color-warning-soft: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-warning-foreground: #ffffff;
+
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-foreground: #ffffff;
+
+  /* 图表 5 色板（低饱和高区分度） */
+  --color-chart-1: #2f5ce0;
+  --color-chart-2: #0d9488;
+  --color-chart-3: #d97706;
+  --color-chart-4: #7c3aed;
+  --color-chart-5: #e11d48;
+
+  /* 高定深墨卡（Titanium 质感） */
+  --bg-titanium: linear-gradient(155deg, #212124 0%, #171719 100%);
+  --color-titanium-border: rgba(255, 255, 255, 0.08);
+  --color-titanium-muted: rgba(255, 255, 255, 0.62);
+
+  /* ===== 03 · 预设层 Preset（排版 / 间距 / 圆角 / 阴影 / 动效） ===== */
+  /* 排版：字体栈 + 8 档字号 + 4 档字重 */
+  --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --font-2xs: 20rpx;
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-md: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-2xl: 44rpx;
+  --font-3xl: 56rpx;
+
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* 间距：8rpx (4px) 基准倍数阶梯 + 语义别名 */
+  --space-0: 0rpx;
+  --space-1: 8rpx;
+  --space-2: 16rpx;
+  --space-3: 24rpx;
+  --space-4: 32rpx;
+  --space-6: 48rpx;
+  --space-8: 64rpx;
+  --space-12: 96rpx;
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+  --space-xl: 48rpx;
+
+  /* 圆角：两档角色（容器 vs 控件）+ 7 档完整阶梯 */
+  --radius-container: 28rpx;
+  --radius-control: 20rpx;
+
+  --radius-xs: 8rpx;
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 32rpx;
+  --radius-2xl: 40rpx;
+  --radius-full: 9999rpx;
+
+  /* 阴影：6 档层级阶梯（xs 输入/徽标 → 2xl 大模态） */
+  --shadow-xs: 0 1rpx 4rpx rgba(29, 29, 31, 0.04);
+  --shadow-sm: 0 2rpx 8rpx rgba(29, 29, 31, 0.04);
+  --shadow-md: 0 10rpx 30rpx rgba(29, 29, 31, 0.06);
+  --shadow-lg: 0 12rpx 38rpx rgba(29, 29, 31, 0.09);
+  --shadow-xl: 0 18rpx 52rpx rgba(29, 29, 31, 0.13);
+  --shadow-2xl: 0 28rpx 76rpx rgba(29, 29, 31, 0.18);
+
+  /* 动效：3 条核心缓动曲线 + 4 档时长 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-continuity: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-entrance: 600ms;
+
+  /* 布局容器与底部悬浮导航占位 */
+  --container-max-w: 1120rpx;
+  --tabbar-height: 128rpx;
+  --tabbar-occupy: calc(var(--tabbar-height) + 32rpx + env(safe-area-inset-bottom));
+}
+
+/* 等宽数字（金额/积分/倒计时防跳动） */
+.u-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* 统一按压反馈：普通控件 0.97，大卡片 0.99（配合 hover-class="u-pressable--active"） */
+.u-pressable {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.u-pressable--active {
+  transform: scale(0.97);
+  opacity: 0.86;
+}
+
+.u-pressable-card {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease;
+}
+
+.u-pressable-card--active {
+  transform: scale(0.99);
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-pressable--active,
+  .u-pressable-card--active {
+    transform: none;
+  }
+}

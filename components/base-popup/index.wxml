@@ -1,0 +1,43 @@
+<root-portal enable="{{true}}">
+  <view
+    wx:if="{{show}}"
+    class="x-popup-root x-popup-root--{{position}}"
+    style="z-index: {{zIndex}};"
+    catchtouchmove="{{lockScroll ? 'noop' : ''}}"
+  >
+    <view
+      wx:if="{{overlay}}"
+      class="x-popup-overlay"
+      style="{{overlayStyle}}"
+      catchtap="onClickOverlay"
+    ></view>
+    <view
+      class="x-popup-panel x-popup-panel--{{position}} {{round ? 'x-popup-panel--round' : ''}} {{safeAreaInsetBottom && position === 'bottom' ? 'x-popup-panel--safe-bottom' : ''}} {{safeAreaInsetTop && position === 'top' ? 'x-popup-panel--safe-top' : ''}}"
+      style="{{height ? 'height: ' + height + '%;' : ''}}{{customStyle}}"
+      catchtap="noop"
+    >
+      <view
+        wx:if="{{closeable && !title}}"
+        class="x-popup-close-icon x-popup-close-icon--{{closeIconPosition}}"
+        catchtap="onClose"
+      >
+        <x-icon name="{{closeIcon || 'x'}}" size="36rpx" color="var(--color-text-secondary, #6e6e73)" />
+      </view>
+      <block wx:if="{{bare}}">
+        <slot></slot>
+      </block>
+      <view wx:else class="base-popup-layout">
+        <view class="popup-handle" wx:if="{{position === 'bottom'}}" catchtouchmove="noop"></view>
+        <view class="popup-header" wx:if="{{title}}" catchtouchmove="noop">
+          <view class="popup-title">{{title}}</view>
+          <view class="popup-close" catchtap="onClose">
+            <x-icon name="x" size="30rpx" color="#6e6e73" />
+          </view>
+        </view>
+        <view class="popup-content">
+          <slot></slot>
+        </view>
+      </view>
+    </view>
+  </view>
+</root-portal>

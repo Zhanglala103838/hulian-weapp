@@ -1,0 +1,222 @@
+/* templates/feedback-form-page/index.wxss — 意见反馈页（色值/间距/圆角全走 token） */
+
+/* content-box 间距 */
+x-content-box {
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+/* 顶部操作栏 */
+.page-action-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 36rpx var(--space-md);
+}
+
+.action-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 26rpx;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* 反馈类型宫格 */
+.type-grid {
+  display: flex;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.type-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(25% - 15rpx);
+  height: 140rpx;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  gap: var(--space-xs);
+}
+
+.type-item.active {
+  background: var(--color-bg-card);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 反馈内容 */
+.textarea-wrap {
+  position: relative;
+}
+
+.feedback-textarea {
+  width: 100%;
+  height: 240rpx;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-xs);
+}
+
+.textarea-hint {
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+}
+
+.textarea-hint.warning {
+  color: var(--color-warning);
+}
+
+.word-count {
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+}
+
+.word-count.warning {
+  color: var(--color-danger);
+}
+
+/* 联系方式 */
+.contact-input {
+  height: 80rpx;
+  font-size: var(--font-md);
+  color: var(--color-text);
+}
+
+/* ==================== 反馈记录弹窗 ==================== */
+
+.record-scroll {
+  height: 100%;
+  padding: var(--space-md);
+  box-sizing: border-box;
+}
+
+.record-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  margin-bottom: 20rpx;
+  box-shadow: 0rpx 2rpx 6rpx 0rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.record-type {
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+}
+
+/* 类型徽标语义色（落 token） */
+.record-type.type-1 {
+  color: var(--color-primary);
+}
+
+.record-type.type-2 {
+  color: var(--color-danger);
+}
+
+.record-type.type-3 {
+  color: var(--color-warning);
+}
+
+.record-type.type-4 {
+  color: var(--color-text-secondary);
+}
+
+.record-status {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.record-status.status-0 {
+  color: var(--color-warning);
+}
+
+.record-status.status-1 {
+  color: var(--color-primary);
+}
+
+.record-status.status-2 {
+  color: var(--color-success);
+}
+
+.record-status.status-3 {
+  color: var(--color-text-disabled);
+}
+
+.record-content {
+  font-size: var(--font-md);
+  color: var(--color-text);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.record-images {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.record-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: var(--radius-sm);
+}
+
+.record-reply {
+  margin-top: 20rpx;
+  padding: 20rpx var(--space-md);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border-left: 6rpx solid var(--color-success);
+}
+
+.reply-label {
+  font-size: 22rpx;
+  color: var(--color-success);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.reply-text {
+  font-size: 26rpx;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.reply-time {
+  font-size: 22rpx;
+  color: var(--color-text-disabled);
+  margin-top: var(--space-xs);
+}
+
+.record-time {
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+  margin-top: var(--space-sm);
+}

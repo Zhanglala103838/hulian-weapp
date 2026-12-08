@@ -1,0 +1,64 @@
+@import "../shared.wxss";
+
+.typo-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm, 16rpx);
+}
+
+.typo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md, 24rpx);
+}
+
+.typo-inline-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs, 8rpx);
+}
+
+.typo-hero-prefix {
+  font-size: var(--font-xl, 36rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.typo-hint {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.typo-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 16rpx);
+  margin-top: var(--space-xs, 8rpx);
+}
+
+.typo-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 60rpx;
+  padding: 0 28rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-medium, 500);
+}
+
+.typo-ticker-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 24rpx);
+}
+
+.typo-ticker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}

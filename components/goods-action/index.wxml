@@ -1,0 +1,40 @@
+<view class="x-ga {{fixed ? 'x-ga--fixed' : ''}} {{fixed && safeArea ? 'x-ga--safe' : ''}}">
+  <view class="x-ga__icons">
+    <block wx:for="{{icons}}" wx:key="key">
+      <button
+        wx:if="{{item.openType}}"
+        class="x-ga__icon-btn"
+        open-type="{{item.openType}}"
+        hover-class="x-ga__icon-btn--hover"
+        data-index="{{index}}"
+        bindtap="onIconTap"
+      >
+        <x-icon name="{{item.icon}}" size="38rpx" badge="{{item.badge || ''}}" dot="{{item.dot || false}}" />
+        <text class="x-ga__icon-label">{{item.label}}</text>
+      </button>
+      <view
+        wx:else
+        class="x-ga__icon-btn"
+        hover-class="x-ga__icon-btn--hover"
+        data-index="{{index}}"
+        bindtap="onIconTap"
+      >
+        <x-icon name="{{item.icon}}" size="38rpx" badge="{{item.badge || ''}}" dot="{{item.dot || false}}" />
+        <text class="x-ga__icon-label">{{item.label}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="x-ga__btns">
+    <view
+      wx:for="{{buttons}}"
+      wx:key="key"
+      class="x-ga__btn x-ga__btn--{{item.tone || 'primary'}} {{index === 0 ? 'is-first' : ''}} {{index === buttons.length - 1 ? 'is-last' : ''}} {{item.disabled ? 'is-disabled' : ''}}"
+      hover-class="{{item.disabled ? '' : 'x-ga__btn--hover'}}"
+      data-index="{{index}}"
+      bindtap="onBtnTap"
+    >
+      <text class="x-ga__btn-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="coupon-card {{dimmed ? 'coupon-card--dimmed' : ''}}">
+  <view class="coupon-top">
+    <view class="coupon-icon-wrap {{dimmed ? 'coupon-icon-wrap--dimmed' : ''}}">
+      <slot name="icon">
+        <x-icon name="coupon-o" size="44rpx" color="{{dimmed ? 'var(--color-text-disabled)' : 'var(--color-primary)'}}" />
+      </slot>
+    </view>
+    <view class="coupon-center">
+      <text class="coupon-name">{{name}}</text>
+      <text class="coupon-expire" wx:if="{{expireText}}">{{expireText}}</text>
+    </view>
+    <view class="coupon-right">
+      <view class="coupon-amount">
+        <text class="coupon-symbol" wx:if="{{couponType !== 'discount' && amount}}">¥</text>
+        <text class="coupon-num">{{amount || '--'}}</text>
+        <text class="coupon-unit" wx:if="{{couponType === 'discount' && amount}}">折</text>
+      </view>
+      <text class="coupon-threshold" wx:if="{{threshold}}">{{threshold}}</text>
+    </view>
+  </view>
+  <view class="coupon-bottom" wx:if="{{note || actionText}}">
+    <text class="coupon-note">{{note}}</text>
+    <view
+      wx:if="{{actionText}}"
+      class="coupon-action {{actionOff ? 'coupon-action--disabled' : ''}}"
+      bind:tap="onAction"
+    >{{actionText}}</view>
+  </view>
+</view>

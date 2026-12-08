@@ -1,0 +1,19 @@
+/* components/blur-text/index.wxss — Skyline 兼容模糊渐显入场文字 */
+.x-blur-text {
+  display: inline-flex;
+  font-family: var(--font-sans);
+  font-size: var(--font-xl, 36rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.35;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(0, 16rpx, 0) scale(0.95);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-blur-text--in {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 0) scale(1);
+}

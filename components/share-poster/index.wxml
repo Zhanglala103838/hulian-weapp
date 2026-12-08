@@ -1,0 +1,43 @@
+<root-portal wx:if="{{visible}}" enable="{{true}}">
+  <view class="sp-overlay" catchtap="onClose" catchtouchmove="noop">
+    <!-- 分享方式弹窗：发送好友 / 生成海报 -->
+    <view wx:if="{{stage === 'methods'}}" class="sp-methods" catchtap="noop">
+      <view class="sp-methods-title">分享到</view>
+      <view class="sp-methods-row">
+        <button class="sp-method" open-type="share" bindtap="onSendFriend" hover-class="none">
+          <view class="sp-method-icon"><x-icon name="friends-o" size="48rpx" /></view>
+          <view class="sp-method-label">发送给朋友</view>
+        </button>
+        <view class="sp-method" bindtap="onGenPoster">
+          <view class="sp-method-icon"><x-icon name="photo-o" size="48rpx" /></view>
+          <view class="sp-method-label">生成海报</view>
+        </view>
+      </view>
+      <view class="sp-methods-cancel" catchtap="onClose">取消</view>
+    </view>
+
+    <!-- 海报预览 -->
+    <view wx:elif="{{stage === 'poster'}}" class="sp-poster" catchtap="noop">
+      <view class="sp-close" catchtap="onClose">
+        <x-icon name="cross" size="36rpx" color="#ffffff" />
+      </view>
+      <view class="sp-canvas" style="width: {{boxWidth}}rpx;">
+        <image wx:if="{{posterPath}}" class="sp-img" src="{{posterPath}}" mode="widthFix" />
+      </view>
+      <view class="sp-save-wrap">
+        <view class="sp-save" bindtap="savePoster">保存到相册</view>
+        <button wx:if="{{authFallback}}" class="sp-save-mask" bindtap="onOpenSetting" hover-class="none"></button>
+      </view>
+    </view>
+  </view>
+</root-portal>
+
+<!-- 离屏绘制层（painter） -->
+<poster
+  wx:if="{{palette}}"
+  style="position: absolute; left: -9999rpx; top: -9999rpx;"
+  palette="{{palette}}"
+  widthPixels="{{896}}"
+  bind:imgOK="onPosterOK"
+  bind:imgErr="onPosterErr"
+/>

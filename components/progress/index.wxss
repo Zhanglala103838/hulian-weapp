@@ -1,0 +1,82 @@
+/* components/progress/index.wxss — 线性进度条 */
+.pg-root {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  gap: 16rpx;
+}
+
+.pg-label {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text, #1d1d1f);
+  font-weight: var(--font-medium, 500);
+}
+
+.pg-percent {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  font-weight: var(--font-semibold, 600);
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-track {
+  width: 100%;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-track, #ebeae6);
+  overflow: hidden;
+}
+
+.pg-fill {
+  height: 100%;
+  border-radius: var(--radius-full, 9999rpx);
+  transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pg-tone-primary {
+  background-color: var(--color-primary, #2f5ce0);
+}
+.pg-tone-success {
+  background-color: var(--color-success, #16a34a);
+}
+.pg-tone-warning {
+  background-color: var(--color-warning, #d97706);
+}
+.pg-tone-danger {
+  background-color: var(--color-danger, #dc2626);
+}
+
+.pg-striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.24) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.24) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 32rpx 32rpx;
+  animation: pg-stripe-move 1.2s linear infinite;
+}
+
+@keyframes pg-stripe-move {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 32rpx 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-striped {
+    animation: none;
+  }
+}

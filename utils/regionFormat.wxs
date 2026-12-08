@@ -1,0 +1,103 @@
+/**
+ * 地区/地址格式化 WXS 模块
+ * 解决直辖市 city 字段为「市辖区」或「县」导致地址显示不合理的问题
+ *
+ * 用法 (WXML):
+ *   <wxs src="../../utils/regionFormat.wxs" module="regionUtil" />
+ *   {{regionUtil.fmtCity(province, city)}}
+ *   {{regionUtil.fmtArea(province, city, area, '-')}}
+ *   {{regionUtil.fmtFullArea(province, city, area, '-')}}
+ */
+
+// 直辖市列表
+var municipalities = ['北京市', '天津市', '上海市', '重庆市'];
+
+/**
+ * 判断 city 值是否为直辖市下的无意义占位值（市辖区、县）
+ */
+function isMunicipalityPlaceholder(city) {
+  return city === '市辖区' || city === '县';
+}
+
+/**
+ * 格式化 city 显示：
+ * - 如果 province 是直辖市且 city 为「市辖区」或「县」，返回 province 名
+ * - 否则原样返回 city
+ */
+function fmtCity(province, city) {
+  if (!city) return '';
+  if (!province) return city;
+  for (var i = 0; i < municipalities.length; i++) {
+    if (province === municipalities[i] && isMunicipalityPlaceholder(city)) {
+      return province;
+    }
+  }
+  return city;
+}
+
+/**
+ * 格式化 city-area 地址段：
+ * - 直辖市 + 市辖区/县 -> 直接显示 area（省略无意义的 city 层级）
+ * - 非直辖市 -> city + sep + area
+ *
+ * @param {string} province - 省份名
+ * @param {string} city - 城市名
+ * @param {string} area - 区县名
+ * @param {string} sep - 分隔符，默认 '-'
+ */
+function fmtArea(province, city, area, sep) {
+  var s = sep || '-';
+  var c = city || '';
+  var a = area || '';
+  if (!c && !a) return '';
+  if (!c) return a;
+  if (!a) return fmtCity(province, c);
+
+  // 直辖市且 city 为占位值：city 替换为 province 名
+  if (province) {
+    for (var i = 0; i < municipalities.length; i++) {
+      if (province === municipalities[i] && isMunicipalityPlaceholder(c)) {
+        return a ? (province + s + a) : province;
+      }
+    }
+  }
+  return c + s + a;
+}
+
+/**
+ * 格式化完整地址段 province-city-area：
+ * - 直辖市 + 市辖区/县 -> province + sep + area（省略无意义的 city 层级）
+ * - 非直辖市 -> province + sep + city + sep + area
+ *
+ * @param {string} province - 省份名
+ * @param {string} city - 城市名
+ * @param {string} area - 区县名
+ * @param {string} sep - 分隔符，默认 '-'
+ */
+function fmtFullArea(province, city, area, sep) {
+  var s = sep || '-';
+  var p = province || '';
+  var c = city || '';
+  var a = area || '';
+
+  if (!p) return fmtArea('', c, a, s);
+
+  // 直辖市且 city 为占位值（市辖区/县）：省略无意义的 city 层级
+  for (var i = 0; i < municipalities.length; i++) {
+    if (p === municipalities[i] && isMunicipalityPlaceholder(c)) {
+      return a ? (p + s + a) : p;
+    }
+  }
+
+  // 非直辖市：正常拼接
+  var parts = [p];
+  if (c) parts.push(c);
+  if (a) parts.push(a);
+  return parts.join(s);
+}
+
+module.exports = {
+  fmtCity: fmtCity,
+  fmtArea: fmtArea,
+  fmtFullArea: fmtFullArea
+};

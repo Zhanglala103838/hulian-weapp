@@ -1,0 +1,3 @@
+<view class="x-word-rotate" style="{{customStyle}}">
+  <text class="x-word-rotate-item x-word-rotate-item--{{phase}}">{{currentWord}}</text>
+</view>

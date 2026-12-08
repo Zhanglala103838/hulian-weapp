@@ -1,0 +1,132 @@
+/* components/user-card/index.wxss — 用户信息卡 */
+:host {
+  display: block;
+}
+
+.uc-root {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3, 24rpx);
+  padding: var(--space-3, 24rpx);
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease;
+}
+
+.uc-active {
+  background: var(--color-surface-hover, #f2f1ee);
+  transform: scale(0.99);
+}
+
+.uc-avatar-wrap {
+  position: relative;
+  width: 84rpx;
+  height: 84rpx;
+  flex-shrink: 0;
+}
+
+.uc-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full, 9999rpx);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-sizing: border-box;
+}
+
+.uc-avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.uc-avatar-text {
+  font-size: var(--font-lg, 32rpx);
+  font-weight: var(--font-semibold, 600);
+  line-height: 1;
+}
+
+.uc-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 4rpx solid var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.uc-status-online {
+  background: var(--color-success, #16a34a);
+}
+
+.uc-status-busy {
+  background: var(--color-danger, #dc2626);
+}
+
+.uc-status-offline {
+  background: var(--color-text-disabled, #aeaeb2);
+}
+
+.uc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.uc-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.uc-name {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-semibold, 600);
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.uc-subtitle {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uc-extra {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-tertiary, #86868b);
+  flex-shrink: 0;
+  font-weight: var(--font-medium, 500);
+}

@@ -1,0 +1,11 @@
+<view
+  wx:if="{{rendered}}"
+  class="x-ovl {{visible ? 'is-visible' : ''}} {{blur ? 'x-ovl--blur' : ''}}"
+  style="z-index: {{zIndex}};"
+  bindtap="onMaskTap"
+  catchtouchmove="noop"
+>
+  <view class="x-ovl__inner" catchtap="noop">
+    <slot />
+  </view>
+</view>

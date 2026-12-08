@@ -1,0 +1,146 @@
+<x-page-container bgMode="color" colorStyle="var(--color-bg)">
+  <!-- 自定义导航：滚动到顶显白底标题 -->
+  <x-nav-bar slot="nav-bar" title="个人中心" mode="light" />
+
+  <!-- 顶部导航占位 -->
+  <view style="height: {{navBarHeight}}px;"></view>
+
+  <!-- ============ 骨架屏 ============ -->
+  <view class="skeleton uc-page" wx:if="{{isLoading}}">
+    <!-- 用户信息卡骨架 -->
+    <view class="uc-card">
+      <view class="sk-list-row">
+        <view class="sk-list-row__avatar sk-circle sk-shimmer"></view>
+        <view class="sk-list-row__body">
+          <view class="sk-line sk-line--title sk-shimmer"></view>
+          <view class="sk-line sk-line--short sk-shimmer"></view>
+        </view>
+      </view>
+    </view>
+    <!-- 消息栏骨架 -->
+    <view class="sk-block sk-shimmer uc-sk-msg"></view>
+    <!-- 订单预览骨架 -->
+    <view class="uc-card">
+      <view class="sk-line sk-line--title sk-shimmer"></view>
+      <view class="sk-block sk-shimmer uc-sk-order"></view>
+    </view>
+    <!-- 功能宫格骨架 -->
+    <view class="uc-card">
+      <view class="sk-line sk-line--title sk-shimmer"></view>
+      <view class="sk-grid" style="--sk-grid-cols: 4;">
+        <view class="sk-grid__cell" wx:for="{{8}}" wx:key="index">
+          <view class="sk-grid__icon sk-circle sk-shimmer"></view>
+          <view class="sk-grid__label sk-shimmer"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============ 主内容 ============ -->
+  <block wx:if="{{!isLoading}}">
+    <view class="uc-page">
+      <!-- 用户信息卡 -->
+      <view class="stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: 0s;">
+        <view class="uc-hero">
+          <!-- 已登录 -->
+          <view class="uc-user" wx:if="{{isLogin}}">
+            <view class="uc-avatar" catch:tap="onTapProfile">
+              <image wx:if="{{userInfo.avatar}}" class="uc-avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" />
+              <x-icon wx:else name="manager" size="52rpx" color="var(--color-bg-card)" />
+            </view>
+            <view class="uc-user-main" catch:tap="onTapProfile">
+              <view class="uc-nickname">{{userInfo.nickname || '未设置昵称'}}</view>
+              <view class="uc-points" catch:tap="onTapPoints">
+                <text>可用积分</text>
+                <text class="uc-points-num">{{userInfo.points || 0}}</text>
+              </view>
+            </view>
+            <view class="uc-member-tag {{userInfo.isMember ? 'is-member' : ''}}" catch:tap="onTapMember">
+              {{userInfo.isMember ? userInfo.memberLevel : '开通会员'}}
+            </view>
+          </view>
+
+          <!-- 未登录（游客态） -->
+          <view class="uc-user" wx:else catch:tap="onTapLogin">
+            <view class="uc-avatar">
+              <x-icon name="manager" size="52rpx" color="var(--color-bg-card)" />
+            </view>
+            <view class="uc-user-main">
+              <view class="uc-nickname">登录 / 注册</view>
+              <view class="uc-guest-sub">登录后享受专属服务</view>
+            </view>
+            <x-icon name="arrow" size="28rpx" color="var(--color-bg-card)" />
+          </view>
+
+          <!-- 会员有效期（会员态） -->
+          <view wx:if="{{isLogin && userInfo.isMember && userInfo.memberExpire}}" class="uc-member-exp">
+            有效期至 {{userInfo.memberExpire}}
+          </view>
+        </view>
+      </view>
+
+      <!-- 消息栏 -->
+      <view class="stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: 0.06s;">
+        <view class="uc-message" catch:tap="onTapMessage">
+          <x-icon name="envelop-o" size="40rpx" color="var(--color-primary)" />
+          <text class="uc-message-text">{{unreadCount > 0 ? '你有新的站内消息' : '暂无新的站内消息'}}</text>
+          <view wx:if="{{unreadCount > 0}}" class="uc-message-badge">{{unreadCount > 99 ? '99+' : unreadCount}}</view>
+          <text class="uc-message-more">查看全部</text>
+          <x-icon name="arrow" size="24rpx" color="var(--color-text-secondary)" />
+        </view>
+      </view>
+
+      <!-- 订单预览 -->
+      <view class="stagger-item {{contentReady ? 'stagger-enter' : ''}}" style="--delay: 0.12s;">
+        <x-content-box
+          title="订单中心"
+          showMore="{{true}}"
+          moreText="全部订单"
+          loading="{{orderLoading}}"
+          bind:more="onViewAllOrders"
+        >
+          <x-sub-tabs tabs="{{orderTabs}}" active="{{orderTab}}" bind:change="onOrderTabChange" />
+          <view class="uc-order-body">
+            <block wx:if="{{orderList.length > 0}}">
+              <view
+                class="uc-order-item"
+                wx:for="{{orderList}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                catch:tap="onTapOrder"
+              >
+                <view class="uc-order-line">
+                  <text class="uc-order-name text-ellipsis">{{item.title}}</text>
+                  <text class="uc-order-status">{{item.statusText}}</text>
+                </view>
+                <view class="uc-order-line uc-order-line--sub">
+                  <text class="uc-order-sub text-ellipsis">{{item.subtitle}}</text>
+                  <text class="uc-order-price">¥{{item.price}}</text>
+                </view>
+              </view>
+            </block>
+            <x-empty wx:else text="暂无订单" />
+          </view>
+        </x-content-box>
+      </view>
+
+      <!-- 多组功能宫格（按权限过滤后的 menuGroups 渲染） -->
+      <view
+        class="stagger-item {{contentReady ? 'stagger-enter' : ''}}"
+        wx:for="{{menuGroups}}"
+        wx:for-item="group"
+        wx:key="key"
+        style="--delay: {{(index + 3) * 0.06}}s;"
+      >
+        <x-content-box title="{{group.title}}">
+          <x-grid-nav items="{{group.items}}" columns="{{group.columns}}" bind:itemtap="onMenuTap" />
+        </x-content-box>
+      </view>
+
+      <!-- 角色切换 / 会员卡等业务块：模板留位，clone 项目按需接入 -->
+      <!-- TODO 接后端处（clone 项目实现）：角色切换入口 / 会员权益卡 -->
+
+      <view style="height: 48rpx;"></view>
+    </view>
+  </block>
+</x-page-container>

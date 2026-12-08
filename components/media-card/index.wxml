@@ -1,0 +1,24 @@
+<view class="media-card" catchtap="onTap">
+  <view class="media-card__cover" style="height:{{height}}rpx">
+    <image
+      wx:if="{{cover}}"
+      class="media-card__img {{imgLoaded ? 'is-loaded' : ''}}"
+      src="{{cover}}"
+      mode="aspectFill"
+      lazy-load
+      bindload="onImgLoad"
+    ></image>
+    <view wx:else class="media-card__placeholder">
+      <x-icon name="photo-o" size="72rpx" />
+    </view>
+
+    <!-- 右上角标：优先具名 slot 完全自定义，其次 badgeText -->
+    <slot name="badge"></slot>
+    <view wx:if="{{badgeText}}" class="media-card__badge {{badgeMuted ? 'is-muted' : ''}}">{{badgeText}}</view>
+
+    <!-- 倒计时插槽：默认左下角叠放，内容由使用方注入 -->
+    <view class="media-card__countdown">
+      <slot name="countdown"></slot>
+    </view>
+  </view>
+</view>

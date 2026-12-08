@@ -1,0 +1,54 @@
+/* components/protocol-agree-row/index.wxss */
+.par {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-top: var(--space-sm, 16rpx);
+}
+
+/* 自绘 checkbox（圆形，与首行文字顶对齐） */
+.par__box {
+  width: 32rpx;
+  height: 32rpx;
+  margin-top: 4rpx;
+  margin-right: 12rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.22));
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.par__box.is-checked {
+  background: var(--color-text, #1d1d1f);
+  border-color: var(--color-text, #1d1d1f);
+}
+
+.par__icon {
+  color: var(--color-text-inverse, #ffffff);
+}
+
+.par__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: var(--font-sm, 24rpx);
+  font-weight: 400;
+  line-height: 38rpx;
+}
+
+.par__sep {
+  margin: 0 4rpx;
+}
+
+.par__link {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: 500;
+}

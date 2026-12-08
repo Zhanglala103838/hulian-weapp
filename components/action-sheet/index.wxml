@@ -1,0 +1,28 @@
+<root-portal wx:if="{{rendered}}" enable="{{true}}">
+  <view class="as-root {{visible ? 'is-visible' : ''}}" catchtouchmove="noop">
+    <view class="as-mask" bindtap="onMaskTap"></view>
+    <view class="as-sheet">
+      <view class="as-group">
+        <view wx:if="{{title || description}}" class="as-head">
+          <view wx:if="{{title}}" class="as-title">{{title}}</view>
+          <view wx:if="{{description}}" class="as-desc">{{description}}</view>
+        </view>
+        <view
+          wx:for="{{actions}}"
+          wx:key="index"
+          class="as-item {{item.danger ? 'is-danger' : ''}} {{item.disabled ? 'is-disabled' : ''}}"
+          style="transition-delay: {{visible ? (index * 25 + 120) : 0}}ms;"
+          hover-class="{{item.disabled ? '' : 'as-item--hover'}}"
+          data-index="{{index}}"
+          bindtap="onSelect"
+        >
+          <view class="as-name">{{item.name}}</view>
+          <view wx:if="{{item.subname}}" class="as-sub">{{item.subname}}</view>
+        </view>
+      </view>
+      <view wx:if="{{cancelText}}" class="as-cancel" hover-class="as-item--hover" bindtap="onCancel">
+        {{cancelText}}
+      </view>
+    </view>
+  </view>
+</root-portal>

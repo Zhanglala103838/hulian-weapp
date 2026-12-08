@@ -1,0 +1,109 @@
+/* components/switch-control/index.wxss — 开关控件 */
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.x-sw {
+  display: inline-flex;
+  align-items: center;
+}
+
+.x-sw.is-disabled {
+  opacity: 0.45;
+}
+
+.x-sw__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-track, #ebeae6);
+  box-sizing: border-box;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-sw--md .x-sw__track {
+  width: 96rpx;
+  height: 54rpx;
+  padding: 5rpx;
+}
+
+.x-sw--sm .x-sw__track {
+  width: 76rpx;
+  height: 44rpx;
+  padding: 4rpx;
+}
+
+.x-sw.is-checked .x-sw__track {
+  background: var(--color-primary, #2f5ce0);
+}
+
+.x-sw__thumb {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-card, #ffffff);
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.12));
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-sw--md .x-sw__thumb {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.x-sw--md.is-checked .x-sw__thumb {
+  transform: translateX(42rpx);
+}
+
+.x-sw--sm .x-sw__thumb {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.x-sw--sm.is-checked .x-sw__thumb {
+  transform: translateX(32rpx);
+}
+
+.x-sw__label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-medium, 500);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.x-sw__label--on {
+  left: 14rpx;
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.x-sw__label--off {
+  right: 14rpx;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-sw__spinner {
+  width: 22rpx;
+  height: 22rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  border: 3rpx solid var(--color-primary, #2f5ce0);
+  border-top-color: transparent;
+  box-sizing: border-box;
+  animation: xSwSpin 0.75s linear infinite;
+}
+
+@keyframes xSwSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

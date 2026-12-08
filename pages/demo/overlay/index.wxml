@@ -1,0 +1,243 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '反馈浮层'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">反馈浮层</view>
+    <view class="demo-header-sub">12 个组件，弹窗 / 可拖拽半屏 / 操作菜单 / 登录 / 守卫 / 悬浮 / 协议 / 成功 / 规则 / 注册 / 媒体查看 / 广告</view>
+  </view>
+
+  <!-- 1. base-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'base-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">base-popup</view>
+      <view class="demo-card-desc">半屏弹窗，弹出后背景锁滚动</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">底部圆角弹窗</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openPopup">打开半屏弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. login-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'login-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">login-popup</view>
+      <view class="demo-card-desc">登录半屏弹窗，支持手机号一键授权</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openLogin">打开登录弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. page-access-guard -->
+  <view wx:if="{{!focusComp || focusComp === 'page-access-guard'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">page-access-guard</view>
+      <view class="demo-card-desc">页面访问守卫，支持免登放行与登录拦截</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">放行状态预览</view>
+        <view class="v-box">
+          <x-page-access-guard require="none">
+            <view class="demo-note">当前为放行模式，业务内容正常展示。</view>
+          </x-page-access-guard>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. float-menu -->
+  <view wx:if="{{!focusComp || focusComp === 'float-menu'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">float-menu</view>
+      <view class="demo-card-desc">可拖拽悬浮按钮，松手自动吸附左右边缘</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">实时拖拽体验</view>
+        <view class="v-box">
+          <view class="demo-note">悬浮按钮已常驻本页右下角，可自由拖动测试边缘吸附，点击可触发菜单回调。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. policy-agreement-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'policy-agreement-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">policy-agreement-popup</view>
+      <view class="demo-card-desc">隐私协议弹窗，多协议链接与同意/关闭事件</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openPolicy">打开协议弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. success-dialog -->
+  <view wx:if="{{!focusComp || focusComp === 'success-dialog'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">success-dialog</view>
+      <view class="demo-card-desc">操作成功结果弹窗，支持自定义标题、副文案与插图</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openSuccess">打开成功弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. rule-dialog -->
+  <view wx:if="{{!focusComp || focusComp === 'rule-dialog'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">rule-dialog</view>
+      <view class="demo-card-desc">规则说明弹窗，富文本内滚与背景锁滚动</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openRule">打开规则弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. register-form-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'register-form-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">register-form-popup</view>
+      <view class="demo-card-desc">会员注册弹窗，手机号授权、姓名、生日与协议勾选</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openReg">打开注册弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. media-viewer -->
+  <view wx:if="{{!focusComp || focusComp === 'media-viewer'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">media-viewer</view>
+      <view class="demo-card-desc">图片/视频全屏浏览，双指缩放、长按保存与页码指示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openMv">打开全屏媒体查看器</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. popup-ad -->
+  <view wx:if="{{!focusComp || focusComp === 'popup-ad'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">popup-ad</view>
+      <view class="demo-card-desc">首页活动弹窗广告，全屏遮罩、主图与底部关闭按钮</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openPopupAd">打开广告弹窗</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. draggable-sheet -->
+  <view wx:if="{{!focusComp || focusComp === 'draggable-sheet'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">draggable-sheet</view>
+      <view class="demo-card-desc">可拖拽半屏抽屉，跟手下拉关闭、阻尼回弹与速度继承</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openDragSheet">打开可拖拽半屏</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. action-sheet -->
+  <view wx:if="{{!focusComp || focusComp === 'action-sheet'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">action-sheet</view>
+      <view class="demo-card-desc">底部操作菜单，支持危险项、副文案与禁用态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">交互体验</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="openActionSheet">打开操作菜单</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮层实例区 -->
+  <x-float-menu bind:tap="onFloatTap"><text>菜单</text></x-float-menu>
+
+  <x-base-popup show="{{showPopup}}" position="bottom" round title="弹窗标题" bind:close="closePopup">
+    <view>弹窗内容自带呼吸感留白，顶部配备拖拽把手与柔和关闭按钮，弹出期间背景页面锁定滚动。</view>
+  </x-base-popup>
+
+  <x-login-popup show="{{showLogin}}" bind:close="closeLogin" bind:success="closeLogin">
+    <x-icon slot="logo" name="smile-o" size="96rpx" color="#3b82f6" />
+  </x-login-popup>
+
+  <x-policy-agreement-popup show="{{policyShow}}" title="服务协议与隐私政策" protocols="{{policyList}}" closeable="{{true}}" bind:agree="onPolicyAgree" bind:close="onPolicyClose" />
+
+  <x-success-dialog show="{{showSuccess}}" title="提交成功" subtitle="我们会尽快处理你的请求" buttonText="我知道了" bind:close="closeSuccess" />
+
+  <x-rule-dialog show="{{ruleShow}}" title="活动规则" content="{{ruleContent}}" bind:close="onRuleClose" />
+
+  <x-register-form-popup show="{{regShow}}" phone="138****0000" bind:submit="onRegSubmit" bind:close="onRegClose">
+    <x-icon slot="logo" name="smile-o" size="96rpx" color="#3b82f6" />
+  </x-register-form-popup>
+
+  <x-media-viewer show="{{mvShow}}" list="{{mvList}}" current="{{mvCurrent}}" bind:close="onMvClose" bind:change="onMvChange" />
+
+  <x-popup-ad show="{{popupAdShow}}" img="https://img.yzcdn.cn/vant/apple-2.jpg" bind:click="onPopupAdClick" bind:close="onPopupAdClose" />
+
+  <x-draggable-sheet show="{{dragSheetShow}}" title="可拖拽半屏" bind:close="closeDragSheet">
+    <view class="p-md">按住顶部把手向下拖动即可跟手关闭，支持橡皮筋上拉阻尼与快速下滑速度继承。</view>
+  </x-draggable-sheet>
+
+  <x-action-sheet
+    show="{{actionSheetShow}}"
+    title="选择操作"
+    description="危险操作会以红色高亮提示"
+    actions="{{actionSheetItems}}"
+    bind:select="onActionSheetSelect"
+    bind:close="closeActionSheet"
+  />
+</view>
+
+</view>

@@ -1,0 +1,57 @@
+/* components/swipe-action/index.wxss */
+.x-swipe {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-swipe__track {
+  position: relative;
+  width: 100%;
+  will-change: transform;
+}
+
+.x-swipe__track--snap {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-swipe__content {
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  box-sizing: border-box;
+}
+
+.x-swipe__actions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.x-swipe__actions--left {
+  right: 100%;
+}
+
+.x-swipe__actions--right {
+  left: 100%;
+}
+
+.x-swipe__btn {
+  width: 148rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm, 24rpx);
+  font-weight: 600;
+  color: #ffffff;
+  padding: 0 12rpx;
+  box-sizing: border-box;
+}
+
+.x-swipe__btn--neutral { background: var(--color-text-secondary, #6e6e73); }
+.x-swipe__btn--primary { background: var(--color-primary, #2f5ce0); }
+.x-swipe__btn--success { background: var(--color-success, #16a34a); }
+.x-swipe__btn--warning { background: var(--color-warning, #d97706); }
+.x-swipe__btn--danger  { background: var(--color-danger, #dc2626); }

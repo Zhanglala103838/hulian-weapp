@@ -1,0 +1,274 @@
+<x-page-container bgMode="color" colorStyle="var(--color-bg)" bind:scrollStateChange="handleScrollStateChange">
+    <!-- 吸顶导航栏 -->
+    <x-nav-bar slot="nav-bar" title="个人信息" isScrolled="{{isScrolled}}" mode="light" />
+
+    <view class="main-content">
+        <!-- 骨架态：数据回来前占位，禁固定 setTimeout，见 index.js 三阈值状态机 -->
+        <view class="skeleton" wx:if="{{isLoading}}">
+            <view class="sk-card">
+                <view class="sk-list-row" wx:for="{{6}}" wx:key="index">
+                    <view class="sk-list-row__body">
+                        <view class="sk-line sk-line--short sk-shimmer"></view>
+                        <view class="sk-line sk-line--title sk-shimmer"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <!-- 真内容：数据回来后 content-gate 揭示，两个卡片 stagger 错落入场 -->
+        <view class="content-gate {{contentReady ? 'content-ready' : ''}}" wx:else>
+            <!-- 用户信息 -->
+            <view class="stagger-item stagger-delay-1 {{contentReady ? 'stagger-enter' : ''}}">
+                <x-content-box title="用户信息">
+                    <!-- 头像：微信新版 chooseAvatar 授权（open-type=chooseAvatar） -->
+                    <x-base-cell title="头像">
+                        <view slot="avatar" class="avatar-slot">
+                            <button
+                                class="avatar-btn"
+                                open-type="chooseAvatar"
+                                bindchooseavatar="onChooseAvatar"
+                            >
+                                <image
+                                    wx:if="{{userInfo.avatar}}"
+                                    src="{{userInfo.avatar}}"
+                                    class="avatar img-fade {{avatarLoaded ? 'img-loaded' : ''}}"
+                                    mode="aspectFill"
+                                    bindload="onAvatarLoad"
+                                    binderror="onAvatarError"
+                                />
+                                <view wx:else class="avatar avatar-placeholder">
+                                    <x-icon name="photo-o" size="44rpx" color="var(--color-text-disabled)" />
+                                </view>
+                            </button>
+                        </view>
+                    </x-base-cell>
+
+                    <!-- 昵称：点击打开昵称编辑弹窗（input type=nickname 授权） -->
+                    <x-base-cell
+                        title="昵称"
+                        isLink
+                        value="{{userInfo.nickname ? userInfo.nickname : '未填写'}}"
+                        bind:click="onEditNickname"
+                    />
+                    <!-- 性别：x-action-sheet 选择 -->
+                    <x-base-cell
+                        title="性别"
+                        isLink
+                        value="{{userInfo.gender == 0 ? '未填写' : (userInfo.gender == 1 ? '男' : '女')}}"
+                        bind:click="onShowGenderPicker"
+                    />
+                    <!-- 生日：x-datetime-picker 选择 -->
+                    <x-base-cell
+                        title="生日"
+                        isLink
+                        value="{{userInfo.birthday ? userInfo.birthday : '未填写'}}"
+                        bind:click="onShowDatePicker"
+                    />
+                    <!-- 微信号：文本编辑弹窗 -->
+                    <x-base-cell
+                        title="微信号"
+                        isLink
+                        value="{{userInfo.wechatNo ? userInfo.wechatNo : '未填写'}}"
+                        bind:click="onEditWechatNo"
+                    />
+
+                    <!-- 绑定手机：微信 getPhoneNumber 授权，用原生 button 承接 open-type -->
+                    <view class="phone-cell">
+                        <view class="phone-cell-title">绑定手机</view>
+                        <button
+                            class="phone-cell-btn"
+                            open-type="getPhoneNumber"
+                            bindgetphonenumber="onGetPhoneNumber"
+                        >
+                            <text class="phone-cell-value">{{userInfo.mobile ? userInfo.mobile : '未绑定'}}</text>
+                            <x-icon name="arrow" size="28rpx" color="var(--color-text-secondary)" />
+                        </button>
+                    </view>
+
+                    <!-- 实名认证：打开实名认证弹窗（可选块） -->
+                    <x-base-cell
+                        title="实名认证"
+                        isLink
+                        border="{{ false }}"
+                        value="{{userInfo.realNameAuthentication == '1' ? '已认证' : '未认证'}}"
+                        bind:click="onShowRealNameAuth"
+                    />
+                </x-content-box>
+            </view>
+
+            <view style="height: var(--space-lg);"></view>
+
+            <!-- 用户须知 -->
+            <view class="stagger-item stagger-delay-2 {{contentReady ? 'stagger-enter' : ''}}">
+                <x-content-box title="用户须知">
+                    <x-base-cell
+                        title="客服电话"
+                        value="{{servicePhone}}"
+                        isLink
+                        bind:click="onCallService"
+                    />
+                    <!-- 政策清单：一个入口，打开 x-policy-agreement-popup（tab 切换阅读） -->
+                    <x-base-cell
+                        title="隐私政策与用户协议"
+                        isLink
+                        border="{{ false }}"
+                        bind:click="onShowPolicy"
+                    />
+                </x-content-box>
+            </view>
+
+            <view style="height: var(--space-lg);"></view>
+
+            <!-- 退出 / 注销 -->
+            <view class="stagger-item stagger-delay-3 {{contentReady ? 'stagger-enter' : ''}}">
+                <view
+                    catch:tap="onLogout"
+                    class="log-out-button press-feedback"
+                    hover-class="press-feedback--active"
+                    hover-stay-time="120"
+                >退出登录</view>
+                <view class="give-up">
+                    <text catch:tap="onDeleteAccount" class="give-up-link">注销账号</text>
+                    ，注销后无法恢复，请谨慎操作
+                </view>
+            </view>
+        </view>
+    </view>
+</x-page-container>
+
+<!-- 实名认证弹窗（可选块） -->
+<x-base-popup
+    show="{{showRealNameAuth}}"
+    position="bottom"
+    round
+    title="实名认证"
+    height="{{userInfo.realNameAuthentication == '1' ? 50 : 60}}"
+    safe-area-tab-bar="{{true}}"
+    bind:close="onCloseRealNameAuth"
+>
+    <scroll-view scroll-y style="height: 100%;">
+        <view class="auth-header">
+            <view class="auth-title">实名认证中心</view>
+            <view class="auth-subtitle">{{userInfo.realNameAuthentication == '1' ? '你已完成实名认证' : '你还没有完成实名认证'}}</view>
+        </view>
+
+        <!-- 未认证：表单 -->
+        <view class="auth-card" wx:if="{{userInfo.realNameAuthentication != '1'}}">
+            <view class="form-section">
+                <view class="form-label-row">
+                    <text class="required">*</text>
+                    <text>姓名</text>
+                </view>
+                <input class="form-input" placeholder="请填写" value="{{realNameForm.name}}" data-field="name" bindinput="onRealNameInput" />
+            </view>
+            <view class="form-section">
+                <view class="form-label-row">
+                    <text class="required">*</text>
+                    <text>身份证号</text>
+                </view>
+                <input class="form-input" placeholder="请填写" value="{{realNameForm.idCard}}" data-field="idCard" bindinput="onRealNameInput" />
+            </view>
+            <view class="auth-tip">平台承诺仅将您提交的身份证件、姓名信息用于完成实名验证，不会用于其他营销或商业目的。平台通过加密等技术手段保护您的个人信息安全并按照《个人信息保护法》等法律法规要求处理实名认证数据。</view>
+        </view>
+
+        <!-- 已认证：认证信息 -->
+        <view class="auth-card" wx:else>
+            <view class="auth-info-row">
+                <text class="auth-name">{{userInfo.realName}}</text>
+                <x-tag tone="warning" variant="outline" text="已认证" />
+            </view>
+            <view class="auth-id-card">{{userInfo.idCardMasked}}</view>
+            <view class="auth-tip">平台承诺仅将您提交的身份证件、姓名信息用于完成实名验证，不会用于其他营销或商业目的。平台通过加密等技术手段保护您的个人信息安全并按照《个人信息保护法》等法律法规要求处理实名认证数据。</view>
+        </view>
+
+        <view style="height: 160rpx;"></view>
+    </scroll-view>
+    <view wx:if="{{userInfo.realNameAuthentication != '1'}}" class="popup-bottom-btn">
+        <x-brand-button size="full" text="提交认证" bind:tap="onSubmitRealName" />
+    </view>
+    <view wx:else class="popup-bottom-safe"></view>
+</x-base-popup>
+
+<!-- 政策协议清单弹窗：protocols 注入，tab 切换阅读 -->
+<x-policy-agreement-popup
+    show="{{showPolicy}}"
+    protocols="{{policyProtocols}}"
+    title="隐私政策与用户协议"
+    agreeText="我已阅读并知晓"
+    closeable="{{true}}"
+    height="70%"
+    bind:agree="onClosePolicy"
+    bind:close="onClosePolicy"
+/>
+
+<!-- 性别选择器 -->
+<x-action-sheet
+    show="{{showGenderPicker}}"
+    actions="{{genderActions}}"
+    cancel-text="取消"
+    bind:close="onCloseGenderPicker"
+    bind:select="onConfirmGender"
+/>
+
+<!-- 生日选择器 -->
+<x-base-popup show="{{showDatePicker}}" bare="{{true}}" position="bottom" round bind:close="onCloseDatePicker">
+    <x-datetime-picker
+        type="date"
+        value="{{currentDate}}"
+        min-year="{{1920}}"
+        max-year="{{maxYear}}"
+        title="选择生日"
+        bind:confirm="onConfirmDate"
+        bind:cancel="onCloseDatePicker"
+    />
+</x-base-popup>
+
+<!-- 昵称编辑弹窗：input type=nickname 微信昵称授权 -->
+<x-base-popup show="{{showNicknamePopup}}" position="bottom" round bind:close="onCloseNicknamePopup">
+    <view class="edit-popup">
+        <view class="edit-popup-header">
+            <text class="edit-popup-cancel" catch:tap="onCloseNicknamePopup">取消</text>
+            <text class="edit-popup-title">编辑昵称</text>
+            <text class="edit-popup-confirm" catch:tap="onConfirmNickname">确定</text>
+        </view>
+        <view class="edit-popup-content">
+            <input
+                id="nicknameInput"
+                class="edit-input"
+                type="nickname"
+                placeholder="请输入昵称"
+                value="{{nicknameInput}}"
+                bindinput="onNicknameInput"
+                bindblur="onNicknameBlur"
+                bindchange="onChooseNickname"
+                maxlength="20"
+                focus="{{showNicknamePopup}}"
+            />
+            <view class="edit-tip">输入框获取焦点后，点击键盘上方“使用微信昵称”可快速填入</view>
+        </view>
+    </view>
+</x-base-popup>
+
+<!-- 微信号编辑弹窗 -->
+<x-base-popup show="{{showWechatNoPopup}}" position="bottom" round bind:close="onCloseWechatNoPopup">
+    <view class="edit-popup">
+        <view class="edit-popup-header">
+            <text class="edit-popup-cancel" catch:tap="onCloseWechatNoPopup">取消</text>
+            <text class="edit-popup-title">编辑微信号</text>
+            <text class="edit-popup-confirm" catch:tap="onConfirmWechatNo">确定</text>
+        </view>
+        <view class="edit-popup-content">
+            <input
+                id="wechatNoInput"
+                class="edit-input"
+                type="text"
+                placeholder="请输入微信号"
+                value="{{wechatNoInput}}"
+                bindinput="onWechatNoInput"
+                maxlength="30"
+                focus="{{showWechatNoPopup}}"
+            />
+            <view class="edit-tip">请填写您的真实微信号，方便管家添加您</view>
+        </view>
+    </view>
+</x-base-popup>

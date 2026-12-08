@@ -1,0 +1,328 @@
+/* pages/home/index.wxss — Apple / Linear 式克制高级视觉 */
+.home-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: 28rpx 36rpx var(--tabbar-occupy);
+  box-sizing: border-box;
+  transition: background-color 0.28s ease;
+}
+
+.is-pressed {
+  opacity: 0.72;
+  transform: scale(0.985);
+}
+
+/* 1. 极简编辑风 Hero */
+.hero {
+  padding: 12rpx 4rpx 44rpx;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-eyebrow {
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 2.4rpx;
+  color: var(--color-text-tertiary);
+}
+
+.hero-mode-chip {
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.hero-mode-text {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.hero-title-block {
+  margin-top: 32rpx;
+}
+
+.hero-h1 {
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: -1.5rpx;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.hero-h1-accent {
+  margin-top: 4rpx;
+  color: var(--color-primary);
+}
+
+.hero-lead {
+  margin-top: 22rpx;
+  font-size: 26rpx;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.hero-actions {
+  margin-top: 36rpx;
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+}
+
+.hero-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  padding: 12rpx 4rpx;
+  transition: opacity 0.16s ease;
+}
+
+.hero-link-arrow {
+  color: var(--color-primary);
+}
+
+/* 2. 极细描边资产指标带 */
+.metrics-strip {
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  border-radius: 24rpx;
+  padding: 28rpx 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.metric-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.16s ease;
+}
+
+.metric-val {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.metric-key {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: var(--color-text-tertiary);
+}
+
+.metric-sep {
+  width: 1rpx;
+  height: 44rpx;
+  background: var(--color-border);
+}
+
+/* 区块间距 */
+.section {
+  margin-top: 52rpx;
+}
+
+/* 3. 架构导览 Bento */
+.arch-tile {
+  width: 48.5%;
+  box-sizing: border-box;
+  padding: 28rpx 26rpx;
+  border-radius: 24rpx;
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.arch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.arch-idx {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 1rpx;
+}
+
+.arch-arrow {
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+}
+
+.arch-name {
+  margin-top: 28rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.arch-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* 4. 精选整页直达 */
+.feature-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.viz-preview {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+}
+
+.viz-spark {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene-list {
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  border-radius: 24rpx;
+  padding: 6rpx 28rpx;
+}
+
+.scene-row {
+  padding: 26rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  transition: opacity 0.16s ease;
+}
+
+.scene-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene-row-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.scene-row-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--color-text-secondary);
+}
+
+.scene-sep {
+  height: 1rpx;
+  background: var(--color-border);
+}
+
+/* 5. 硬件级配色切换器 */
+.palette-card {
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  border-radius: 24rpx;
+  padding: 28rpx;
+}
+
+.palette-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.palette-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.palette-seg {
+  width: 240rpx;
+}
+
+.swatch-grid {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 16rpx;
+}
+
+.swatch-item {
+  width: 23.5%;
+  box-sizing: border-box;
+  padding: 18rpx 8rpx;
+  border-radius: 18rpx;
+  border: 1rpx solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.swatch-item.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.swatch-dot {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+}
+
+.swatch-name {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* 6. 极简工程门禁指令栏 */
+.cmd-card {
+  background: var(--color-bg-card);
+  border: 1rpx solid var(--color-border);
+  border-radius: 24rpx;
+  padding: 26rpx 28rpx;
+  transition: opacity 0.16s ease;
+}
+
+.cmd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cmd-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cmd-action {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.cmd-keys {
+  margin-top: 18rpx;
+}

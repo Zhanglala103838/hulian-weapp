@@ -1,0 +1,7 @@
+<view class="x-kbd-group" style="{{customStyle}}">
+  <block wx:for="{{keyList}}" wx:key="index">
+    <text wx:if="{{index > 0 && separator}}" class="x-kbd-sep x-kbd-sep--{{tone}}">{{separator}}</text>
+    <text class="x-kbd x-kbd--{{tone}} x-kbd--{{size}}">{{item}}</text>
+  </block>
+  <slot wx:if="{{keyList.length === 0}}" />
+</view>

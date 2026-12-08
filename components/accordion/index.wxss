@@ -1,0 +1,132 @@
+/* components/accordion/index.wxss — 手风琴折叠面板 */
+.x-acc {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg-card, #ffffff);
+}
+
+.x-acc--bordered {
+  border-radius: var(--radius-container, 28rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  overflow: hidden;
+}
+
+.x-acc--flush {
+  background: transparent;
+}
+
+.x-acc-item {
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.x-acc-item--last {
+  border-bottom: none;
+}
+
+.x-acc-item--disabled {
+  opacity: 0.48;
+}
+
+.x-acc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm, 16rpx);
+  padding: 28rpx var(--space-lg, 32rpx);
+  transition: background-color 150ms ease;
+}
+
+.x-acc-header--hover {
+  background: var(--color-surface-hover, #f2f1ee);
+}
+
+.x-acc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.x-acc-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.4;
+}
+
+.x-acc-badge {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-medium, 500);
+  line-height: 1.3;
+}
+
+.x-acc-arrow {
+  flex-shrink: 0;
+  font-size: 36rpx;
+  line-height: 1;
+  color: var(--color-text-tertiary, #86868b);
+  transform: rotate(0deg);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-acc-arrow--open {
+  transform: rotate(90deg);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.x-acc-collapse {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.x-acc-collapse.is-open {
+  max-height: 900rpx;
+}
+
+.x-acc-body-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.x-acc-body {
+  padding: 0 var(--space-lg, 32rpx) 28rpx;
+  opacity: 0;
+  transform: translate3d(0, -8rpx, 0);
+  transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.x-acc-collapse.is-open .x-acc-body {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.08s;
+}
+
+.x-acc-content {
+  display: block;
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .x-acc-collapse {
+    transition-duration: 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-acc-collapse,
+  .x-acc-body,
+  .x-acc-collapse.is-open .x-acc-body {
+    transform: none !important;
+    transition: opacity 0.15s ease !important;
+    transition-delay: 0s !important;
+  }
+}

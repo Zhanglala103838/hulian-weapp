@@ -1,0 +1,20 @@
+<view class="ag-root ag-size-{{size}}" bindtap="onTapGroup">
+  <view
+    wx:for="{{visibleItems}}"
+    wx:key="index"
+    class="ag-item ag-tone-{{item.toneIdx}} {{index === 0 ? 'ag-item-first' : ''}}"
+  >
+    <image
+      wx:if="{{item.src && !item.imgError}}"
+      class="ag-img"
+      src="{{item.src}}"
+      mode="aspectFill"
+      data-index="{{index}}"
+      binderror="onImageError"
+    />
+    <text wx:else class="ag-initial">{{item.initial}}</text>
+  </view>
+  <view wx:if="{{overflowCount > 0}}" class="ag-item ag-overflow">
+    <text class="ag-overflow-text">+{{overflowCount}}</text>
+  </view>
+</view>

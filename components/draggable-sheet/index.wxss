@@ -1,0 +1,159 @@
+/* components/draggable-sheet/index.wxss */
+.ds-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.ds-root.is-visible {
+  pointer-events: auto;
+}
+
+.ds-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(29, 29, 31, 0.36);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ds-root.is-visible .ds-mask {
+  opacity: 1;
+  transition-duration: 0.4s;
+}
+
+.ds-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 85vh;
+  background: var(--color-bg-card, #ffffff);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif);
+  color: var(--color-text, #1d1d1f);
+  border-radius: var(--radius-xl, 32rpx) var(--radius-xl, 32rpx) 0 0;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg, 0 8rpx 24rpx rgba(29, 29, 31, 0.08));
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(var(--ds-origin-x, 0px), calc(100% + var(--ds-origin-y, 0px)), 0) scale(0.92);
+  opacity: 0;
+  transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+  will-change: transform;
+}
+
+.ds-root.is-visible .ds-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease;
+}
+
+.ds-panel.is-dragging {
+  transition: none !important;
+}
+
+/* 上拉橡皮筋阻尼底部同色延伸裙摆，防止向上拖拽时底部露灰缝 */
+.ds-panel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 2rpx);
+  height: 260rpx;
+  background: var(--color-bg-card, #ffffff);
+  pointer-events: none;
+}
+
+.ds-header-drag {
+  padding: var(--space-sm, 16rpx) var(--space-lg, 32rpx) var(--space-xs, 8rpx);
+  flex-shrink: 0;
+}
+
+.ds-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-border, #e5e7eb);
+  margin: 0 auto var(--space-sm, 16rpx);
+}
+
+.ds-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56rpx;
+}
+
+.ds-title {
+  font-size: var(--font-lg, 32rpx);
+  font-weight: 600;
+  color: var(--color-text, #1f2937);
+}
+
+.ds-close {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6b7280);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-body {
+  padding: var(--space-md, 24rpx) var(--space-lg, 32rpx);
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-regular, 400);
+  line-height: 1.6;
+  color: var(--color-text-secondary, #6e6e73);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.22s ease 0.18s;
+}
+
+.ds-body.is-ready {
+  opacity: 1;
+}
+
+.ds-footer {
+  padding: 0 var(--space-lg, 32rpx) var(--space-md, 24rpx);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .ds-panel {
+    transition-duration: 0.23s;
+  }
+  .ds-root.is-visible .ds-panel {
+    transition-duration: 0.27s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-panel,
+  .ds-root.is-visible .ds-panel {
+    transform: none !important;
+    transition: opacity 0.15s ease !important;
+  }
+  .ds-panel {
+    opacity: 0;
+  }
+  .ds-root.is-visible .ds-panel {
+    opacity: 1;
+  }
+  .ds-body {
+    transition: opacity 0.15s ease !important;
+  }
+}

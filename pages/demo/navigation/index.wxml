@@ -1,0 +1,380 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '导航与路径'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">导航与路径</view>
+    <view class="demo-header-sub">15 个组件，手风琴 / 折叠容器 / 标签页 / 侧边导航 / 分类选择 / 面包屑 / 分页 / 步骤条 / 吸顶 / 下拉筛选</view>
+  </view>
+
+  <!-- 1. accordion -->
+  <view wx:if="{{!focusComp || focusComp === 'accordion'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">accordion</view>
+      <view class="demo-card-desc">手风琴折叠面板，支持单选/多选、徽标与禁用态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">单选模式（默认带边框）</view>
+        <x-accordion items="{{accordionItems}}" value="{{accordionValue}}" bind:change="onAccordionChange" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">多选模式（无外框通栏）</view>
+        <x-accordion
+          items="{{accordionItems}}"
+          value="{{accordionMultiValue}}"
+          multiple="{{true}}"
+          bordered="{{false}}"
+          bind:change="onAccordionMultiChange"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. collapsible -->
+  <view wx:if="{{!focusComp || focusComp === 'collapsible'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">collapsible</view>
+      <view class="demo-card-desc">单项折叠展开容器，旋转指示箭头 + 默认插槽</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">默认展开（当前：{{collapsibleStatus}}）</view>
+        <x-collapsible
+          title="高级筛选条件"
+          subtitle="点击展开或收起自定义插槽内容"
+          defaultOpen="{{true}}"
+          bind:change="onCollapsibleChange"
+        >
+          <view class="nav-slot-box">
+            <text class="nav-slot-text">支持放入任意内容：表单项、标签组、说明文字等，点击标题行即可平滑收起与展开。</text>
+          </view>
+        </x-collapsible>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">默认收起</view>
+        <x-collapsible
+          title="物流与发票说明"
+          subtitle="点击查看详细规则"
+          defaultOpen="{{false}}"
+        >
+          <view class="nav-slot-box">
+            <text class="nav-slot-text">工作日 16:00 前下单当日发货，电子发票将在确认收货后自动推送至您的邮箱。</text>
+          </view>
+        </x-collapsible>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. tabs -->
+  <view wx:if="{{!focusComp || focusComp === 'tabs'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">tabs</view>
+      <view class="demo-card-desc">通用标签页，line / pill / card 三种变体与横向滚动</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">线条风格</view>
+        <view class="v-box">
+          <x-tabs items="{{tabItems}}" activeKey="{{tabLineKey}}" variant="line" bind:change="onTabLineChange" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">胶囊风格</view>
+        <view class="v-box">
+          <x-tabs items="{{tabItems}}" activeKey="{{tabPillKey}}" variant="pill" bind:change="onTabPillChange" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">卡片风格</view>
+        <view class="v-box">
+          <x-tabs items="{{tabItems}}" activeKey="{{tabCardKey}}" variant="card" bind:change="onTabCardChange" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">横向可滚动</view>
+        <view class="v-box">
+          <x-tabs items="{{scrollTabItems}}" activeKey="{{tabScrollKey}}" variant="line" scrollable="{{true}}" bind:change="onTabScrollChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. breadcrumb -->
+  <view wx:if="{{!focusComp || focusComp === 'breadcrumb'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">breadcrumb</view>
+      <view class="demo-card-desc">面包屑导航，支持自定义分隔符与层级点击回溯</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">默认分隔符</view>
+        <view class="v-box">
+          <x-breadcrumb items="{{breadcrumbItems}}" bind:select="onBreadcrumbSelect" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">自定义分隔符</view>
+        <view class="v-box">
+          <view class="v-stack">
+            <x-breadcrumb items="{{breadcrumbItems}}" separator="›" bind:select="onBreadcrumbSelect" />
+            <x-breadcrumb items="{{breadcrumbItems}}" separator="→" bind:select="onBreadcrumbSelect" />
+            <text wx:if="{{breadcrumbLastTap}}" class="nav-hint">{{breadcrumbLastTap}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. pagination -->
+  <view wx:if="{{!focusComp || focusComp === 'pagination'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">pagination</view>
+      <view class="demo-card-desc">移动端分页器，完整页码省略模式与简洁模式</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础页码与总数</view>
+        <view class="v-box">
+          <x-pagination current="{{pageCurrent}}" total="{{128}}" pageSize="{{10}}" showTotal="{{true}}" bind:change="onPageChange" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">简洁模式</view>
+        <view class="v-box">
+          <x-pagination current="{{simplePageCurrent}}" total="{{60}}" pageSize="{{10}}" simple="{{true}}" bind:change="onSimplePageChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. steps -->
+  <view wx:if="{{!focusComp || focusComp === 'steps'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">steps</view>
+      <view class="demo-card-desc">步骤条，横向可点击切换 + 纵向异常态</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">横向步骤（可点击切换）</view>
+        <view class="v-box">
+          <x-steps items="{{stepItems}}" current="{{stepCurrent}}" direction="horizontal" clickable="{{true}}" bind:change="onStepChange" />
+          <view class="nav-btn-row nav-mt">
+            <view class="nav-pill-btn" hover-class="nav-pill-btn--hover" bindtap="onNextStep">切换下一步</view>
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">纵向物流轨迹（含异常状态）</view>
+        <view class="v-box">
+          <x-steps items="{{verticalSteps}}" current="{{2}}" direction="vertical" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. back-top -->
+  <view wx:if="{{!focusComp || focusComp === 'back-top'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">back-top</view>
+      <view class="demo-card-desc">回到顶部悬浮钮，支持圆形/带文案胶囊</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">按钮形态</view>
+        <view class="v-box">
+          <view class="nav-inline-row">
+            <x-back-top visible="{{true}}" fixed="{{false}}" bind:backtop="onBackTop" />
+            <x-back-top visible="{{true}}" fixed="{{false}}" label="回到顶部" bind:backtop="onBackTop" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. affix -->
+  <view wx:if="{{!focusComp || focusComp === 'affix'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">affix</view>
+      <view class="demo-card-desc">吸顶固钉容器，滚动时保持顶部吸附</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">容器内吸顶体验</view>
+        <scroll-view type="list" class="nav-affix-box" scroll-y="true">
+          <view class="nav-affix-intro">向下滚动此区域体验吸顶效果 ↓</view>
+          <x-affix offsetTop="{{0}}" zIndex="{{10}}">
+            <view class="nav-affix-bar">✦ 已吸顶的工具条</view>
+          </x-affix>
+          <view class="nav-affix-item">列表项 01 滚动时上方横条保持吸顶</view>
+          <view class="nav-affix-item">列表项 02 零滚动事件开销</view>
+          <view class="nav-affix-item">列表项 03 支持自定义吸顶偏移与层级</view>
+          <view class="nav-affix-item">列表项 04 适配多种卡片与列表容器</view>
+          <view class="nav-affix-item">列表项 05 底部占位内容</view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 9. anchor-nav -->
+  <view wx:if="{{!focusComp || focusComp === 'anchor-nav'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">anchor-nav</view>
+      <view class="demo-card-desc">页内锚点导航条，横向可滚动胶囊与下划线样式</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">胶囊风格（当前：{{activeAnchor}}）</view>
+        <view class="v-box">
+          <x-anchor-nav items="{{anchorItems}}" activeId="{{activeAnchor}}" variant="pill" bind:select="onAnchorSelect" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">下划线风格</view>
+        <view class="v-box">
+          <x-anchor-nav items="{{anchorItems}}" activeId="{{activeAnchor}}" variant="underline" bind:select="onAnchorSelect" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 10. dropdown-menu -->
+  <view wx:if="{{!focusComp || focusComp === 'dropdown-menu'}}" class="demo-card nav-card-overflow">
+    <view class="demo-card-head">
+      <view class="demo-card-name">dropdown-menu</view>
+      <view class="demo-card-desc">筛选下拉菜单，点击展开选项面板，支持遮罩收起</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">多列联动筛选</view>
+        <view class="v-box v-box--overflow">
+          <x-dropdown-menu items="{{dropdownItems}}" bind:change="onDropdownChange" />
+          <text class="nav-hint nav-mt">当前筛选：{{dropdownSummary}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 11. action-toolbar -->
+  <view wx:if="{{!focusComp || focusComp === 'action-toolbar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">action-toolbar</view>
+      <view class="demo-card-desc">底部 / 悬浮工具栏，bar 通栏与 floating 悬浮胶囊</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">通栏工具条（含徽标与禁用态）</view>
+        <x-action-toolbar items="{{toolbarBarItems}}" variant="bar" bind:select="onToolbarBarSelect" />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">悬浮胶囊工具条</view>
+        <x-action-toolbar items="{{toolbarFloatItems}}" variant="floating" bind:select="onToolbarFloatSelect" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 12. index-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'index-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">index-bar</view>
+      <view class="demo-card-desc">字母索引导航条，点击或上下滑动字母轨，居中展示提示气泡</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">城市字母检索</view>
+        <view class="v-box">
+          <view class="nav-index-demo">
+            <view class="nav-index-content">
+              <view class="nav-index-letter">{{activeLetter}}</view>
+              <view class="nav-index-cities">
+                <view wx:for="{{activeCities}}" wx:key="*this" class="nav-index-city">{{item}}</view>
+              </view>
+            </view>
+            <x-index-bar indexes="{{indexLetters}}" activeIndex="{{activeLetter}}" bind:select="onIndexSelect" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 13. link -->
+  <view wx:if="{{!focusComp || focusComp === 'link'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">link</view>
+      <view class="demo-card-desc">语义链接组件，主色 / 中性 / 危险、下划线与复制能力</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">语义色与箭头</view>
+        <view class="v-box">
+          <view class="v-row">
+            <x-link text="主色链接" tone="primary" showArrow="{{true}}" bind:taplink="onLinkTap" />
+            <x-link text="中性链接" tone="neutral" bind:taplink="onLinkTap" />
+            <x-link text="危险操作链接" tone="danger" bind:taplink="onLinkTap" />
+          </view>
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">下划线、复制与禁用</view>
+        <view class="v-box">
+          <view class="v-row">
+            <x-link text="中性下划线" tone="neutral" underline="{{true}}" bind:taplink="onLinkTap" />
+            <x-link text="复制链接地址" tone="primary" openType="copy" url="https://developers.weixin.qq.com/miniprogram" showArrow="{{true}}" bind:taplink="onLinkTap" />
+            <x-link text="禁用链接" disabled="{{true}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 14. sidebar -->
+  <view wx:if="{{!focusComp || focusComp === 'sidebar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">sidebar</view>
+      <view class="demo-card-desc">侧边竖向导航栏，共享竖条滑移指示器与徽标</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">基础用法（含徽标、红点与禁用项）</view>
+        <view class="v-box">
+          <x-sidebar items="{{sidebarItems}}" activeKey="{{sidebarKey}}" bind:change="onSidebarChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 15. tree-select -->
+  <view wx:if="{{!focusComp || focusComp === 'tree-select'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">tree-select</view>
+      <view class="demo-card-desc">左侧侧边栏与右侧联动分类选择器，支持单选/多选</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">单选模式</view>
+        <x-tree-select
+          items="{{treeSelectItems}}"
+          mainActiveKey="{{treeMainKey}}"
+          activeId="{{treeActiveId}}"
+          bind:nav-change="onTreeNavChange"
+          bind:item-click="onTreeItemClick"
+        />
+      </view>
+      <view class="v-sec">
+        <view class="v-title">多选模式（已选 {{treeMultiIds.length}} 项）</view>
+        <x-tree-select
+          items="{{treeSelectItems}}"
+          mainActiveKey="{{treeMultiMainKey}}"
+          activeId="{{treeMultiIds}}"
+          bind:nav-change="onTreeMultiNavChange"
+          bind:item-click="onTreeMultiItemClick"
+        />
+      </view>
+    </view>
+  </view>
+</view>
+
+
+<!-- 页面级右下角回到顶部悬浮钮 -->
+<x-back-top visible="{{showBackTop}}" fixed="{{true}}" offsetBottom="{{80}}" offsetRight="{{32}}" bind:backtop="onBackTop" />
+</view>

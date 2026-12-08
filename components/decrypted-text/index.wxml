@@ -1,0 +1,3 @@
+<view class="x-decrypted {{decoding ? 'x-decrypted--active' : ''}}" style="{{customStyle}}" bindtap="onTap">
+  <text class="x-decrypted-text">{{displayText}}</text>
+</view>

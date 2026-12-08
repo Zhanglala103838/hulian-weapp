@@ -1,0 +1,19 @@
+<view class="x-cbg x-cbg--{{direction}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="value"
+    class="x-cbg__item {{item.disabled ? 'is-disabled' : ''}}"
+    hover-class="{{item.disabled ? 'none' : 'x-cbg__item--active'}}"
+    hover-stay-time="60"
+    data-index="{{index}}"
+    bindtap="onToggleItem"
+  >
+    <view class="x-cbg__box {{item.checked ? 'is-checked' : ''}}">
+      <text wx:if="{{item.checked}}" class="x-cbg__mark">✓</text>
+    </view>
+    <view class="x-cbg__content">
+      <view class="x-cbg__label">{{item.label}}</view>
+      <view wx:if="{{item.desc}}" class="x-cbg__desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

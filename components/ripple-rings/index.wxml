@@ -1,0 +1,11 @@
+<view
+  class="x-ripple-rings x-ripple-rings--{{tone}} {{active ? 'x-ripple-rings--active' : ''}}"
+  style="width:{{size}}rpx;height:{{size}}rpx;{{customStyle}}"
+>
+  <view class="x-ripple-rings__ring x-ripple-rings__ring--1" />
+  <view class="x-ripple-rings__ring x-ripple-rings__ring--2" />
+  <view class="x-ripple-rings__ring x-ripple-rings__ring--3" />
+  <view class="x-ripple-rings__center">
+    <slot />
+  </view>
+</view>

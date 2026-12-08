@@ -1,0 +1,9 @@
+/* components/spacer/index.wxss */
+.x-spacer {
+  display: block;
+  flex-shrink: 0;
+}
+
+.x-spacer--grow {
+  flex: 1 1 auto;
+}

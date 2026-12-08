@@ -1,0 +1,38 @@
+<view
+  class="x-cell custom-class {{center ? 'x-cell--center' : ''}} {{border ? 'x-cell--border' : ''}} {{size === 'large' ? 'x-cell--large' : ''}} {{isLink || clickable ? 'x-cell--clickable' : ''}}"
+  style="{{customStyle}}"
+  hover-class="{{isLink || clickable ? 'hover-class x-cell--hover' : 'none'}}"
+  bindtap="onClick"
+>
+  <view class="x-cell__left-icon">
+    <x-icon wx:if="{{icon}}" name="{{icon}}" size="34rpx" />
+    <slot name="icon" />
+  </view>
+  <view
+    class="x-cell__title title-class"
+    style="{{titleWidth ? 'max-width:' + titleWidth + ';min-width:' + titleWidth + ';' : ''}}{{titleStyle}}"
+  >
+    <view class="x-cell__title-row">
+      <text wx:if="{{required}}" class="x-cell__required">*</text>
+      <text wx:if="{{title}}" class="x-cell__title-text">{{title}}</text>
+      <slot name="title" />
+    </view>
+    <view wx:if="{{label || useLabelSlot}}" class="x-cell__label label-class">
+      <text wx:if="{{label}}">{{label}}</text>
+      <slot name="label" />
+    </view>
+  </view>
+  <view class="x-cell__value value-class">
+    <text wx:if="{{value}}">{{value}}</text>
+    <slot name="value" />
+  </view>
+  <view class="x-cell__right right-icon-class">
+    <slot name="avatar" />
+    <x-icon
+      wx:if="{{isLink}}"
+      name="{{arrowDirection === 'left' ? 'chevron-left' : (arrowDirection === 'up' ? 'chevron-up' : (arrowDirection === 'down' ? 'chevron-down' : 'chevron-right'))}}"
+      size="28rpx"
+      color="var(--color-text-tertiary, #aeaeb2)"
+    />
+  </view>
+</view>

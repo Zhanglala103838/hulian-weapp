@@ -1,0 +1,22 @@
+<view class="hm-root">
+  <view wx:if="{{label}}" class="hm-head">
+    <text class="hm-label">{{label}}</text>
+    <view class="hm-legend">
+      <text class="hm-legend-text">少</text>
+      <view class="hm-legend-dot hm-lv-0" />
+      <view class="hm-legend-dot hm-lv-1" />
+      <view class="hm-legend-dot hm-lv-2" />
+      <view class="hm-legend-dot hm-lv-3" />
+      <view class="hm-legend-dot hm-lv-4" />
+      <text class="hm-legend-text">多</text>
+    </view>
+  </view>
+  <view class="hm-grid">
+    <view
+      wx:for="{{normalized}}"
+      wx:key="index"
+      class="hm-cell hm-lv-{{item}}"
+      style="width: calc({{100 / columns}}% - 8rpx); height: 24rpx;"
+    />
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<button
+  class="x-btn x-btn--{{variant}} x-btn--{{tone}} x-btn--{{size}} {{block ? 'is-block' : ''}} {{round ? 'is-round' : ''}} {{loading ? 'is-loading' : ''}} {{disabled ? 'is-disabled' : ''}}"
+  hover-class="{{disabled || loading ? 'none' : 'x-btn--active'}}"
+  hover-stay-time="80"
+  disabled="{{disabled || loading}}"
+  open-type="{{openType}}"
+  form-type="{{formType}}"
+  bindtap="onTap"
+  bindgetuserinfo="onGetUserInfo"
+  bindcontact="onContact"
+  bindgetphonenumber="onGetPhoneNumber"
+  bindopensetting="onOpenSetting"
+  bindchooseavatar="onChooseAvatar"
+  binderror="onError"
+>
+  <view wx:if="{{variant === 'shimmer' && !disabled}}" class="x-btn__shimmer"></view>
+  <view wx:if="{{loading}}" class="x-btn__spinner"></view>
+  <text wx:if="{{text}}" class="x-btn__text">{{text}}</text>
+  <slot wx:else />
+</button>

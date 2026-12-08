@@ -1,0 +1,28 @@
+/* components/word-rotate/index.wxss */
+.x-word-rotate {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  vertical-align: middle;
+  font-family: var(--font-sans);
+  font-size: var(--font-xl, 36rpx);
+  font-weight: var(--font-bold, 700);
+  color: var(--color-primary, #2f5ce0);
+  line-height: 1.35;
+}
+
+.x-word-rotate-item {
+  display: inline-flex;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
+}
+
+.x-word-rotate-item--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.x-word-rotate-item--out {
+  opacity: 0;
+  transform: translateY(-45%);
+}

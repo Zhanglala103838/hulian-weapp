@@ -1,0 +1,33 @@
+<!-- 列表状态视图：loading / error / empty / nomore / more 五态 -->
+
+<!-- 加载中：旋转动画 + 文案 -->
+<view wx:if="{{status === 'loading'}}" class="lsv-block lsv-center">
+  <view class="lsv-spinner"></view>
+  <text class="lsv-tip">{{loadingText}}</text>
+</view>
+
+<!-- 错误：图标 + 文案，点击整块触发 retry -->
+<view wx:elif="{{status === 'error'}}" class="lsv-block lsv-center lsv-clickable" bindtap="onRetry" hover-class="lsv-hover">
+  <x-icon name="warning-o" size="80rpx" color="var(--color-danger)" />
+  <text class="lsv-tip">{{errorText}}</text>
+</view>
+
+<!-- 空态：图标 + 文案（去业务化：原内嵌 empty-box，改自绘 x-icon） -->
+<view wx:elif="{{status === 'empty'}}" class="lsv-block lsv-center lsv-empty">
+  <x-icon name="description" size="120rpx" color="var(--color-text-disabled)" />
+  <text class="lsv-tip">{{emptyText}}</text>
+</view>
+
+<!-- 没有更多：底部分割线 footer -->
+<view wx:elif="{{status === 'nomore'}}" class="lsv-block lsv-footer">
+  <view class="lsv-line"></view>
+  <text class="lsv-footer-text">{{nomoreText}}</text>
+  <view class="lsv-line"></view>
+</view>
+
+<!-- 上滑加载更多：底部 footer -->
+<view wx:elif="{{status === 'more'}}" class="lsv-block lsv-footer">
+  <view class="lsv-line"></view>
+  <text class="lsv-footer-text">{{moreText}}</text>
+  <view class="lsv-line"></view>
+</view>

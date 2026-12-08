@@ -1,0 +1,23 @@
+<view class="cc-root cc-tier-{{tier}}">
+  <view class="cc-glow" />
+  <view class="cc-top">
+    <text class="cc-bank">{{bankName}}</text>
+    <view wx:if="{{badge}}" class="cc-badge">{{badge}}</view>
+  </view>
+  <view class="cc-chip-row">
+    <view class="cc-chip">
+      <view class="cc-chip-line" />
+    </view>
+  </view>
+  <view class="cc-number">{{formattedNumber}}</view>
+  <view class="cc-footer">
+    <view class="cc-meta">
+      <text class="cc-meta-label">CARD HOLDER</text>
+      <text class="cc-meta-val">{{holder || '--'}}</text>
+    </view>
+    <view wx:if="{{expiry}}" class="cc-meta cc-meta-right">
+      <text class="cc-meta-label">VALID THRU</text>
+      <text class="cc-meta-val">{{expiry}}</text>
+    </view>
+  </view>
+</view>

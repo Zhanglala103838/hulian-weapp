@@ -1,0 +1,33 @@
+/* 列表状态组件样式 */
+.list-status-wrap {
+  width: 100%;
+  padding: 24rpx 32rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-status-empty-loading {
+  padding-top: 100rpx;
+}
+
+.list-status-line {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-status-line .line {
+  flex: 1;
+  height: 1rpx;
+  background-color: var(--color-border-strong, rgba(29, 29, 31, 0.12));
+}
+
+.list-status-line .text {
+  padding: 0 24rpx;
+  color: var(--color-text-tertiary, #86868b);
+  font-size: 24rpx;
+  white-space: nowrap;
+}

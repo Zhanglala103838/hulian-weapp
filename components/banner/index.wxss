@@ -1,0 +1,116 @@
+/* components/banner/index.wxss — 顶部通栏公告条 */
+.bn-root {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 18rpx 24rpx;
+  border-radius: var(--radius-control, 20rpx);
+  font-size: var(--font-sm, 24rpx);
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.bn-dot {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary, #2f5ce0);
+  opacity: 0.85;
+}
+
+.bn-track {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.bn-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-medium, 500);
+}
+
+.bn-marquee {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: bn-scroll 14s linear infinite;
+}
+
+.bn-marquee-item {
+  padding-right: 72rpx;
+  font-weight: var(--font-medium, 500);
+}
+
+@keyframes bn-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.bn-action {
+  flex-shrink: 0;
+  padding: 6rpx 18rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-semibold, 600);
+  background: rgba(255, 255, 255, 0.72);
+  color: inherit;
+}
+
+.bn-action--hover {
+  opacity: 0.82;
+}
+
+.bn-close {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-lg, 32rpx);
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.bn-close--hover {
+  opacity: 1;
+}
+
+.bn-tone-info {
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.bn-tone-success {
+  background: var(--color-success-soft, #ecfdf3);
+  color: var(--color-success, #16a34a);
+}
+
+.bn-tone-warning {
+  background: var(--color-warning-soft, #fffbeb);
+  color: var(--color-warning, #d97706);
+}
+
+.bn-tone-danger {
+  background: var(--color-danger-soft, #fef2f2);
+  color: var(--color-danger, #dc2626);
+}
+
+.bn-tone-neutral {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-marquee {
+    animation: none;
+  }
+}

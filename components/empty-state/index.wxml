@@ -1,0 +1,11 @@
+<view class="es">
+  <!-- 纯 CSS 同心圆插画：clone 项目可换成自己的空态插图或替换为 slot -->
+  <view class="es-illus">
+    <view class="es-circle es-circle-1"></view>
+    <view class="es-circle es-circle-2"></view>
+    <view class="es-circle es-circle-3"></view>
+  </view>
+  <view class="es-title">{{title}}</view>
+  <view wx:if="{{subtitle}}" class="es-subtitle">{{subtitle}}</view>
+  <view wx:if="{{actionText}}" class="es-action" bindtap="onAction" hover-class="es-action-hover">{{actionText}}</view>
+</view>

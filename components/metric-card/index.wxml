@@ -1,0 +1,16 @@
+<view class="mc-root mc-tone-{{tone}}">
+  <view class="mc-top">
+    <text class="mc-label">{{label}}</text>
+    <view wx:if="{{trend || delta}}" class="mc-trend mc-trend-{{trend || 'flat'}}">
+      <text wx:if="{{trend === 'up'}}" class="mc-arrow">↑</text>
+      <text wx:elif="{{trend === 'down'}}" class="mc-arrow">↓</text>
+      <text wx:elif="{{trend === 'flat'}}" class="mc-arrow">—</text>
+      <text wx:if="{{delta}}" class="mc-delta">{{delta}}</text>
+    </view>
+  </view>
+  <view class="mc-value-row">
+    <text class="mc-value">{{value}}</text>
+    <text wx:if="{{unit}}" class="mc-unit">{{unit}}</text>
+  </view>
+  <text wx:if="{{caption}}" class="mc-caption">{{caption}}</text>
+</view>

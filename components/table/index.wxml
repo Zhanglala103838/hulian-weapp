@@ -1,0 +1,84 @@
+<view class="x-table">
+  <!-- 表头 -->
+  <view class="x-table__head th-class">
+    <block wx:for="{{cols}}" wx:key="key">
+      <view
+        wx:if="{{item.key !== 'handle' || showHandle}}"
+        class="x-table__cell {{item.width ? '' : 'x-table__cell--flex'}}"
+        style="{{item.width ? 'width:' + item.width + 'rpx;' : ''}}text-align:{{item.align || 'left'}}"
+      >{{item.title || ''}}</view>
+    </block>
+  </view>
+
+  <!-- 表体（触底加载 + 内部滚动可选） -->
+  <scroll-view
+    type="list"
+    class="x-table__body {{bodyMaxHeight ? 'x-table__body--scroll' : ''}}"
+    style="{{bodyMaxHeight ? 'max-height:' + bodyMaxHeight + ';' : ''}}"
+    scroll-y
+    scroll-with-animation
+    lower-threshold="50"
+    bindscrolltolower="getMore"
+  >
+    <view wx:if="{{!rows.length && !loaded}}" class="x-table__empty">{{loadingText}}</view>
+
+    <block wx:for="{{rows}}" wx:key="index" wx:for-item="row">
+      <view class="x-table__row tr-class">
+        <block wx:for="{{cols}}" wx:key="key" wx:for-item="col">
+          <view
+            wx:if="{{col.key !== 'handle' || showHandle}}"
+            class="x-table__cell {{col.width ? '' : 'x-table__cell--flex'}}"
+            style="{{col.width ? 'width:' + col.width + 'rpx;' : ''}}text-align:{{col.align || 'left'}}"
+          >
+            <block wx:if="{{col.key === 'handle'}}">
+              <!-- 可展开行：折叠箭头 -->
+              <view
+                wx:if="{{row.children && row.children.length}}"
+                class="x-table__toggle"
+                data-index="{{index}}"
+                catchtap="onHandleTap"
+              >
+                <x-icon name="{{expandedIndex === index ? 'arrow-up' : 'arrow-down'}}" />
+              </view>
+              <!-- 普通操作项：可点文本 -->
+              <view
+                wx:elif="{{row.handle}}"
+                class="x-table__action"
+                data-index="{{index}}"
+                catchtap="onHandleTap"
+              >{{row.handle}}</view>
+            </block>
+            <block wx:else>{{row[col.key] === undefined || row[col.key] === null ? '' : row[col.key]}}</block>
+          </view>
+        </block>
+
+        <!-- 展开子表：childColumns 配置优先，否则走 expand slot -->
+        <view wx:if="{{expandedIndex === index}}" class="x-table__child">
+          <block wx:if="{{childColumns.length}}">
+            <view class="x-table__child-head">
+              <view
+                wx:for="{{childColumns}}"
+                wx:key="key"
+                wx:for-item="ccol"
+                class="x-table__cell {{ccol.width ? '' : 'x-table__cell--flex'}}"
+                style="{{ccol.width ? 'width:' + ccol.width + 'rpx;' : ''}}text-align:{{ccol.align || 'left'}}"
+              >{{ccol.title || ''}}</view>
+            </view>
+            <view class="x-table__child-row" wx:for="{{row.children}}" wx:key="index" wx:for-item="crow">
+              <view
+                wx:for="{{childColumns}}"
+                wx:key="key"
+                wx:for-item="ccol"
+                class="x-table__cell {{ccol.width ? '' : 'x-table__cell--flex'}}"
+                style="{{ccol.width ? 'width:' + ccol.width + 'rpx;' : ''}}text-align:{{ccol.align || 'left'}}"
+              >{{crow[ccol.key] === undefined || crow[ccol.key] === null ? '' : crow[ccol.key]}}</view>
+            </view>
+          </block>
+          <slot wx:else name="expand"></slot>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view wx:if="{{loaded && !rows.length}}" class="x-table__empty empty-class">{{emptyText}}</view>
+</view>

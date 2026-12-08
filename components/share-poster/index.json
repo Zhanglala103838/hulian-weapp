@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "poster": "/components/poster/index",
+    "x-icon": "/components/icon/index"
+  }
+}

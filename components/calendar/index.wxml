@@ -1,0 +1,24 @@
+<view class="cal">
+  <!-- 月份导航 -->
+  <view class="cal-header">
+    <view class="cal-nav-btn" catchtap="onPrevMonth">‹</view>
+    <view class="cal-month-title">{{year}}年{{month}}月</view>
+    <view class="cal-nav-btn" catchtap="onNextMonth">›</view>
+  </view>
+  <!-- 星期头 -->
+  <view class="cal-weekdays">
+    <view class="cal-weekday" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</view>
+  </view>
+  <!-- 日期网格 -->
+  <view class="cal-grid">
+    <!-- 前置空白 -->
+    <view class="cal-cell cal-cell-empty" wx:for="{{leadingBlanks}}" wx:key="*this"></view>
+    <!-- 日期 -->
+    <view wx:for="{{days}}" wx:key="date"
+      class="cal-cell {{item.isToday ? 'cal-today' : ''}} {{item.isMarked ? 'cal-marked' : ''}} {{item.isToday && !item.isMarked ? 'cal-today-unmarked' : ''}} {{item.isToday && item.isMarked ? 'cal-today-marked' : ''}} {{item.disabled ? 'cal-disabled' : ''}}"
+      catchtap="onDayTap" data-date="{{item.date}}" data-disabled="{{item.disabled}}">
+      <view class="cal-day-num">{{item.day}}</view>
+      <view wx:if="{{item.bottomInfo}}" class="cal-bottom-info">{{item.bottomInfo}}</view>
+    </view>
+  </view>
+</view>

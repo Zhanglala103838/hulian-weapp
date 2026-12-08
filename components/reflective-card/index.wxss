@@ -1,0 +1,45 @@
+/* components/reflective-card/index.wxss */
+.rc-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl, 32rpx);
+  padding: 40rpx 36rpx;
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+.rc-theme--titanium {
+  background: var(--bg-titanium, linear-gradient(155deg, #212124 0%, #171719 100%));
+  color: var(--color-on-dark, #ffffff);
+  border: 1rpx solid var(--color-titanium-border, rgba(255, 255, 255, 0.08));
+  box-shadow: var(--shadow-lg, 0 10rpx 36rpx rgba(29, 29, 31, 0.08));
+}
+
+.rc-theme--light {
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-text, #1d1d1f);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: var(--shadow-md, 0 10rpx 30rpx rgba(29, 29, 31, 0.06));
+}
+
+.rc-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 58%);
+}
+
+.rc-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}

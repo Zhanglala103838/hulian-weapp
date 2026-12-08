@@ -1,0 +1,74 @@
+/* components/empty-state/index.wxss — 安静克制的空态占位 */
+.es {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 48rpx 80rpx;
+}
+
+.es-illus {
+  width: 168rpx;
+  height: 168rpx;
+  position: relative;
+  margin-bottom: 36rpx;
+}
+.es-circle {
+  position: absolute;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-text, #1d1d1f);
+}
+.es-circle-1 {
+  width: 168rpx;
+  height: 168rpx;
+  top: 0;
+  left: 0;
+  opacity: 0.04;
+}
+.es-circle-2 {
+  width: 112rpx;
+  height: 112rpx;
+  top: 28rpx;
+  left: 28rpx;
+  opacity: 0.07;
+}
+.es-circle-3 {
+  width: 56rpx;
+  height: 56rpx;
+  top: 56rpx;
+  left: 56rpx;
+  opacity: 0.14;
+}
+
+.es-title {
+  font-size: 30rpx;
+  color: var(--color-text, #1d1d1f);
+  font-weight: 600;
+  text-align: center;
+}
+.es-subtitle {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.es-action {
+  margin-top: 36rpx;
+  min-width: 220rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 40rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  font-size: 26rpx;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+}
+.es-action-hover {
+  opacity: 0.85;
+  transform: scale(0.97);
+}

@@ -1,0 +1,4 @@
+<text
+  class="x-grad-text x-grad-text--{{variant}} x-grad-text--s-{{size}} x-grad-text--w-{{weight}}"
+  style="{{customStyle}}"
+>{{text}}</text>

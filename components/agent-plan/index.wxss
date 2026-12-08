@@ -1,0 +1,160 @@
+/* components/agent-plan/index.wxss */
+.x-plan {
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  border-radius: var(--radius-container, 28rpx);
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.03));
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 26rpx;
+}
+
+.x-plan-head-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.x-plan-title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-plan-progress {
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary-soft, #eef3fd);
+  color: var(--color-primary, #2f5ce0);
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-plan-arrow {
+  font-size: 32rpx;
+  line-height: 1;
+  color: var(--color-text-tertiary, #86868b);
+  transform: rotate(90deg);
+  transition: transform 150ms ease;
+}
+
+.x-plan-arrow--open {
+  transform: rotate(-90deg);
+}
+
+.x-plan-list {
+  padding: 4rpx 26rpx 22rpx;
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  padding-top: 20rpx;
+}
+
+.x-plan-item {
+  display: flex;
+  align-items: stretch;
+  gap: 18rpx;
+}
+
+.x-plan-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 34rpx;
+  flex-shrink: 0;
+}
+
+.x-plan-node {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-2xs, 20rpx);
+  font-weight: var(--font-bold, 700);
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.x-plan-node--pending {
+  background: var(--color-bg-subtle, #f2f1ee);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-plan-node--running {
+  background: var(--color-primary-soft, #eef3fd);
+  border: 2rpx solid var(--color-primary, #2f5ce0);
+}
+
+.x-plan-node--done {
+  background: var(--color-success, #16a34a);
+  color: var(--color-success-foreground, #ffffff);
+}
+
+.x-plan-node--failed {
+  background: var(--color-danger, #dc2626);
+  color: var(--color-danger-foreground, #ffffff);
+}
+
+.x-plan-node-pulse {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-primary, #2f5ce0);
+  animation: x-plan-pulse 1.1s ease-in-out infinite;
+}
+
+.x-plan-line {
+  flex: 1;
+  width: 2rpx;
+  min-height: 24rpx;
+  margin: 6rpx 0;
+  background: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+}
+
+.x-plan-content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.x-plan-label {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+  line-height: 1.5;
+}
+
+.x-plan-label--pending {
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-plan-label--failed {
+  color: var(--color-danger, #dc2626);
+}
+
+.x-plan-detail {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.45;
+}
+
+@keyframes x-plan-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.6); opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-plan-node-pulse {
+    animation: none;
+  }
+}

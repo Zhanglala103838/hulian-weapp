@@ -1,0 +1,112 @@
+<view class="waterfall-container my-class">
+  <!-- 左列 -->
+  <view id="left" class="waterfall-column">
+    <block wx:for="{{leftList}}" wx:key="index" wx:for-index="pindex" wx:for-item="childs">
+      <view wx:for="{{childs}}" wx:key="index" class="waterfall-item {{mock || item.isMock ? 'mock-item' : ''}}" data-id="{{item.id}}" data-pidx="{{pindex}}" data-idx="{{index}}" data-col="left" data-title="{{item.title}}" bindtap="onItemTap">
+        
+        <!-- 图片区域 -->
+        <view class="item-img-box">
+           <block wx:if="{{mock || item.isMock}}">
+              <!-- Mock图片占位：使用随机高度 -->
+              <view class="mock-img-placeholder" style="height: {{item.mockHeight || 300}}rpx;">
+                  <x-icon name="photo-o" size="60rpx" color="#dcdee0" />
+              </view>
+           </block>
+           <block wx:else>
+             <!-- 真实图片 -->
+             <view class="img-wrapper {{item.imgLoaded ? 'loaded' : ''}}">
+                <view class="img-skeleton" wx:if="{{!item.imgLoaded}}"></view>
+                <image 
+                  class="real-image" 
+                  src="{{item.optimizedImg || item.img}}" 
+                  lazy-load="{{true}}" 
+                  mode="widthFix"
+                  bindload="onImageLoad"
+                  binderror="onImageError"
+                  data-col="left"
+                  data-pidx="{{pindex}}"
+                  data-idx="{{index}}"
+                />
+             </view>
+           </block>
+        </view>
+
+        <!-- 内容区域 -->
+        <view class="item-content">
+           <block wx:if="{{mock || item.isMock}}">
+              <view class="mock-text-line title-line"></view>
+              <view class="mock-text-line user-line"></view>
+           </block>
+           <block wx:else>
+             <view wx:if="{{item.title}}" class="item-title">{{item.title}}</view>
+             <view class="item-footer">
+                <view class="user-info">
+                   <image wx:if="{{item.headimg}}" class="user-avatar" src="{{item.headimg}}" mode="aspectFill"></image>
+                   <text class="user-name">{{item.name}}</text>
+                </view>
+                <view class="praise-box" data-col="left" data-id="{{item.id}}" data-status="{{item.praiseStatus}}" catchtap="onPraise">
+                   <x-icon custom-class="heart-icon" name="{{item.praiseStatus == 1 ? 'like' : 'like-o'}}" color="{{item.praiseStatus == 1 ? '#ee0a24' : '#999'}}" size="28rpx" />
+                   <text class="praise-count">{{item.praise}}</text>
+                </view>
+             </view>
+           </block>
+        </view>
+
+      </view>
+    </block>
+  </view>
+
+  <!-- 右列 -->
+  <view id="right" class="waterfall-column">
+    <block wx:for="{{rightList}}" wx:key="index" wx:for-index="pindex" wx:for-item="childs">
+      <view wx:for="{{childs}}" wx:key="index" class="waterfall-item {{mock || item.isMock ? 'mock-item' : ''}}" data-id="{{item.id}}" data-pidx="{{pindex}}" data-idx="{{index}}" data-col="right" data-title="{{item.title}}" bindtap="onItemTap">                                
+        <!-- 图片区域 -->
+        <view class="item-img-box">
+           <block wx:if="{{mock || item.isMock}}">
+              <view class="mock-img-placeholder" style="height: {{item.mockHeight || 300}}rpx;">
+                  <x-icon name="photo-o" size="60rpx" color="#dcdee0" />
+              </view>
+           </block>
+           <block wx:else>
+             <view class="img-wrapper {{item.imgLoaded ? 'loaded' : ''}}">
+                <view class="img-skeleton" wx:if="{{!item.imgLoaded}}"></view>
+                <image 
+                  class="real-image" 
+                  src="{{item.optimizedImg || item.img}}" 
+                  lazy-load="{{true}}" 
+                  mode="widthFix"
+                  bindload="onImageLoad"
+                  binderror="onImageError"
+                  data-col="right"
+                  data-pidx="{{pindex}}"
+                  data-idx="{{index}}"
+                />
+             </view>
+           </block>
+        </view>
+
+        <!-- 内容区域 -->
+        <view class="item-content">
+           <block wx:if="{{mock || item.isMock}}">
+              <view class="mock-text-line title-line"></view>
+              <view class="mock-text-line user-line"></view>
+           </block>
+           <block wx:else>
+             <view wx:if="{{item.title}}" class="item-title">{{item.title}}</view>
+             <view class="item-footer">
+                <view class="user-info">
+                   <image wx:if="{{item.headimg}}" class="user-avatar" src="{{item.headimg}}" mode="aspectFill"></image>
+                   <text class="user-name">{{item.name}}</text>
+                </view>
+                <view class="praise-box" data-col="right" data-id="{{item.id}}" data-status="{{item.praiseStatus}}" catchtap="onPraise">
+                   <x-icon custom-class="heart-icon" name="{{item.praiseStatus == 1 ? 'like' : 'like-o'}}" color="{{item.praiseStatus == 1 ? '#ee0a24' : '#999'}}" size="28rpx" />
+                   <text class="praise-count">{{item.praise}}</text>
+                </view>
+             </view>
+           </block>
+        </view>
+
+      </view>
+    </block>
+  </view>
+</view>

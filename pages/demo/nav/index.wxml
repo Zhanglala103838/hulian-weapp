@@ -1,0 +1,169 @@
+<view class="{{themeClass}}">
+<x-nav-bar title="{{focusComp || '导航'}}" showBack="{{true}}" showHome="{{true}}" compact="{{navCompact}}" />
+<view class="demo-page {{focusComp ? 'demo-page--focus' : ''}}">
+  <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
+  <view wx:if="{{!focusComp}}" class="demo-header">
+    <view class="demo-header-title">导航</view>
+    <view class="demo-header-sub">8 个组件，宫格 / 两级 Tab / 分段胶囊 / 筛选胶囊 / 页内底栏 / Skyline 底栏 / 排序 / 吸顶搜索</view>
+  </view>
+
+  <!-- 1. grid-nav -->
+  <view wx:if="{{!focusComp || focusComp === 'grid-nav'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">grid-nav</view>
+      <view class="demo-card-desc">宫格导航，支持自定义列数与点击回调</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">四列宫格</view>
+        <view class="v-box">
+          <x-grid-nav title="常用功能" columns="{{4}}" items="{{demoGridItems}}" bind:itemtap="onGridItemTap" />
+        </view>
+      </view>
+      <view class="v-sec">
+        <view class="v-title">三列宫格</view>
+        <view class="v-box">
+          <x-grid-nav title="快捷入口" columns="{{3}}" items="{{demoGridItems}}" bind:itemtap="onGridItemTap" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. sub-tabs -->
+  <view wx:if="{{!focusComp || focusComp === 'sub-tabs'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">sub-tabs</view>
+      <view class="demo-card-desc">两级标签栏，一级带徽标与二级子筛选</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">两级联动切换</view>
+        <view class="v-box">
+          <x-sub-tabs tabs="{{subTabsData}}" active="{{subTabsActive}}" subTabs="{{subTabsSub}}" subActive="{{subTabsSubActive}}" bind:change="onSubTabsChange" bind:subchange="onSubTabsSubChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. sort-tabs -->
+  <view wx:if="{{!focusComp || focusComp === 'sort-tabs'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">sort-tabs</view>
+      <view class="demo-card-desc">排序标签，综合/销量/价格升降序三态切换</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">点击切换排序方向</view>
+        <view class="v-box">
+          <x-sort-tabs value="{{sortTabsKey}}" order="{{sortTabsOrder}}" bind:change="onSortTabsChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. virtual-tab-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'virtual-tab-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">virtual-tab-bar</view>
+      <view class="demo-card-desc">页内受控底部导航栏，含安全区适配</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">底部栏开关（当前选中：第 {{vtbCurrent + 1}} 项）</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="toggleVtb">{{showVtb ? '隐藏' : '显示'}}底部导航栏</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 5. skyline-tab-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'skyline-tab-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">skyline-tab-bar</view>
+      <view class="demo-card-desc">独立悬浮式底部导航栏，适配全面屏安全区</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">底部栏开关（当前选中：第 {{stbCurrent + 1}} 项）</view>
+        <view class="v-box">
+          <button size="mini" type="primary" bindtap="toggleStb">{{showStb ? '隐藏' : '显示'}}悬浮底栏</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. sticky-search-tabs -->
+  <view wx:if="{{!focusComp || focusComp === 'sticky-search-tabs'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">sticky-search-tabs</view>
+      <view class="demo-card-desc">吸顶搜索栏与胶囊标签栏组合，支持局部容器模式</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">滚动吸顶体验</view>
+        <x-sticky-search-tabs
+          tabs="{{sstTabs}}"
+          activeIndex="{{sstActive}}"
+          placeholder="搜索服务 / 商品"
+          scrollHeight="480rpx"
+          safeTop="{{false}}"
+          contained="{{true}}"
+          bind:tabchange="onSstTabChange"
+          bind:searchtap="onSstSearchTap"
+        >
+          <view slot="header" style="margin: 8rpx 24rpx 12rpx; padding: 28rpx; border-radius: 20rpx; background: var(--bg-titanium); color: #fff; font-size: 24rpx;">
+            向上滑动下方列表，体验顶部搜索栏与标签栏自动吸顶
+          </view>
+          <view style="padding: 0 24rpx 24rpx;">
+            <view
+              wx:for="{{sstDemoRows}}"
+              wx:key="*this"
+              style="margin-bottom: 16rpx; padding: 24rpx; border-radius: 20rpx; background: var(--color-bg-card); border: 1rpx solid var(--color-border); font-size: 24rpx; color: var(--color-text);"
+            >
+              {{sstTabs[sstActive].name}}，演示条目 #{{item}}
+            </view>
+          </view>
+        </x-sticky-search-tabs>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. segmented-tabs -->
+  <view wx:if="{{!focusComp || focusComp === 'segmented-tabs'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">segmented-tabs</view>
+      <view class="demo-card-desc">分段胶囊标签，实测滑块平滑过渡</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">分段切换（当前：{{segActive}}）</view>
+        <view class="v-box">
+          <x-segmented-tabs tabs="{{segTabs}}" active="{{segActive}}" bind:change="onSegChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. chip-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'chip-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">chip-bar</view>
+      <view class="demo-card-desc">横向可滚动筛选胶囊，选中自动居中与滑块指示</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">横向筛选（当前：{{chipActive}}）</view>
+        <view class="v-box">
+          <x-chip-bar items="{{chipItems}}" active="{{chipActive}}" bind:change="onChipChange" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 浮层实例区 -->
+  <x-virtual-tab-bar wx:if="{{showVtb}}" list="{{vtbList}}" current="{{vtbCurrent}}" bind:change="onVtbChange" />
+  <x-skyline-tab-bar wx:if="{{showStb}}" list="{{stbList}}" selected="{{stbCurrent}}" bind:change="onStbChange" />
+</view>
+
+</view>

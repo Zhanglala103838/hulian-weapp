@@ -1,0 +1,143 @@
+/* 商品/服务卡 — 双模式。色值/间距/圆角一律走 token，不写死 hex */
+
+.pc {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  border: 1rpx solid var(--color-border);
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.pc-hover {
+  transform: scale(0.98);
+}
+
+/* ---- 竖向卡片（waterfall） ---- */
+.pc-waterfall .pc-image-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--color-bg);
+}
+.pc-waterfall .pc-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pc-waterfall .pc-body {
+  padding: var(--space-md);
+}
+
+/* ---- 横向行（list） ---- */
+.pc-list {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  padding: var(--space-md);
+  gap: var(--space-md);
+}
+.pc-list .pc-image-wrap {
+  width: 200rpx;
+  height: 200rpx;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg);
+}
+.pc-list .pc-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pc-list .pc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  min-width: 0;
+}
+
+/* 封面占位（cover 为空时） */
+.pc-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- 文本块 ---- */
+.pc-title {
+  font-size: var(--font-md);
+  color: var(--color-text);
+  line-height: 1.4;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+.pc-subtitle {
+  margin-top: var(--space-xs);
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+/* ---- 五星评分 ---- */
+.pc-rate {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: var(--space-xs);
+}
+.pc-star {
+  margin-right: 4rpx;
+}
+.pc-rate-value {
+  margin-left: var(--space-xs);
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ---- 价格行 ---- */
+.pc-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+.pc-price {
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: baseline;
+}
+.pc-price-sign {
+  font-size: var(--font-sm);
+  margin-right: 2rpx;
+}
+.pc-price-num {
+  font-size: 38rpx;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pc-price-unit {
+  margin-left: 2rpx;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+.pc-origin-price {
+  font-size: var(--font-sm);
+  color: var(--color-text-disabled);
+  text-decoration: line-through;
+}

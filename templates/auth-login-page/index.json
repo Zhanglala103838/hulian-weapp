@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "x-icon": "/components/icon/index",
+    "x-nav-bar": "/components/nav-bar/index",
+    "x-brand-button": "/components/brand-button/index",
+    "x-policy-agreement-popup": "/components/policy-agreement-popup/index"
+  }
+}

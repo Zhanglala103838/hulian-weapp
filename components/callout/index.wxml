@@ -1,0 +1,11 @@
+<view class="co-root co-tone-{{tone}}">
+  <view class="co-bar"></view>
+  <view class="co-inner">
+    <view class="co-head">
+      <view class="co-icon">{{displayIcon}}</view>
+      <view wx:if="{{title}}" class="co-title">{{title}}</view>
+    </view>
+    <view wx:if="{{content}}" class="co-content">{{content}}</view>
+    <slot />
+  </view>
+</view>

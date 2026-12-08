@@ -1,0 +1,202 @@
+/* components/register-form-popup/index.wxss — 会员注册表单弹窗
+   色值/间距/圆角全部走 tokens.wxss 变量，不写死 hex */
+
+.reg-popup-wrap {
+  padding: 0 var(--space-xl, 48rpx) var(--space-xl, 48rpx);
+  box-sizing: border-box;
+}
+
+/* ========== 头部 ========== */
+.reg-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--space-xl, 48rpx);
+  padding-bottom: var(--space-sm, 16rpx);
+}
+.reg-logo-box {
+  min-height: 36rpx;
+  margin-bottom: var(--space-md, 24rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.reg-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+  letter-spacing: -0.4rpx;
+}
+.reg-subtitle {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  margin-top: var(--space-xs, 8rpx);
+}
+
+/* ========== 表单卡片 ========== */
+.reg-card {
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-xl, 32rpx);
+  padding: var(--space-lg, 32rpx);
+  box-shadow: var(--shadow-md, 0 10rpx 30rpx rgba(29, 29, 31, 0.06));
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  margin-top: var(--space-lg, 32rpx);
+}
+.field-group {
+  margin-bottom: var(--space-md, 24rpx);
+}
+.field-group:last-child {
+  margin-bottom: 0;
+}
+.field-label {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  letter-spacing: 3rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+.field-row {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg, #fafaf9);
+  border-radius: var(--radius-md, 20rpx);
+  padding: 0 var(--space-md, 24rpx);
+  height: 84rpx;
+}
+.field-icon {
+  flex-shrink: 0;
+  margin-right: var(--space-sm, 16rpx);
+}
+.field-input {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-md, 28rpx);
+  color: var(--color-text, #1d1d1f);
+  letter-spacing: 2rpx;
+  background: transparent;
+}
+.field-placeholder {
+  color: var(--color-text-disabled, #aeaeb2);
+  letter-spacing: 2rpx;
+}
+.field-value {
+  min-width: 0;
+  font-size: var(--font-md, 28rpx);
+  color: var(--color-text-disabled, #aeaeb2);
+  letter-spacing: 2rpx;
+}
+.flex-1 {
+  flex: 1;
+}
+.field-value-filled {
+  color: var(--color-text, #1d1d1f);
+}
+.field-arrow {
+  flex-shrink: 0;
+  margin-left: var(--space-xs, 8rpx);
+}
+.field-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  min-width: 0;
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 12rpx 24rpx;
+  border-radius: 9999rpx;
+  line-height: 1.2;
+  flex-shrink: 0;
+  margin: 0 0 0 16rpx;
+  min-height: 0;
+  white-space: nowrap;
+}
+.field-auth-btn::after {
+  border: none;
+}
+.field-disabled {
+  background-color: var(--color-border, rgba(29, 29, 31, 0.06));
+}
+.field-disabled .field-input,
+.field-disabled .field-value {
+  color: var(--color-text-secondary, #6e6e73);
+}
+/* 去业务化：原品牌金色渐变 POS 标签 → 中性「已填入」标签 */
+.field-fill-tag {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  background: var(--color-bg-card, #ffffff);
+  border: 2rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  white-space: nowrap;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* ========== 协议 ========== */
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: var(--space-lg, 32rpx);
+  padding: 0 var(--space-xs, 8rpx);
+}
+.agree-checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  border: 2rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+  background: var(--color-bg-card, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+  margin-right: var(--space-sm, 16rpx);
+  transition: all 0.2s ease;
+}
+.agree-checkbox-checked {
+  background: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary, #2f5ce0);
+}
+.agree-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  line-height: 1.6;
+  letter-spacing: 2rpx;
+}
+.agree-link {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: 500;
+}
+
+/* ========== 提交按钮 ========== */
+.reg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 92rpx;
+  padding: 0;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-md, 28rpx);
+  font-weight: 600;
+  margin-top: var(--space-lg, 32rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-disabled, #aeaeb2);
+  border: none;
+  transition: all 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.reg-btn::after {
+  border: none;
+}
+.reg-btn-active {
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  box-shadow: var(--shadow-md, 0 10rpx 30rpx rgba(29, 29, 31, 0.06));
+}

@@ -1,0 +1,25 @@
+<view class="x-ts" style="height: {{height}};">
+  <scroll-view type="list" class="x-ts__nav" scroll-y="{{true}}" show-scrollbar="{{false}}">
+    <x-sidebar
+      items="{{items}}"
+      activeKey="{{currentMainKey}}"
+      width="100%"
+      bind:change="onNavChange"
+    />
+  </scroll-view>
+  <scroll-view type="list" class="x-ts__content" scroll-y="{{true}}" show-scrollbar="{{false}}">
+    <view wx:if="{{children.length}}" class="x-ts__list">
+      <view
+        wx:for="{{children}}"
+        wx:key="id"
+        class="x-ts__item {{selectedMap['' + item.id] ? 'is-selected' : ''}} {{item.disabled ? 'is-disabled' : ''}}"
+        data-index="{{index}}"
+        bindtap="onItemTap"
+      >
+        <text class="x-ts__text">{{item.text}}</text>
+        <text wx:if="{{selectedMap['' + item.id]}}" class="x-ts__check">✓</text>
+      </view>
+    </view>
+    <slot wx:else />
+  </scroll-view>
+</view>

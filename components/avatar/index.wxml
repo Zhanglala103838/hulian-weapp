@@ -1,0 +1,13 @@
+<view class="av-root av-size-{{size}}" bindtap="onTap">
+  <view class="av-body av-shape-{{shape}}">
+    <image
+      wx:if="{{src && !imgError}}"
+      class="av-img"
+      src="{{src}}"
+      mode="aspectFill"
+      binderror="onImageError"
+    />
+    <text wx:else class="av-initial">{{initial}}</text>
+  </view>
+  <view wx:if="{{status}}" class="av-status av-status-{{status}}" />
+</view>

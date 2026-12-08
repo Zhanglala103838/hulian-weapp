@@ -1,0 +1,26 @@
+<view class="sg-wrap">
+  <view wx:if="{{title}}" class="sg-title">{{title}}</view>
+  <view class="sg-card">
+    <view
+      wx:for="{{items}}"
+      wx:key="index"
+      class="sg-row {{index > 0 ? 'sg-row--sep' : ''}}"
+      hover-class="sg-row--hover"
+      data-index="{{index}}"
+      bindtap="onItemTap"
+    >
+      <view wx:if="{{item.icon}}" class="sg-icon {{item.danger ? 'is-danger' : ''}}">
+        <x-icon name="{{item.icon}}" size="34rpx" />
+      </view>
+      <view class="sg-main">
+        <view class="sg-label {{item.danger ? 'is-danger' : ''}}">{{item.label}}</view>
+        <view wx:if="{{item.desc}}" class="sg-desc">{{item.desc}}</view>
+      </view>
+      <view class="sg-right">
+        <view wx:if="{{item.badge}}" class="sg-badge">{{item.badge}}</view>
+        <text wx:if="{{item.value}}" class="sg-value">{{item.value}}</text>
+        <x-icon wx:if="{{item.isLink !== false}}" name="arrow" size="26rpx" color="#aeaeb2" />
+      </view>
+    </view>
+  </view>
+</view>

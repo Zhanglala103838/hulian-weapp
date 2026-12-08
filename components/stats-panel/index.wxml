@@ -1,0 +1,12 @@
+<view class="stats-panel">
+  <view
+    wx:for="{{items}}"
+    wx:key="index"
+    class="stats-panel__item"
+    data-index="{{index}}"
+    bindtap="onItemTap"
+  >
+    <text class="stats-panel__value">{{item.value}}</text>
+    <text class="stats-panel__label">{{item.label}}</text>
+  </view>
+</view>

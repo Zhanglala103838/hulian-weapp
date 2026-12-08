@@ -1,0 +1,192 @@
+/* components/drawer/index.wxss — 四向抽屉 */
+.dr-root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1120;
+}
+
+.dr-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(29, 29, 31, 0.36);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dr-root.is-shown .dr-mask {
+  opacity: 1;
+  transition-duration: 0.4s;
+}
+
+.dr-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card, #ffffff);
+  box-shadow: var(--shadow-2xl, 0 28rpx 76rpx rgba(29, 29, 31, 0.18));
+  transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+  box-sizing: border-box;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.dr-pos-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85vh;
+  min-height: 360rpx;
+  border-radius: var(--radius-2xl, 40rpx) var(--radius-2xl, 40rpx) 0 0;
+  transform: translateY(100%);
+}
+.dr-pos-bottom.dr-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dr-pos-top {
+  left: 0;
+  right: 0;
+  top: 0;
+  max-height: 75vh;
+  min-height: 300rpx;
+  border-radius: 0 0 var(--radius-2xl, 40rpx) var(--radius-2xl, 40rpx);
+  transform: translateY(-100%);
+}
+.dr-pos-top.dr-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.dr-pos-right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 78vw;
+  max-width: 640rpx;
+  border-radius: var(--radius-xl, 32rpx) 0 0 var(--radius-xl, 32rpx);
+  transform: translateX(100%);
+}
+.dr-pos-right.dr-safe {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dr-pos-left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 78vw;
+  max-width: 640rpx;
+  border-radius: 0 var(--radius-xl, 32rpx) var(--radius-xl, 32rpx) 0;
+  transform: translateX(-100%);
+}
+.dr-pos-left.dr-safe {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dr-root.is-shown .dr-pos-bottom,
+.dr-root.is-shown .dr-pos-top,
+.dr-root.is-shown .dr-pos-right,
+.dr-root.is-shown .dr-pos-left {
+  transform: translate3d(0, 0, 0);
+  transition-duration: 0.4s;
+}
+
+.dr-handle {
+  width: 72rpx;
+  height: 8rpx;
+  margin: 16rpx auto 4rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  flex-shrink: 0;
+}
+
+.dr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  flex-shrink: 0;
+}
+
+.dr-title {
+  font-size: var(--font-lg, 32rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.dr-close {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-secondary, #6e6e73);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-lg, 32rpx);
+  line-height: 1;
+}
+
+.dr-close--hover {
+  opacity: 0.78;
+}
+
+.dr-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.dr-content {
+  padding: var(--space-4, 32rpx);
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.dr-root.is-shown .dr-content {
+  opacity: 1;
+  transition: opacity 0.22s ease 0.18s;
+}
+
+@media (min-width: 768px) {
+  .dr-panel {
+    transition-duration: 0.23s;
+  }
+  .dr-root.is-shown .dr-pos-bottom,
+  .dr-root.is-shown .dr-pos-top,
+  .dr-root.is-shown .dr-pos-right,
+  .dr-root.is-shown .dr-pos-left {
+    transition-duration: 0.27s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-panel,
+  .dr-root.is-shown .dr-pos-bottom,
+  .dr-root.is-shown .dr-pos-top,
+  .dr-root.is-shown .dr-pos-right,
+  .dr-root.is-shown .dr-pos-left {
+    transform: none !important;
+    transition: opacity 0.15s ease !important;
+  }
+  .dr-panel {
+    opacity: 0;
+  }
+  .dr-root.is-shown .dr-panel {
+    opacity: 1;
+  }
+  .dr-content,
+  .dr-root.is-shown .dr-content {
+    transition: opacity 0.15s ease !important;
+  }
+}

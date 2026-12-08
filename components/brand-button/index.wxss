@@ -1,0 +1,69 @@
+/* components/brand-button/index.wxss — 克制胶囊体系按钮 */
+.brand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content !important;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
+}
+
+.brand-btn:active {
+  transform: scale(0.97);
+  opacity: 0.86;
+}
+
+/* 尺寸 */
+.brand-btn-mini {
+  height: 64rpx;
+  padding: 0 32rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-sm, 24rpx);
+}
+
+.brand-btn-normal {
+  height: 88rpx;
+  padding: 0 72rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-md, 28rpx);
+}
+
+.brand-btn-full {
+  width: 100% !important;
+  height: 92rpx;
+  padding: 0;
+  border-radius: var(--radius-full, 9999rpx);
+  font-size: var(--font-md, 28rpx);
+}
+
+/* 类型 */
+.brand-btn-primary {
+  background: var(--color-text, #1d1d1f);
+  color: var(--color-text-inverse, #ffffff);
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.04));
+}
+
+.brand-btn-default {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text, #1d1d1f);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
+}
+
+/* 禁用 */
+.brand-btn.is-disabled {
+  background: var(--color-bg-subtle, #f2f1ee);
+  color: var(--color-text-disabled, #aeaeb2);
+  border-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.brand-btn::after {
+  border: none;
+}

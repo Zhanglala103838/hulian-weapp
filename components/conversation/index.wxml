@@ -1,0 +1,26 @@
+<view class="x-conv" style="height: {{height}};">
+  <scroll-view type="list"
+    class="x-conv-scroll"
+    scroll-y="{{true}}"
+    scroll-with-animation="{{true}}"
+    scroll-into-view="{{scrollIntoView}}"
+    lower-threshold="{{60}}"
+    bindscroll="onScroll"
+    bindscrolltolower="onScrollToLower"
+  >
+    <view class="x-conv-inner">
+      <slot />
+      <view id="x-conv-bottom" class="x-conv-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <view
+    wx:if="{{showBackBtn}}"
+    class="x-conv-back u-pressable"
+    hover-class="u-pressable--active"
+    bindtap="onBackBottomTap"
+  >
+    <text class="x-conv-back-icon">↓</text>
+    <text class="x-conv-back-text">回到底部</text>
+  </view>
+</view>

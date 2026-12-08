@@ -1,0 +1,102 @@
+/* components/time-slot-picker/index.wxss — 预约时间弹窗
+   色值/间距/圆角一律走 var(--token)；选中态以品牌描边+主色文字表达（无 tint 令牌，弃原 rgba 品牌色） */
+.tsp-content {
+  padding: 0 var(--space-lg);
+}
+
+/* 日期横向滚动 */
+.tsp-date-scroll {
+  width: calc(100% + 64rpx);
+  margin: 0 calc(-1 * var(--space-lg));
+  padding: var(--space-md) 0;
+  white-space: nowrap;
+}
+
+.tsp-date-list {
+  display: inline-flex;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg);
+}
+
+.tsp-date-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 120rpx;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tsp-date-item.is-active {
+  background: var(--color-bg-card);
+  border-color: var(--color-primary);
+}
+
+.tsp-date-label {
+  font-size: var(--font-md);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.tsp-date-item.is-active .tsp-date-label {
+  color: var(--color-primary);
+}
+
+.tsp-date-sub {
+  font-size: var(--font-xs);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+}
+
+.tsp-date-item.is-active .tsp-date-sub {
+  color: var(--color-primary);
+}
+
+/* 时段网格 */
+.tsp-grid-scroll {
+  height: 400rpx;
+  margin-top: var(--space-sm);
+}
+
+.tsp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+}
+
+.tsp-slot {
+  width: calc(25% - 12rpx);
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 2rpx solid transparent;
+  font-size: var(--font-md);
+  color: var(--color-text);
+  transition: all 0.2s ease;
+}
+
+.tsp-slot.is-active {
+  background: var(--color-bg-card);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.tsp-slot.is-disabled {
+  background: var(--color-bg);
+  color: var(--color-text-disabled);
+  pointer-events: none;
+}
+
+/* 底部确定按钮 */
+.tsp-footer {
+  padding: var(--space-md) var(--space-lg) calc(var(--space-md) + env(safe-area-inset-bottom));
+}

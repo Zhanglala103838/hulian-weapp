@@ -1,0 +1,84 @@
+/* components/spotlight-card/index.wxss */
+.x-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-card, #ffffff);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.03));
+  box-sizing: border-box;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.x-spotlight-card--hover {
+  transform: scale(0.99);
+}
+
+.x-spotlight-card--r-none { border-radius: 0; }
+.x-spotlight-card--r-sm { border-radius: var(--radius-sm, 12rpx); }
+.x-spotlight-card--r-md { border-radius: var(--radius-md, 20rpx); }
+.x-spotlight-card--r-lg { border-radius: var(--radius-lg, 28rpx); }
+.x-spotlight-card--r-xl { border-radius: var(--radius-xl, 32rpx); }
+
+.x-spotlight-card__glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.x-spotlight-card--primary .x-spotlight-card__glow {
+  background: radial-gradient(
+    circle at 22% 14%,
+    rgba(47, 92, 224, 0.18) 0%,
+    rgba(124, 58, 237, 0.08) 38%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.x-spotlight-card--warm .x-spotlight-card__glow {
+  background: radial-gradient(
+    circle at 22% 14%,
+    rgba(217, 119, 6, 0.2) 0%,
+    rgba(225, 29, 72, 0.08) 38%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.x-spotlight-card--mint .x-spotlight-card__glow {
+  background: radial-gradient(
+    circle at 22% 14%,
+    rgba(13, 148, 136, 0.2) 0%,
+    rgba(22, 163, 74, 0.08) 38%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.x-spotlight-card__sheen {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2rpx;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.x-spotlight-card--primary .x-spotlight-card__sheen {
+  background: linear-gradient(90deg, transparent 0%, rgba(47, 92, 224, 0.55) 50%, transparent 100%);
+}
+
+.x-spotlight-card--warm .x-spotlight-card__sheen {
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.55) 50%, transparent 100%);
+}
+
+.x-spotlight-card--mint .x-spotlight-card__sheen {
+  background: linear-gradient(90deg, transparent 0%, rgba(13, 148, 136, 0.55) 50%, transparent 100%);
+}
+
+.x-spotlight-card__content {
+  position: relative;
+  z-index: 1;
+}

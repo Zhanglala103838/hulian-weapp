@@ -1,0 +1,54 @@
+/* components/datetime-picker/index.wxss — 自定义日期时间滚轮选择器 */
+.x-dtp {
+  width: 100%;
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-container, 28rpx);
+  border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.x-dtp__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.07));
+}
+
+.x-dtp__title {
+  font-size: var(--font-md, 28rpx);
+  font-weight: var(--font-semibold, 600);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-dtp__btn {
+  font-size: var(--font-sm, 24rpx);
+  padding: 6rpx 10rpx;
+}
+
+.x-dtp__btn--cancel {
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-dtp__btn--confirm {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: var(--font-semibold, 600);
+}
+
+.x-dtp__view {
+  width: 100%;
+  height: 360rpx;
+}
+
+.x-dtp__indicator {
+  height: 76rpx;
+}
+
+.x-dtp__item {
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: var(--font-md, 28rpx);
+  color: var(--color-text, #1d1d1f);
+}

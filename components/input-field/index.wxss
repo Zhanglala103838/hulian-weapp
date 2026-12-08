@@ -1,0 +1,127 @@
+/* components/input-field/index.wxss — 语义输入框 */
+.x-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-field__label-row {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: 12rpx;
+}
+
+.x-field__label {
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-medium, 500);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-field__required {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-danger, #dc2626);
+}
+
+.x-field__control {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-height: 84rpx;
+  padding: 0 24rpx;
+  border-radius: var(--radius-control, 20rpx);
+  background: var(--color-bg-card, #ffffff);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  box-shadow: var(--shadow-xs, 0 1rpx 4rpx rgba(29, 29, 31, 0.04));
+  box-sizing: border-box;
+  transition: border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.x-field__control.is-focused {
+  border-color: var(--color-primary, #2f5ce0);
+  box-shadow: 0 0 0 6rpx var(--color-ring, rgba(47, 92, 224, 0.18));
+}
+
+.x-field__control.is-error {
+  border-color: var(--color-danger, #dc2626);
+}
+
+.x-field__control.is-disabled {
+  background: var(--color-bg-subtle, #f2f1ee);
+  border-color: var(--color-border, rgba(29, 29, 31, 0.07));
+  box-shadow: none;
+}
+
+.x-field__affix {
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  flex-shrink: 0;
+}
+
+.x-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 80rpx;
+  font-size: var(--font-md, 28rpx);
+  color: var(--color-text, #1d1d1f);
+}
+
+.x-field__control.is-disabled .x-field__input {
+  color: var(--color-text-disabled, #aeaeb2);
+}
+
+.x-field__placeholder {
+  color: var(--color-text-tertiary, #86868b);
+  font-size: var(--font-md, 28rpx);
+}
+
+.x-field__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.x-field__action--active {
+  opacity: 0.6;
+}
+
+.x-field__clear-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-track, #ebeae6);
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.x-field__pwd-btn {
+  padding: 6rpx 12rpx;
+  border-radius: var(--radius-xs, 8rpx);
+  background: var(--color-bg-subtle, #f2f1ee);
+}
+
+.x-field__pwd-text {
+  font-size: var(--font-xs, 22rpx);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.x-field__msg {
+  margin-top: 10rpx;
+  font-size: var(--font-xs, 22rpx);
+  line-height: 1.45;
+}
+
+.x-field__msg--error {
+  color: var(--color-danger, #dc2626);
+}
+
+.x-field__msg--helper {
+  color: var(--color-text-tertiary, #86868b);
+}

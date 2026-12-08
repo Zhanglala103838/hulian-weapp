@@ -1,0 +1,91 @@
+/* table 纯样式表格 · 颜色/间距/圆角走 tokens，禁硬编码 */
+.x-table {
+  width: 100%;
+  color: var(--color-text-secondary);
+  font-size: var(--font-md);
+}
+
+.x-table__head,
+.x-table__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.x-table__row {
+  flex-wrap: wrap; /* 展开子表换行占满整行 */
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.x-table__head {
+  height: 60rpx;
+  margin-bottom: var(--space-sm);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.x-table__cell {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 var(--space-sm);
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.x-table__cell--flex {
+  flex: 1;
+}
+
+.x-table__body {
+  width: 100%;
+}
+
+.x-table__body--scroll {
+  /* max-height 由 bodyMaxHeight 内联注入 */
+}
+
+.x-table__toggle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+  font-size: 32rpx;
+}
+
+.x-table__action {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+}
+
+.x-table__empty {
+  padding: var(--space-lg) 0;
+  color: var(--color-text-disabled);
+  font-size: var(--font-md);
+  text-align: center;
+}
+
+/* 展开子表 */
+.x-table__child {
+  width: 100%;
+  margin: var(--space-xs) 0 var(--space-sm);
+  padding: var(--space-sm);
+  box-sizing: border-box;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.x-table__child-head,
+.x-table__child-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.x-table__child-head {
+  color: var(--color-text-disabled);
+}
