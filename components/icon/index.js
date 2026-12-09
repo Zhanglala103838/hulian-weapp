@@ -33,6 +33,9 @@ const ALIAS_MAP = {
   share: 'share-2',
   edit: 'pencil',
   delete: 'trash-2',
+  'delete-o': 'trash-2',
+  'link-o': 'link',
+  'records-o': 'file-text',
   setting: 'settings',
   'setting-o': 'settings',
   filter: 'funnel',
@@ -81,13 +84,39 @@ const ALIAS_MAP = {
   logo: 'sparkles',
   loading: 'loader-2',
   more: 'ellipsis',
+  'more-o': 'ellipsis',
+  passed: 'circle-check',
+  exchange: 'arrow-left-right',
+  photograph: 'camera',
+  replay: 'rotate-ccw',
+  'pause-circle': 'circle-pause',
+  'pause-circle-o': 'circle-pause',
+  'play-circle': 'circle-play',
+  'play-circle-o': 'circle-play',
+  'stop-circle': 'circle-stop',
+  'stop-circle-o': 'circle-stop',
+  volume: 'volume-2',
+  'volume-o': 'volume-2',
+  'balance-list-o': 'wallet',
+  'balance-pay': 'wallet',
+  'cash-back-record': 'wallet',
+  favorite: 'star',
+  down: 'chevron-down',
+  left: 'chevron-left',
+  'good-job': 'thumbs-up',
+  'good-job-o': 'thumbs-up',
+  scan: 'qr-code',
+  'qr-invalid': 'qr-code',
+  'award-o': 'award',
+  certificate: 'shield-check',
+  'underway-o': 'clock',
 }
 
 const URL_CACHE = Object.create(null)
 
 function isImageUrl(val) {
   if (!val || typeof val !== 'string') return false
-  return /^(https?:\/\/|\/|data:image\/)/.test(val)
+  return /^(https?:\/\/|wxfile:\/\/|\/|data:image\/)/.test(val)
 }
 
 function normalizeSize(val) {
@@ -99,6 +128,7 @@ function normalizeSize(val) {
 function resolveIconName(name) {
   if (!name || typeof name !== 'string') return ''
   const key = name.trim()
+  if (!key || key === 'none') return ''
   if (ICONS[key]) return key
   if (ALIAS_MAP[key] && ICONS[ALIAS_MAP[key]]) return ALIAS_MAP[key]
   // 兼容带/不带 -o 后缀的线性/填充双态图标名（如 wap-home <-> wap-home-o、bell-o <-> bell）
@@ -141,9 +171,13 @@ function resolveStrokeColor(color) {
   return trimmed
 }
 
+function escapeSvgAttr(val) {
+  return String(val == null ? '' : val).replace(/[&"<>\r\n]/g, '')
+}
+
 function buildSvgDataUri(iconName, color, strokeWidth) {
-  const sw = strokeWidth || 2
-  const stroke = resolveStrokeColor(color)
+  const sw = Number(strokeWidth) > 0 ? Number(strokeWidth) : 2
+  const stroke = escapeSvgAttr(resolveStrokeColor(color)) || '#1d1d1f'
   const cacheKey = `${iconName}:${stroke}:${sw}`
   if (URL_CACHE[cacheKey]) return URL_CACHE[cacheKey]
   const rawInner = ICONS[iconName]
@@ -168,6 +202,7 @@ Component({
     },
     size: {
       type: String,
+      optionalTypes: [Number],
       value: '36rpx',
     },
     color: {
@@ -188,7 +223,19 @@ Component({
     },
     badge: {
       type: String,
+      optionalTypes: [Number],
       value: '',
+    },
+    // 兼容历史 ui-icon / Vant info 角标字段别名
+    info: {
+      type: String,
+      optionalTypes: [Number],
+      value: '',
+    },
+    // 强制使用 CSS mask-image + currentColor 渲染（WebView 下未显式传字面量色值时自动开启以继承父级 color 与运行时动态主题变量）
+    useMask: {
+      type: Boolean,
+      value: false,
     },
     customStyle: {
       type: String,
@@ -201,38 +248,78 @@ Component({
     maskUrl: '',
     fallbackText: '',
     sizeStr: '36rpx',
+    badgeText: '',
   },
   observers: {
-    'name, size, color, strokeWidth': function (name, size, color, strokeWidth) {
-      this._syncIcon(name, size, color, strokeWidth)
+    'name, size, color, strokeWidth, useMask, badge, info': function (name, size, color, strokeWidth, useMask, badge, info) {
+      this._syncIcon(name, size, color, strokeWidth, useMask, badge, info)
     },
   },
   lifetimes: {
     attached() {
-      this._syncIcon(this.properties.name, this.properties.size, this.properties.color, this.properties.strokeWidth)
+      const p = this.properties
+      this._syncIcon(p.name, p.size, p.color, p.strokeWidth, p.useMask, p.badge, p.info)
     },
   },
   methods: {
-    _syncIcon(name, size, color, strokeWidth) {
+    _shouldUseCssMask(color, useMask) {
+      if (useMask) return true
+      const trimmed = typeof color === 'string' ? color.trim() : ''
+      if (trimmed === 'currentColor' || trimmed === 'inherit') return true
+      if (this.renderer === 'webview') {
+        // WebView 下无显式颜色或传裸 var(--token) 时走 CSS mask-image + currentColor，确保按钮反白/动态主题色实时继承
+        if (!trimmed || /^var\(\s*--[a-zA-Z0-9-]+\s*\)$/.test(trimmed)) return true
+      }
+      return false
+    },
+    _syncIcon(name, size, color, strokeWidth, useMask, badge, info) {
       const sizeStr = normalizeSize(size)
-      if (isImageUrl(name)) {
+      const rawBadge = badge !== '' && badge !== null && badge !== undefined ? badge : info
+      const badgeText = rawBadge !== '' && rawBadge !== null && rawBadge !== undefined ? String(rawBadge) : ''
+      const cleanName = typeof name === 'string' ? name.trim() : ''
+      if (!cleanName || cleanName === 'none') {
         this.setData({
-          isImage: true,
-          imageUrl: name,
+          isImage: false,
+          imageUrl: '',
           maskUrl: '',
           fallbackText: '',
           sizeStr,
+          badgeText,
         })
         return
       }
-      const resolved = resolveIconName(name)
+      if (isImageUrl(cleanName)) {
+        this.setData({
+          isImage: true,
+          imageUrl: cleanName,
+          maskUrl: '',
+          fallbackText: '',
+          sizeStr,
+          badgeText,
+        })
+        return
+      }
+      const resolved = resolveIconName(cleanName)
       if (resolved) {
+        if (this._shouldUseCssMask(color, useMask)) {
+          const uri = buildSvgDataUri(resolved, '#000000', strokeWidth)
+          this.setData({
+            isImage: false,
+            imageUrl: '',
+            maskUrl: `url("${uri}")`,
+            fallbackText: '',
+            sizeStr,
+            badgeText,
+          })
+          return
+        }
         this.setData({
           isImage: true,
           imageUrl: buildSvgDataUri(resolved, color, strokeWidth),
           maskUrl: '',
           fallbackText: '',
           sizeStr,
+          badgeText,
         })
         return
       }
@@ -240,8 +327,9 @@ Component({
         isImage: false,
         imageUrl: '',
         maskUrl: '',
-        fallbackText: name || '',
+        fallbackText: cleanName,
         sizeStr,
+        badgeText,
       })
     },
     onTap() {

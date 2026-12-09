@@ -82,6 +82,8 @@ page {
   /* ===== 03 · 预设层 Preset（排版 / 间距 / 圆角 / 阴影 / 动效） ===== */
   /* 排版：字体栈 + 8 档字号 + 4 档字重 */
   --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-display: var(--font-sans);
+  --font-number: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --font-2xs: 20rpx;

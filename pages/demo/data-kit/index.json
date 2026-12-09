@@ -22,6 +22,7 @@
     "x-bento-grid": "/components/bento-grid/index",
     "x-tree-view": "/components/tree-view/index",
     "x-watermark": "/components/watermark/index",
-    "x-credit-card": "/components/credit-card/index"
+    "x-credit-card": "/components/credit-card/index",
+    "x-radar-chart": "/components/radar-chart/index"
   }
 }

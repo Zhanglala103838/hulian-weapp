@@ -177,9 +177,9 @@
   <div class="wrap">
   <span class="eyebrow">微信小程序 · 原生优先组件库与工程基座</span>
     <h1><span class="mono">hulian-weapp</span><br>开箱即用的小程序组件生态与开发底座</h1>
-    <p class="lede">内置登录流程骨架、双后端请求层、mobx 全局状态、184 个原生组件（分 15 类）、6 组高频业务区块、6 套开箱页面模板、25 个工具与 6 个行为——全部零业务耦合、内置微信实战踩坑修复、配齐类型声明与按需取用 CLI，支持新项目整仓起步或老项目按需拷入。</p>
+    <p class="lede">内置登录流程骨架、双后端请求层、mobx 全局状态、192 个原生组件（分 15 类）、6 组高频业务区块、6 套开箱页面模板、29 个工具与 6 个行为——全部零业务耦合、内置微信实战踩坑修复、配齐类型声明与按需取用 CLI，支持新项目整仓起步或老项目按需拷入。</p>
     <div class="stats">
-      <div class="stat"><b>184</b><span>内置组件</span></div>
+      <div class="stat"><b>192</b><span>内置组件</span></div>
       <div class="stat"><b>15</b><span>组件类目</span></div>
       <div class="stat"><b>6</b><span>页面模板</span></div>
       <div class="stat"><b>30<span style="font-size:14px">min</span></b><span>新项目上手</span></div>
@@ -197,7 +197,7 @@
       <div class="step"><b>改后端域名</b><p><code>config/index.js</code> 三环境地址；单后端删 subHttp 即可</p></div>
       <div class="step"><b>装依赖</b><p><code>npm install</code>，勿删 package-lock.json</p></div>
       <div class="step"><b>构建 npm</b><p>微信开发者工具 → 工具 → 构建 npm → 编译</p></div>
-      <div class="step"><b>走查 demo / 按需取用</b><p>demo 索引页覆盖 15 大类目 184 个组件与四层工作台；老项目可用 <code>npm run add</code> 按需拷入</p></div>
+      <div class="step"><b>走查 demo / 按需取用</b><p>demo 索引页覆盖 15 大类目 192 个组件与四层工作台；老项目可用 <code>npm run add</code> 按需拷入</p></div>
     </div>
     <pre class="shell"><span class="c"># 本地三检：防污染守卫 / 静态检查 / 纯函数单测</span>
 npm run check   <span class="c"># pages/ 与 api/modules/ 白名单守卫</span>
@@ -531,7 +531,7 @@ npm test        <span class="c"># node:test（utils 纯函数）</span></pre>
     <p class="sub">无 UI 的横切能力：全部零/极少依赖、注入式解耦，可单测。业务接口/身份/埋点一律由调用方注入。</p>
 
     <div class="cat">
-      <div class="cat-head"><h3>utils</h3><span class="count">25</span><span class="hint">纯函数 · 网络 · 缓存 · 校时 · 导航 · 媒体 · 链路</span></div>
+      <div class="cat-head"><h3>utils</h3><span class="count">29</span><span class="hint">纯函数 · 网络 · 缓存 · 校时 · 导航 · 字体 · 媒体 · 链路</span></div>
       <div class="cards">
         <div class="card"><div class="card-top"><span class="name">util.js</span><span class="src">内置</span></div><p>8 个纯函数：formatTime(斜杠分隔)/padZero/uuid/isPhone/trimInvisible/debounce/throttle/rpx2px，带 node:test 单测。</p></div>
         <div class="card"><div class="card-top"><span class="name">http.js / normalize.js</span><span class="src">内置</span></div><p>零依赖 createHttp 工厂（注入 token/401 兜底）+ 多后端响应归一（{err:0}/{code:200}/{code:1}）。</p></div>
@@ -548,6 +548,7 @@ npm test        <span class="c"># node:test（utils 纯函数）</span></pre>
         <div class="card"><div class="card-top"><span class="name">fileViewer.js</span><span class="src">内置</span></div><p>文件查看：URL 剥参辨型 → 图片 previewImage / 文档 downloadFile + openDocument（显式 fileType 规避带参 URL 识别失败）。</p></div>
         <div class="card"><div class="card-top"><span class="name">tracing.js</span><span class="src">内置</span></div><p>TraceId 生成器：32 位 hex + W3C traceparent，请求打 X-Trace-Id 做全栈链路关联（一个用户动作一个 traceId）。</p></div>
         <div class="card"><div class="card-top"><span class="name">chatWebSocket.js</span><span class="src">内置</span></div><p>WebSocket 连接管理器：心跳 + 指数重连 + 快断熔断 + 离线队列 + on/off 事件总线，业务消息方法调用方注入。</p></div>
+        <div class="card"><div class="card-top"><span class="name">fontLoader.js / url.js</span><span class="src">内置</span></div><p>运行时自托管字体加载器（wx.loadFontFace 批量加载 + 静默回退）与协议相对/根相对媒体资源 URL 归一工具。</p></div>
       </div>
     </div>
 
@@ -603,11 +604,11 @@ npm test        <span class="c"># node:test（utils 纯函数）</span></pre>
     <div class="lineage">
 <pre><span class="em">Themes &amp; Tokens</span>   styles/tokens.wxss · themes.wxss       10 维度语义令牌 · 4 套皮肤 × 亮暗双模式
        ↓
-<span class="em">Components</span>        components/* (184 个原生组件 · 15 类)   零第三方 UI 依赖 · 全量 .d.ts 类型声明
+<span class="em">Components</span>        components/* (192 个原生组件 · 15 类)   零第三方 UI 依赖 · 全量 .d.ts 类型声明
        ↓
 <span class="em">Blocks &amp; Pages</span>    6 组高频业务区块 · 6 套整页模板         hulian-weapp add 按需递归解析依赖闭包
        ↓
-<span class="em">Core Runtime</span>      api · store · 25 utils · 6 behaviors   双后端请求层 · 单飞登录 · 五道自动化门禁</pre>
+<span class="em">Core Runtime</span>      api · store · 29 utils · 6 behaviors   双后端请求层 · 单飞登录 · 五道自动化门禁</pre>
     </div>
   </div>
 </section>

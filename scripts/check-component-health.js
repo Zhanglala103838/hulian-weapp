@@ -57,11 +57,28 @@ function collectDemoRegisteredComponents(root) {
   return registered
 }
 
+function isPortalDisabledForTag(wxml, tagName) {
+  if (!wxml || !tagName) return false
+  const escaped = tagName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp(`<${escaped}\\b([^>]*)>`, 'g')
+  let found = false
+  let m
+  while ((m = re.exec(wxml))) {
+    found = true
+    const attrs = m[1] || ''
+    if (!/\buse-portal\s*=\s*"\{\{\s*false\s*\}\}"/.test(attrs)) {
+      return false
+    }
+  }
+  return found
+}
+
 function checkComponentSource({ name, wxml = '', wxss = '', transitiveRootPortal = false }) {
   const violations = []
   if (VENDOR_COMPONENTS.has(name)) return violations
 
-  const hasRootPortal = Boolean(transitiveRootPortal) || /<root-portal\b/.test(wxml)
+  const directRootPortal = /<root-portal\b/.test(wxml) && !/<root-portal\b[^>]*enable="\{\{\s*false\s*\}\}"/.test(wxml)
+  const hasRootPortal = Boolean(transitiveRootPortal) || directRootPortal
   const hasButton = /<button\b/.test(wxml)
 
   // 1. 检查 WXML 中 <slot> fallback 节点
@@ -148,15 +165,19 @@ function buildTransitivePortalSet(root, names) {
     const wxmlPath = path.join(dir, 'index.wxml')
     const jsonPath = path.join(dir, 'index.json')
     const wxml = fs.existsSync(wxmlPath) ? fs.readFileSync(wxmlPath, 'utf8') : ''
-    if (/<root-portal\b/.test(wxml)) directPortal.add(name)
+    if (/<root-portal\b/.test(wxml) && !/<root-portal\b[^>]*enable="\{\{\s*false\s*\}\}"/.test(wxml)) {
+      directPortal.add(name)
+    }
 
     const deps = []
     if (fs.existsSync(jsonPath)) {
       try {
         const json = JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
-        for (const target of Object.values(json.usingComponents || {})) {
+        for (const [tag, target] of Object.entries(json.usingComponents || {})) {
           const m = String(target).match(/\/components\/([^/]+)\//)
-          if (m) deps.push(m[1])
+          if (m && !isPortalDisabledForTag(wxml, tag)) {
+            deps.push(m[1])
+          }
         }
       } catch (e) {}
     }
@@ -180,9 +201,96 @@ function buildTransitivePortalSet(root, names) {
   return portalSet
 }
 
+function listPageDirs(root) {
+  const pageRoot = path.join(root, 'pages')
+  if (!fs.existsSync(pageRoot)) return []
+  return fs
+    .readdirSync(pageRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+    .map((d) => d.name)
+    .sort()
+}
+
+// 扫描页面 WXML 中的 <root-portal> 与 <x-bottom-bar> 子树 class 集合，并在对应页面 WXSS 中拦截裸 var(--xxx)（无字面量 fallback）
+function scanPagePortalBareVars(root, options = {}) {
+  const pageNames = options.pages || listPageDirs(root)
+  const violations = []
+  const MODIFIER_EXCLUDE = new Set(['flare', 'ghost', 'outline', 'neutral', 'cancel', 'active', 'disabled', 'selected', 'on', 'off'])
+
+  for (const pageName of pageNames) {
+    const dir = path.join(root, 'pages', pageName)
+    const wxmlPath = path.join(dir, 'index.wxml')
+    const wxssPath = path.join(dir, 'index.wxss')
+    if (!fs.existsSync(wxmlPath) || !fs.existsSync(wxssPath)) continue
+    const wxml = fs.readFileSync(wxmlPath, 'utf8')
+    if (!/<(?:root-portal|x-bottom-bar)\b/.test(wxml)) continue
+
+    const portalBlocks = [
+      ...wxml.matchAll(/<root-portal((?:[^>/]|\/(?!>))*)>([\s\S]*?)<\/root-portal>/g),
+      ...wxml.matchAll(/<x-bottom-bar((?:[^>/]|\/(?!>))*)>([\s\S]*?)<\/x-bottom-bar>/g),
+    ]
+      .filter((m) => {
+        const attrs = m[1] || ''
+        return !/\b(?:enable|use-portal)\s*=\s*"\{\{\s*false\s*\}\}"/.test(attrs)
+      })
+      .map((m) => m[2])
+      .join('\n')
+    const portalClasses = new Set()
+    for (const m of portalBlocks.matchAll(/class="([^"]+)"/g)) {
+      const cleaned = m[1].replace(/\{\{[^}]*\}\}/g, ' ')
+      for (const tok of cleaned.split(/\s+/)) {
+        if (tok && /^[a-zA-Z0-9_-]+$/.test(tok) && !MODIFIER_EXCLUDE.has(tok)) {
+          portalClasses.add(`.${tok}`)
+        }
+      }
+    }
+    if (portalClasses.size === 0) continue
+
+    const wxss = fs.readFileSync(wxssPath, 'utf8')
+    const stripped = wxss.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
+    const wxssLines = wxss.split(/\r?\n/)
+    const ruleRe = /([^{}]+)\{([^{}]*)\}/g
+    let rm
+    while ((rm = ruleRe.exec(stripped)) !== null) {
+      const selectorText = rm[1]
+      const bodyText = rm[2]
+      const selectorList = selectorText.split(',').map((s) => s.trim())
+      const touchesPortal = selectorList.some((sel) =>
+        [...portalClasses].some((cls) => {
+          const idx = sel.indexOf(cls)
+          if (idx === -1) return false
+          const after = sel[idx + cls.length]
+          return !after || !/[a-zA-Z0-9_-]/.test(after)
+        })
+      )
+      if (!touchesPortal) continue
+
+      const bodyStartOffset = rm.index + rm[0].indexOf('{') + 1
+      RE_BARE_VAR.lastIndex = 0
+      let vm
+      while ((vm = RE_BARE_VAR.exec(bodyText)) !== null) {
+        const absIndex = bodyStartOffset + vm.index
+        const lineNo = stripped.slice(0, absIndex).split('\n').length
+        const rawLine = wxssLines[lineNo - 1] || ''
+        if (rawLine.includes('allow-ui')) continue
+        violations.push({
+          page: pageName,
+          file: `pages/${pageName}/index.wxss`,
+          line: lineNo,
+          kind: 'page-root-portal-bare-var',
+          snippet: rawLine.trim(),
+        })
+      }
+      RE_BARE_VAR.lastIndex = 0
+    }
+  }
+  return violations
+}
+
 function scanComponentHealth(root, options = {}) {
   const names = options.components || listComponentDirs(root)
   const registered = options.skipDemoCheck ? null : collectDemoRegisteredComponents(root)
+  const demoExemptPrefixes = options.demoExemptPrefixes || []
   const portalSet = buildTransitivePortalSet(root, names)
   const all = []
 
@@ -202,7 +310,8 @@ function scanComponentHealth(root, options = {}) {
       })
     )
 
-    if (registered && !DEMO_EXEMPT.has(name) && !registered.has(name)) {
+    const isPrefixExempt = demoExemptPrefixes.some((p) => name.startsWith(p))
+    if (registered && !DEMO_EXEMPT.has(name) && !isPrefixExempt && !registered.has(name)) {
       all.push({
         component: name,
         file: `components/${name}`,
@@ -212,14 +321,20 @@ function scanComponentHealth(root, options = {}) {
       })
     }
   }
+
+  if (options.scanPages !== false) {
+    all.push(...scanPagePortalBareVars(root, options))
+  }
   return all
 }
 
 if (require.main === module) {
   const root = path.resolve(__dirname, '..')
-  const violations = scanComponentHealth(root)
+  const argv = process.argv.slice(2)
+  const skipDemoCheck = argv.includes('--skip-demo')
+  const violations = scanComponentHealth(root, { skipDemoCheck })
   if (violations.length) {
-    console.error(`[check-component-health] 发现 ${violations.length} 处组件视觉/结构隐患：`)
+    console.error(`[check-component-health] 发现 ${violations.length} 处组件/页面视觉与结构隐患：`)
     for (const v of violations) {
       console.error(`  ${v.file}:${v.line} [${v.kind}] ${v.snippet}`)
     }
@@ -228,4 +343,4 @@ if (require.main === module) {
   console.log('[check-component-health] PASS (0 violations)')
 }
 
-module.exports = { checkComponentSource, scanComponentHealth, listComponentDirs }
+module.exports = { checkComponentSource, scanComponentHealth, scanPagePortalBareVars, listComponentDirs, isPortalDisabledForTag }

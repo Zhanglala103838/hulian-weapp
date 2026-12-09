@@ -10,7 +10,7 @@
 | 源库（Hulian UI）组件总数 | 413（10 大分类，含 41 个 WebGL Shader 组件） |
 | 本次新沉淀「小程序优先」原生组件 | **120**（覆盖 8 个独立可交互 Demo 页） |
 | 仓库原有去业务化组件 | 56 |
-| **仓库当前组件总数** | **184**（详见 `docs/registry.json`） |
+| **仓库当前组件总数** | **189**（详见 `docs/registry.json`） |
 | 门禁状态 | `check` / `check:ui` / `check:pitfalls` / `lint` / `test` 全绿；120 个新组件 `check:skyline` 0 违例 |
 
 ## 小程序优先（MiniProgram-First）核心设计准则

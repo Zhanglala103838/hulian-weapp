@@ -89,6 +89,27 @@
     </view>
   </view>
 
+  <!-- 6. bottom-bar -->
+  <view wx:if="{{!focusComp || focusComp === 'bottom-bar'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">bottom-bar</view>
+      <view class="demo-card-desc">Skyline 安全吸底插槽栏，root-portal 字面色值与底部避让占位</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">吸底容器预览</view>
+        <view class="v-box">
+          <x-button text="{{showPortalBar ? '隐藏' : '显示'}}吸底插槽栏" size="sm" round="{{true}}" bind:click="togglePortalBar" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <x-bottom-bar show="{{showPortalBar}}" spacer="{{true}}" bgColor="#ffffff" borderColor="#e7e5e0">
+    <x-button text="关闭底栏" variant="outline" size="sm" bind:click="togglePortalBar" />
+    <x-button text="立即提交" size="sm" round="{{true}}" bind:click="togglePortalBar" />
+  </x-bottom-bar>
+
   <!-- 浮层实例区 -->
   <x-fixed-bottom-btn
     wx:if="{{showBottomBar}}"

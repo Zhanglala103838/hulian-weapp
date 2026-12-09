@@ -1,0 +1,1 @@
+<view class="caravan-photo"><text>caravan-icon 是无关标识，不该被 van- 词界误报</text></view>

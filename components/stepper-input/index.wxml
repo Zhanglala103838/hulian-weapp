@@ -10,9 +10,10 @@
 
   <input
     class="x-step__input"
-    type="digit"
+    type="{{integer ? 'number' : 'digit'}}"
     value="{{innerValue}}"
     disabled="{{disabled}}"
+    bindinput="onInput"
     bindblur="onBlur"
   />
 

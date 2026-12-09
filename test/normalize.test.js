@@ -1,7 +1,7 @@
 // test/normalize.test.js — 响应归一单测
 const { test } = require('node:test')
 const assert = require('node:assert')
-const { handleRes } = require('../api/normalize.js')
+const { handleRes, safeCall, isNeedLogin } = require('../api/normalize.js')
 
 test('主后端 err===0 判成功，取 data/msg', () => {
   const r = handleRes({ err: 0, data: { id: 1 }, msg: 'ok' })
@@ -43,4 +43,20 @@ test('空/非对象响应判失败', () => {
 test('可配置成功码', () => {
   const r = handleRes({ status: 'OK' }, { errField: 'status', errOkValues: ['OK'] })
   assert.strictEqual(r.ok, true)
+})
+
+test('业务信封未登录码（code===303 / data.type===need login）识别且 safeCall 不误弹网络异常 toast', async () => {
+  const r = handleRes({ code: 303, msg: '请先登录', data: { type: 'need login' } })
+  assert.strictEqual(r.ok, false)
+  assert.strictEqual(r.needLogin, true)
+  assert.strictEqual(isNeedLogin({ code: 303 }), true)
+  assert.strictEqual(isNeedLogin({ code: 1, data: { type: 'need login' } }), true)
+
+  const toasts = []
+  const rejected = await safeCall(Promise.reject({ code: 303, msg: '请先登录' }), {
+    onToast: (t) => toasts.push(t),
+  })
+  assert.strictEqual(rejected.ok, false)
+  assert.strictEqual(rejected.needLogin, true)
+  assert.strictEqual(toasts.length, 0)
 })

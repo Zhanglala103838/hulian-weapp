@@ -156,6 +156,23 @@
   font-weight: var(--font-semibold, 600);
 }
 
+.x-cas__option.is-opt-disabled {
+  color: var(--color-text-disabled, #aeaeb2);
+}
+
+.x-cas__opt-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.x-cas__opt-reason {
+  display: block;
+  margin-top: 4rpx;
+  font-size: var(--font-xs, 22rpx);
+  font-weight: var(--font-normal, 400);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
 .x-cas__opt-mark {
   font-size: var(--font-md, 28rpx);
   color: var(--color-primary, #2f5ce0);

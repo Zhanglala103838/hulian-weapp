@@ -1,0 +1,189 @@
+/* components/select-popup/index.wxss — 底部选择弹层（全令牌带 fallback 兼容 root-portal 隔离） */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-card, #ffffff);
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md, 24rpx);
+  padding: var(--space-md, 24rpx) var(--space-lg, 32rpx) var(--space-sm, 16rpx);
+}
+
+.heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  color: var(--color-text, #1d1d1f);
+  font-size: var(--font-section-title, var(--font-lg, 32rpx));
+  font-weight: var(--weight-semibold, var(--font-semibold, 600));
+  word-break: break-word;
+}
+
+.description {
+  margin-top: var(--space-xs, 8rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: var(--font-sm, 24rpx);
+  line-height: var(--line-body, 1.65);
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--touch-min, 88rpx);
+  height: var(--touch-min, 88rpx);
+  border-radius: var(--radius-full, 9999rpx);
+  background: var(--color-profile-bg, var(--color-bg-subtle, #f2f1ee));
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.options {
+  flex-shrink: 1;
+  min-height: 0;
+  height: 768rpx;
+  max-height: 65vh;
+  box-sizing: border-box;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md, 24rpx);
+  min-height: var(--touch-min, 88rpx);
+  padding: var(--space-sm, 16rpx) var(--space-lg, 32rpx);
+  box-sizing: border-box;
+  color: var(--color-text, #1d1d1f);
+  font-size: var(--font-md, 28rpx);
+  line-height: var(--line-body, 1.65);
+}
+
+.option-body {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.selected {
+  color: var(--color-primary, #2f5ce0);
+  font-weight: var(--weight-semibold, var(--font-semibold, 600));
+}
+
+.disabled {
+  color: var(--color-text-disabled, #aeaeb2);
+}
+
+.pressed {
+  opacity: 0.8;
+}
+
+.note,
+.empty {
+  padding: var(--space-sm, 16rpx) var(--space-lg, 32rpx) var(--space-md, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+  font-size: var(--font-sm, 24rpx);
+  line-height: var(--line-body, 1.65);
+}
+
+.note {
+  flex-shrink: 0;
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.08));
+}
+
+.searchable {
+  height: 80vh;
+}
+
+.searchable .options {
+  flex: 1;
+  height: 0;
+  max-height: none;
+}
+
+.search {
+  display: block;
+  flex-shrink: 0;
+  margin: 0 var(--space-lg, 32rpx);
+}
+
+.count {
+  flex-shrink: 0;
+  padding: var(--space-sm, 16rpx) var(--space-lg, 32rpx);
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.reset {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs, 8rpx);
+  min-height: var(--touch-min, 88rpx);
+  color: var(--color-primary, #2f5ce0);
+}
+
+.footer {
+  flex-shrink: 0;
+  padding: var(--space-sm, 16rpx) var(--space-lg, 32rpx);
+  border-top: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.08));
+}
+
+.confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs, 8rpx);
+  min-height: var(--touch-min, 88rpx);
+  padding: var(--space-xs, 8rpx) var(--space-sm, 16rpx);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg, 24rpx);
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-inverse, var(--color-primary-foreground, #ffffff));
+  font-size: var(--font-md, 28rpx);
+  line-height: var(--line-body, 1.65);
+}
+
+.confirm-disabled {
+  background: var(--color-bg-subtle, var(--color-bg, #f2f1ee));
+  color: var(--color-text-disabled, #aeaeb2);
+}
+
+.check-box {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  margin: 2rpx;
+  border: 2rpx solid var(--color-border-strong, var(--color-border, rgba(29, 29, 31, 0.16)));
+  border-radius: var(--radius-sm, 8rpx);
+  box-sizing: border-box;
+}
+
+.option-stagger {
+  opacity: 0;
+  animation: select-option-in 240ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes select-option-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12rpx, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-stagger {
+    opacity: 1;
+    animation: none;
+  }
+}

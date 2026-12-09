@@ -1,4 +1,4 @@
-/* components/empty-state/index.wxss — 安静克制的空态占位 */
+/* components/empty-state/index.wxss — 安静克制的空态占位（支持自定义品牌插画与紧凑态） */
 .es {
   display: flex;
   flex-direction: column;
@@ -7,12 +7,33 @@
   padding: 96rpx 48rpx 80rpx;
 }
 
+.es-compact {
+  padding: var(--space-xl, 48rpx) var(--space-md, 24rpx);
+}
+
+.es-img {
+  width: 240rpx;
+  height: 264rpx;
+  margin-bottom: var(--space-xl, 48rpx);
+}
+
+.es-compact .es-img {
+  width: 200rpx;
+  height: 220rpx;
+  margin-bottom: var(--space-md, 24rpx);
+}
+
 .es-illus {
   width: 168rpx;
   height: 168rpx;
   position: relative;
   margin-bottom: 36rpx;
 }
+
+.es-compact .es-illus {
+  margin-bottom: 24rpx;
+}
+
 .es-circle {
   position: absolute;
   border-radius: var(--radius-full, 9999rpx);
@@ -41,29 +62,32 @@
 }
 
 .es-title {
-  font-size: 30rpx;
+  font-size: var(--font-lg, 30rpx);
   color: var(--color-text, #1d1d1f);
-  font-weight: 600;
+  font-weight: var(--font-semibold, 600);
   text-align: center;
 }
 .es-subtitle {
-  margin-top: 12rpx;
-  font-size: 24rpx;
+  margin-top: var(--space-sm, 12rpx);
+  font-size: var(--font-sm, 24rpx);
   color: var(--color-text-secondary, #6e6e73);
   line-height: 1.6;
   text-align: center;
 }
 
 .es-action {
-  margin-top: 36rpx;
+  margin-top: var(--space-xl, 36rpx);
   min-width: 220rpx;
-  height: 76rpx;
-  line-height: 76rpx;
+  min-height: var(--es-action-height, 76rpx);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm, 16rpx);
   padding: 0 40rpx;
-  border-radius: var(--radius-full, 9999rpx);
-  background: var(--color-text, #1d1d1f);
-  color: var(--color-text-inverse, #ffffff);
-  font-size: 26rpx;
+  border-radius: var(--es-action-radius, var(--radius-full, 9999rpx));
+  background: var(--es-action-bg, var(--color-text, #1d1d1f));
+  color: var(--es-action-text, var(--color-text-inverse, #ffffff));
+  font-size: var(--font-md, 26rpx);
   font-weight: 600;
   text-align: center;
   transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;

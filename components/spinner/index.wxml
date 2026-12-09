@@ -1,6 +1,10 @@
-<view class="sp-wrap {{overlay ? 'sp-overlay' : ''}}">
-  <view class="sp-inner sp-size-{{size}}">
-    <view wx:if="{{type === 'ring'}}" class="sp-ring"></view>
+<view class="sp-wrap {{overlay ? 'sp-overlay' : ''}}" style="{{color ? 'color: ' + color + '; --sp-color: ' + color + ';' : ''}}">
+  <view class="sp-inner {{vertical ? '' : 'sp-horizontal'}} sp-size-{{presetSize}}">
+    <view
+      wx:if="{{type === 'ring'}}"
+      class="sp-ring {{color ? 'sp-ring--tinted' : ''}}"
+      style="{{customDim ? 'width: ' + customDim + '; height: ' + customDim + '; border-width: 3rpx;' : ''}}"
+    ></view>
     <view wx:elif="{{type === 'dots'}}" class="sp-dots">
       <view class="sp-dot sp-dot-1"></view>
       <view class="sp-dot sp-dot-2"></view>
@@ -12,5 +16,6 @@
       <view class="sp-bar sp-bar-3"></view>
     </view>
     <text wx:if="{{text}}" class="sp-text">{{text}}</text>
+    <slot />
   </view>
 </view>

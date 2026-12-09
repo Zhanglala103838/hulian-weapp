@@ -16,6 +16,8 @@ Page({
       { key: 'buy', text: '立即购买', tone: 'primary' },
     ],
     navCompact: false,
+    cdEnd: 0,
+    calMarked: [],
     mediaCardCover: 'https://img.yzcdn.cn/vant/apple-1.jpg',
     mediaBannerList: [
       { type: 'image', url: 'https://img.yzcdn.cn/vant/apple-1.jpg' },

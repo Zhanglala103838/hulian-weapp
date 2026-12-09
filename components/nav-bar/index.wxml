@@ -1,34 +1,35 @@
 <!-- components/nav-bar/index.wxml -->
 <view
-  class="nb-bar {{fixed ? 'nb-bar--fixed' : ''}} {{colorMode === 'dark' ? 'nb-bar--dark' : ''}} {{(isScrolled || compact) ? 'nb-bar--compact' : ''}} {{receded ? 'nb-bar--receded' : ''}}"
-  style="height: {{headHeight}}px; {{bgColor && !isScrolled && !compact ? 'background: ' + bgColor + ';' : ''}}"
+  class="nb-bar custom-class {{fixed ? 'nb-bar--fixed' : ''}} {{colorMode === 'dark' ? 'nb-bar--dark' : ''}} {{(isScrolled || compact) ? 'nb-bar--compact' : ''}} {{receded ? 'nb-bar--receded' : ''}}"
+  style="height: {{headHeight}}px; {{bgColor && !isScrolled && !compact ? 'background: ' + bgColor + ';' : ''}}{{borderColor ? 'border-bottom: 2rpx solid ' + borderColor + ';' : ''}}"
 >
   <view class="nb-row" style="margin-top: {{menuTop}}px; height: {{menuHeight}}px;">
-    <!-- 左侧操作区（与右侧微信胶囊等宽对称，保证标题严格居中） -->
-    <view class="nb-left" style="width: {{capsuleSideWidth}}px;">
+    <!-- 左侧操作区（align=center 时与右侧胶囊等宽对称；align=left 时自适应收缩） -->
+    <view class="nb-left" style="{{align === 'left' ? '' : 'width: ' + capsuleSideWidth + 'px;'}}">
       <view wx:if="{{showBack && showHome}}" class="nb-capsule {{(colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? 'nb-capsule--dark' : ''}}">
         <view class="nb-capsule-btn" bindtap="goBack">
-          <x-icon name="arrow-left" size="34rpx" color="{{(colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : '#1d1d1f'}}" />
+          <x-icon name="{{backIcon}}" size="34rpx" color="{{frontColor || ((colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : 'var(--color-text, #1d1d1f)')}}" />
         </view>
         <view class="nb-capsule-divider"></view>
         <view class="nb-capsule-btn" bindtap="goHome">
-          <x-icon name="wap-home-o" size="34rpx" color="{{(colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : '#1d1d1f'}}" />
+          <x-icon name="wap-home-o" size="34rpx" color="{{frontColor || ((colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : 'var(--color-text, #1d1d1f)')}}" />
         </view>
       </view>
       <view wx:elif="{{showBack}}" class="nb-icon-btn" bindtap="goBack">
-        <x-icon name="arrow-left" size="38rpx" color="{{(colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : '#1d1d1f'}}" />
+        <x-icon name="{{backIcon}}" size="38rpx" color="{{frontColor || ((colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : 'var(--color-text, #1d1d1f)')}}" />
       </view>
       <slot name="left"></slot>
     </view>
 
-    <!-- 居中标题（滚动吸顶时从 scale 1.06 平滑微缩至 1，点击回顶） -->
+    <!-- 标题区（支持单行居中标题 & 双行左对齐眉题+主标题） -->
     <view
-      class="nb-title {{(isScrolled || compact) ? 'is-compact' : ''}}"
-      style="color: {{(colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : '#1d1d1f'}};"
+      class="nb-title {{align === 'left' ? 'nb-title--left' : ''}} {{(isScrolled || compact) ? 'is-compact' : ''}}"
+      style="color: {{frontColor || ((colorMode === 'dark' || (!isScrolled && !compact && mode === 'dark')) ? '#f5f5f7' : 'var(--color-text, #1d1d1f)')}};"
       bindtap="onTitleTap"
     >
       <slot name="title"></slot>
-      <text wx:if="{{title}}">{{title}}</text>
+      <text wx:if="{{eyebrow}}" class="nb-eyebrow eyebrow-class">{{eyebrow}}</text>
+      <text wx:if="{{title}}" class="nb-title-text title-class">{{title}}</text>
     </view>
 
     <!-- 右侧避让微信胶囊占位 -->

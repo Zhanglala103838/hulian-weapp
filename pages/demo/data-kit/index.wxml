@@ -556,6 +556,22 @@
       </view>
     </view>
   </view>
+
+  <!-- 21. radar-chart -->
+  <view wx:if="{{!focusComp || focusComp === 'radar-chart'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">radar-chart</view>
+      <view class="demo-card-desc">零 Canvas 矢量多维雷达图，SVG Data-URI 兼容 Skyline 与 WebView</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">六维能力图谱</view>
+        <view class="v-box" style="display: flex; justify-content: center;">
+          <x-radar-chart indicators="{{radarIndicators}}" size="380rpx" showValues="{{true}}" />
+        </view>
+      </view>
+    </view>
+  </view>
 </view>
 
 </view>

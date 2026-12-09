@@ -6,11 +6,11 @@
     "colorModes": 2,
     "tokenDimensions": 10,
     "categories": 15,
-    "components": 184,
+    "components": 192,
     "customTabBar": 1,
     "blocks": 6,
     "templates": 6,
-    "utils": 25,
+    "utils": 29,
     "behaviors": 6
   },
   "categories": [
@@ -1359,6 +1359,7 @@
         "round",
         "customStyle",
         "overlayStyle",
+        "themeStyle",
         "closeOnClickOverlay",
         "closeable",
         "closeIcon",
@@ -1369,7 +1370,9 @@
         "lockScroll",
         "title",
         "height",
-        "bare"
+        "bare",
+        "dragToClose",
+        "usePortal"
       ],
       "propMeta": [
         {
@@ -1411,6 +1414,12 @@
           "name": "overlayStyle",
           "type": "String",
           "default": ""
+        },
+        {
+          "name": "themeStyle",
+          "type": "String",
+          "default": "",
+          "comment": "可选动态主题变量串（<root-portal> 脱离 page 时可将运行时主题令牌注入弹窗根容器）"
         },
         {
           "name": "closeOnClickOverlay",
@@ -1467,6 +1476,18 @@
           "type": "Boolean",
           "default": false,
           "comment": "纯容器模式：不渲染默认的 handle / header / content padding，由调用方完全控制内部布局"
+        },
+        {
+          "name": "dragToClose",
+          "type": "Boolean",
+          "default": false,
+          "comment": "底部弹窗是否开启顶部把手区手势下拉关闭"
+        },
+        {
+          "name": "usePortal",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否使用 root-portal（默认开启以逃逸父级 transform；若插槽内重度消费 page 作用域 CSS 变量且不在 transform 容器内，可设为 false）"
         }
       ],
       "events": [
@@ -1484,7 +1505,8 @@
           "icon"
         ],
         "utils": [
-          "utils/scrollLock.js"
+          "utils/scrollLock.js",
+          "utils/sheetDrag.js"
         ],
         "api": [],
         "behaviors": [],
@@ -1626,6 +1648,104 @@
       "usesNativeButton": false
     },
     {
+      "name": "bottom-bar",
+      "path": "components/bottom-bar/index",
+      "category": "page",
+      "categoryName": "页面级",
+      "description": "Skyline 安全吸底插槽栏，root-portal 字面色与占位",
+      "props": [
+        "show",
+        "usePortal",
+        "bgColor",
+        "borderColor",
+        "paddingX",
+        "paddingTop",
+        "paddingBottom",
+        "gap",
+        "zIndex",
+        "spacer",
+        "spacerHeight",
+        "shadow"
+      ],
+      "propMeta": [
+        {
+          "name": "show",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否显示（如骨架屏加载中可传 !isLoading）"
+        },
+        {
+          "name": "usePortal",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否启用 root-portal 脱离页面 scroll-view 层叠上下文（Skyline 下默认开启）"
+        },
+        {
+          "name": "bgColor",
+          "type": "String",
+          "default": "#ffffff",
+          "comment": "★ <root-portal> 内读不到 page 级 CSS 变量，背景色与顶边线色通过字面量属性注入"
+        },
+        {
+          "name": "borderColor",
+          "type": "String",
+          "default": "#e7e5e0"
+        },
+        {
+          "name": "paddingX",
+          "type": "String",
+          "default": "36rpx",
+          "comment": "内边距（不含底部安全区，底部安全区自动叠加 env(safe-area-inset-bottom)）"
+        },
+        {
+          "name": "paddingTop",
+          "type": "String",
+          "default": "28rpx"
+        },
+        {
+          "name": "paddingBottom",
+          "type": "String",
+          "default": "36rpx"
+        },
+        {
+          "name": "gap",
+          "type": "String",
+          "default": "20rpx"
+        },
+        {
+          "name": "zIndex",
+          "type": "Number",
+          "default": 40
+        },
+        {
+          "name": "spacer",
+          "type": "Boolean",
+          "default": false,
+          "comment": "是否在当前位置自动渲染流内底部避让占位块（替代手写 .bottom-safe）"
+        },
+        {
+          "name": "spacerHeight",
+          "type": "String",
+          "default": "180rpx"
+        },
+        {
+          "name": "shadow",
+          "type": "Boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "dependencies": {
+        "components": [],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": true,
+      "usesNativeButton": false
+    },
+    {
       "name": "brand-button",
       "path": "components/brand-button/index",
       "category": "form",
@@ -1636,6 +1756,10 @@
         "size",
         "type",
         "disabled",
+        "icon",
+        "autoIcon",
+        "loading",
+        "loadingText",
         "openType"
       ],
       "propMeta": [
@@ -1663,6 +1787,27 @@
           "default": false
         },
         {
+          "name": "icon",
+          "type": "String",
+          "default": "",
+          "comment": "语义图标名（传空且 autoIcon=false 时仅展示纯文字；传 autoIcon=true 时自动补 arrow / phone-o）"
+        },
+        {
+          "name": "autoIcon",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "loading",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "loadingText",
+          "type": "String",
+          "default": "正在处理"
+        },
+        {
           "name": "openType",
           "type": "String",
           "default": "",
@@ -1674,7 +1819,9 @@
         "tap"
       ],
       "dependencies": {
-        "components": [],
+        "components": [
+          "icon"
+        ],
         "utils": [],
         "api": [],
         "behaviors": [],
@@ -1735,13 +1882,22 @@
         "text",
         "variant",
         "tone",
+        "type",
+        "plain",
         "size",
         "block",
         "round",
         "loading",
+        "loadingText",
+        "icon",
+        "iconPosition",
+        "color",
+        "customStyle",
         "disabled",
         "openType",
-        "formType"
+        "formType",
+        "lang",
+        "sessionFrom"
       ],
       "propMeta": [
         {
@@ -1774,13 +1930,25 @@
           ]
         },
         {
+          "name": "type",
+          "type": "String",
+          "default": "",
+          "comment": "兼容历史 type=\"default|primary|danger|warning|success\" + plain 组合写法"
+        },
+        {
+          "name": "plain",
+          "type": "Boolean",
+          "default": false
+        },
+        {
           "name": "size",
           "type": "String",
           "default": "md",
           "enum": [
             "sm",
             "md",
-            "lg"
+            "lg",
+            "small"
           ]
         },
         {
@@ -1799,6 +1967,35 @@
           "default": false
         },
         {
+          "name": "loadingText",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "iconPosition",
+          "type": "String",
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "customStyle",
+          "type": "String",
+          "default": ""
+        },
+        {
           "name": "disabled",
           "type": "Boolean",
           "default": false
@@ -1812,9 +2009,20 @@
           "name": "formType",
           "type": "String",
           "default": ""
+        },
+        {
+          "name": "lang",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "sessionFrom",
+          "type": "String",
+          "default": ""
         }
       ],
       "events": [
+        "agreeprivacyauthorization",
         "chooseavatar",
         "click",
         "contact",
@@ -1824,7 +2032,9 @@
         "opensetting"
       ],
       "dependencies": {
-        "components": [],
+        "components": [
+          "icon"
+        ],
         "utils": [],
         "api": [],
         "behaviors": [],
@@ -2043,7 +2253,9 @@
         "value",
         "title",
         "placeholder",
+        "activeColor",
         "inline",
+        "emitEveryLevel",
         "disabled"
       ],
       "propMeta": [
@@ -2054,7 +2266,7 @@
         },
         {
           "name": "value",
-          "type": "Array",
+          "type": "any",
           "default": []
         },
         {
@@ -2068,9 +2280,20 @@
           "default": "请选择"
         },
         {
+          "name": "activeColor",
+          "type": "String",
+          "default": ""
+        },
+        {
           "name": "inline",
           "type": "Boolean",
           "default": false
+        },
+        {
+          "name": "emitEveryLevel",
+          "type": "Boolean",
+          "default": false,
+          "comment": "为 true 时每点选一层均派发 change（含非叶子节点），叶子节点额外派发 finish（适合允许只选到省/市等非末级的场景）"
         },
         {
           "name": "disabled",
@@ -2080,7 +2303,8 @@
       ],
       "events": [
         "change",
-        "close"
+        "close",
+        "finish"
       ],
       "dependencies": {
         "components": [],
@@ -3125,9 +3349,13 @@
         "value",
         "minYear",
         "maxYear",
+        "minDate",
+        "maxDate",
         "title",
         "confirmText",
         "cancelText",
+        "confirmButtonText",
+        "cancelButtonText",
         "showToolbar"
       ],
       "propMeta": [
@@ -3144,7 +3372,7 @@
         },
         {
           "name": "value",
-          "type": "String",
+          "type": "any",
           "default": ""
         },
         {
@@ -3156,6 +3384,17 @@
           "name": "maxYear",
           "type": "Number",
           "default": 2035
+        },
+        {
+          "name": "minDate",
+          "type": "any",
+          "default": null,
+          "comment": "可选毫秒级起止日期边界（优先于 minYear / maxYear，支持精确到月/日范围裁剪）"
+        },
+        {
+          "name": "maxDate",
+          "type": "any",
+          "default": null
         },
         {
           "name": "title",
@@ -3171,6 +3410,16 @@
           "name": "cancelText",
           "type": "String",
           "default": "取消"
+        },
+        {
+          "name": "confirmButtonText",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "cancelButtonText",
+          "type": "String",
+          "default": ""
         },
         {
           "name": "showToolbar",
@@ -3771,11 +4020,26 @@
       "categoryName": "基础",
       "description": "富空态占位，标题/副文/操作按钮",
       "props": [
+        "compact",
+        "image",
         "title",
         "subtitle",
-        "actionText"
+        "actionText",
+        "actionIcon",
+        "actionIconPosition"
       ],
       "propMeta": [
+        {
+          "name": "compact",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "image",
+          "type": "String",
+          "default": "",
+          "comment": "可选自定义空态插画路径（为空时默认渲染纯 CSS 同心圆几何插画）"
+        },
         {
           "name": "title",
           "type": "String",
@@ -3793,13 +4057,30 @@
           "type": "String",
           "default": "",
           "comment": "操作按钮文案（可选，为空则不渲染按钮）"
+        },
+        {
+          "name": "actionIcon",
+          "type": "String",
+          "default": "",
+          "comment": "可选操作按钮图标名"
+        },
+        {
+          "name": "actionIconPosition",
+          "type": "String",
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ]
         }
       ],
       "events": [
         "action"
       ],
       "dependencies": {
-        "components": [],
+        "components": [
+          "icon"
+        ],
         "utils": [],
         "api": [],
         "behaviors": [],
@@ -3877,11 +4158,21 @@
         "position",
         "label",
         "icon",
+        "iconName",
+        "iconSize",
+        "iconStrokeWidth",
         "tone",
         "size",
+        "buttonSize",
         "actions",
         "fixed",
+        "usePortal",
+        "bgColor",
+        "textColor",
+        "shadow",
         "offsetBottom",
+        "offsetSide",
+        "zIndex",
         "haptic"
       ],
       "propMeta": [
@@ -3908,6 +4199,22 @@
           "comment": "图标字符（默认 +）"
         },
         {
+          "name": "iconName",
+          "type": "String",
+          "default": "",
+          "comment": "可选矢量图标名（传 HulianUI 图标名如 'plus' 时优先渲染 x-icon，规避文本字符基线偏移）"
+        },
+        {
+          "name": "iconSize",
+          "type": "String",
+          "default": "48rpx"
+        },
+        {
+          "name": "iconStrokeWidth",
+          "type": "Number",
+          "default": 2
+        },
+        {
           "name": "tone",
           "type": "String",
           "default": "primary",
@@ -3928,6 +4235,12 @@
           ]
         },
         {
+          "name": "buttonSize",
+          "type": "String",
+          "default": "",
+          "comment": "自定义圆形按钮直径（如 '112rpx'，传入时覆盖 sm/md 预设）"
+        },
+        {
           "name": "actions",
           "type": "Array",
           "default": [],
@@ -3940,10 +4253,42 @@
           "comment": "是否 fixed 贴视口（demo 卡片内可设 false 使用 absolute）"
         },
         {
+          "name": "usePortal",
+          "type": "Boolean",
+          "default": false,
+          "comment": "Skyline 下启用 root-portal 脱离页面 scroll-view 层叠裁剪"
+        },
+        {
+          "name": "bgColor",
+          "type": "String",
+          "default": "",
+          "comment": "自定义背景色、前景色与阴影（<root-portal> 内推荐传字面量）"
+        },
+        {
+          "name": "textColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "shadow",
+          "type": "String",
+          "default": ""
+        },
+        {
           "name": "offsetBottom",
           "type": "Number",
           "default": 48,
-          "comment": "底部偏移（rpx）"
+          "comment": "底部与水平侧边距偏移（rpx）及层级"
+        },
+        {
+          "name": "offsetSide",
+          "type": "Number",
+          "default": 32
+        },
+        {
+          "name": "zIndex",
+          "type": "Number",
+          "default": 91
         },
         {
           "name": "haptic",
@@ -3957,7 +4302,9 @@
         "toggle"
       ],
       "dependencies": {
-        "components": [],
+        "components": [
+          "icon"
+        ],
         "utils": [
           "utils/scrollLock.js"
         ],
@@ -3965,7 +4312,7 @@
         "behaviors": [],
         "store": false
       },
-      "usesRootPortal": false,
+      "usesRootPortal": true,
       "usesNativeButton": false
     },
     {
@@ -4758,6 +5105,8 @@
         "spin",
         "dot",
         "badge",
+        "info",
+        "useMask",
         "customStyle"
       ],
       "propMeta": [
@@ -4769,6 +5118,9 @@
         {
           "name": "size",
           "type": "String",
+          "optionalTypes": [
+            "Number"
+          ],
           "default": "36rpx"
         },
         {
@@ -4794,7 +5146,25 @@
         {
           "name": "badge",
           "type": "String",
+          "optionalTypes": [
+            "Number"
+          ],
           "default": ""
+        },
+        {
+          "name": "info",
+          "type": "String",
+          "optionalTypes": [
+            "Number"
+          ],
+          "default": "",
+          "comment": "兼容历史 ui-icon / Vant info 角标字段别名"
+        },
+        {
+          "name": "useMask",
+          "type": "Boolean",
+          "default": false,
+          "comment": "强制使用 CSS mask-image + currentColor 渲染（WebView 下未显式传字面量色值时自动开启以继承父级 color 与运行时动态主题变量）"
         },
         {
           "name": "customStyle",
@@ -4926,6 +5296,9 @@
         "disabled",
         "itemSize",
         "addText",
+        "allowVideo",
+        "videoAddText",
+        "maxDuration",
         "mediaType",
         "sourceType",
         "sizeType"
@@ -4935,13 +5308,13 @@
           "name": "list",
           "type": "Array",
           "default": [],
-          "comment": "已上传图片的 url 数组"
+          "comment": "已上传媒体的 url 数组或 { url, type, thumb } 数组"
         },
         {
           "name": "maxCount",
           "type": "Number",
           "default": 9,
-          "comment": "最大数量，达到后隐藏添加位"
+          "comment": "最大图片数量，达到后隐藏添加位"
         },
         {
           "name": "disabled",
@@ -4960,6 +5333,22 @@
           "type": "String",
           "default": "",
           "comment": "添加位提示文案（为空则只显示加号）"
+        },
+        {
+          "name": "allowVideo",
+          "type": "Boolean",
+          "default": false,
+          "comment": "是否开启独立视频添加格（如图文/单视频二选一场景）"
+        },
+        {
+          "name": "videoAddText",
+          "type": "String",
+          "default": "视频"
+        },
+        {
+          "name": "maxDuration",
+          "type": "Number",
+          "default": 60
         },
         {
           "name": "mediaType",
@@ -5042,6 +5431,9 @@
       "description": "语义输入框，清除/密码掩码/校验",
       "props": [
         "label",
+        "layout",
+        "labelWidth",
+        "bordered",
         "required",
         "value",
         "placeholder",
@@ -5062,6 +5454,24 @@
           "name": "label",
           "type": "String",
           "default": ""
+        },
+        {
+          "name": "layout",
+          "type": "String",
+          "default": "vertical",
+          "comment": "布局方向：'vertical'（标题在上）| 'horizontal'（标题在左，适合分组表单行）"
+        },
+        {
+          "name": "labelWidth",
+          "type": "String",
+          "default": "136rpx",
+          "comment": "横向布局时的标题列宽"
+        },
+        {
+          "name": "bordered",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否渲染独立描边与白底（置于分组卡片内时设为 false）"
         },
         {
           "name": "required",
@@ -5351,6 +5761,83 @@
       "usesNativeButton": false
     },
     {
+      "name": "list-search",
+      "path": "components/list-search/index",
+      "category": "form",
+      "categoryName": "表单组合",
+      "description": "列表页紧凑搜索输入条，支持清空与回车检索",
+      "props": [
+        "value",
+        "placeholder",
+        "label",
+        "resetText",
+        "disabled",
+        "mode",
+        "adjustPosition",
+        "maxlength"
+      ],
+      "propMeta": [
+        {
+          "name": "value",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "String",
+          "default": "请输入关键词"
+        },
+        {
+          "name": "label",
+          "type": "String",
+          "default": "搜索内容"
+        },
+        {
+          "name": "resetText",
+          "type": "String",
+          "default": "重置"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "mode",
+          "type": "String",
+          "default": "default",
+          "comment": "'default' | 'inline'（inline 用于弹层内实时筛选，保留输入与清除，不显示右侧提交按钮组）"
+        },
+        {
+          "name": "adjustPosition",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "maxlength",
+          "type": "Number",
+          "default": 140
+        }
+      ],
+      "events": [
+        "change",
+        "keyboardheightchange",
+        "reset",
+        "search"
+      ],
+      "dependencies": {
+        "components": [
+          "icon"
+        ],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": false,
+      "usesNativeButton": true
+    },
+    {
       "name": "list-state-view",
       "path": "components/list-state-view/index",
       "category": "base",
@@ -5358,6 +5845,8 @@
       "description": "列表五态容器，加载/异常重试/空态",
       "props": [
         "status",
+        "compact",
+        "emptyImage",
         "emptyText",
         "errorText",
         "loadingText",
@@ -5372,34 +5861,40 @@
           "comment": "当前列表状态：loading | error | empty | nomore | more"
         },
         {
+          "name": "compact",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "emptyImage",
+          "type": "String",
+          "default": "",
+          "comment": "可选自定义空态插画路径"
+        },
+        {
           "name": "emptyText",
           "type": "String",
-          "default": "暂无数据",
-          "comment": "空态提示文字"
+          "default": "暂无数据"
         },
         {
           "name": "errorText",
           "type": "String",
-          "default": "加载失败，点击重试",
-          "comment": "错误态提示文字（点击整块重试）"
+          "default": "加载失败，点击重试"
         },
         {
           "name": "loadingText",
           "type": "String",
-          "default": "加载中...",
-          "comment": "加载中提示文字"
+          "default": "加载中..."
         },
         {
           "name": "moreText",
           "type": "String",
-          "default": "上滑加载更多",
-          "comment": "上滑加载更多提示文字"
+          "default": "上滑加载更多"
         },
         {
           "name": "nomoreText",
           "type": "String",
-          "default": "没有更多了",
-          "comment": "没有更多提示文字"
+          "default": "没有更多了"
         }
       ],
       "events": [
@@ -6015,8 +6510,15 @@
       "description": "吸顶磨砂自定义顶栏，胶囊对齐",
       "props": [
         "title",
+        "eyebrow",
+        "align",
         "mode",
         "bgColor",
+        "frontColor",
+        "borderColor",
+        "systemBgColor",
+        "backIcon",
+        "customBack",
         "fixed",
         "placeholder",
         "showBack",
@@ -6034,6 +6536,16 @@
           "default": ""
         },
         {
+          "name": "eyebrow",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "align",
+          "type": "String",
+          "default": "center"
+        },
+        {
           "name": "mode",
           "type": "String",
           "default": "light"
@@ -6044,10 +6556,35 @@
           "default": ""
         },
         {
+          "name": "frontColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "borderColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "systemBgColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "backIcon",
+          "type": "String",
+          "default": "arrow-left"
+        },
+        {
+          "name": "customBack",
+          "type": "Boolean",
+          "default": false
+        },
+        {
           "name": "fixed",
           "type": "Boolean",
           "default": true,
-          "comment": "是否 fixed 定位并自动渲染等高占位（默认 true，开箱即用）"
+          "comment": "是否 fixed 定位并自动渲染等高占位（默认 true，开箱即用；Skyline flex-column 页可设 false）"
         },
         {
           "name": "placeholder",
@@ -6377,15 +6914,23 @@
       "path": "components/page-container/index",
       "category": "page",
       "categoryName": "页面级",
-      "description": "主题与暗色模式状态同步页面级包裹容器",
+      "description": "页面级滚动容器（自带 IntersectionObserver 吸顶哨兵、导航高度预留与滚动锁开关）",
       "props": [
+        "reserveNav",
         "bgMode",
         "bgImg",
         "colorStyle",
+        "scrollEnabled",
         "refresherEnabled",
         "refresherTriggered"
       ],
       "propMeta": [
+        {
+          "name": "reserveNav",
+          "type": "Boolean",
+          "default": false,
+          "comment": "是否自动预留顶部自定义导航栏高度"
+        },
         {
           "name": "bgMode",
           "type": "String",
@@ -6402,10 +6947,15 @@
           "default": ""
         },
         {
+          "name": "scrollEnabled",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否允许内部 scroll-view 滚动（弹层打开时可动态置 false 锁定背景滚动）"
+        },
+        {
           "name": "refresherEnabled",
           "type": "Boolean",
-          "default": false,
-          "comment": "下拉刷新相关"
+          "default": false
         },
         {
           "name": "refresherTriggered",
@@ -6420,7 +6970,9 @@
       ],
       "dependencies": {
         "components": [],
-        "utils": [],
+        "utils": [
+          "utils/navMetrics.js"
+        ],
         "api": [],
         "behaviors": [],
         "store": false
@@ -6507,6 +7059,89 @@
           "name": "showTotal",
           "type": "Boolean",
           "default": false
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "dependencies": {
+        "components": [],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": false,
+      "usesNativeButton": false
+    },
+    {
+      "name": "pill-select",
+      "path": "components/pill-select/index",
+      "category": "forms-kit",
+      "categoryName": "表单控件",
+      "description": "Skyline 等宽多列双行胶囊单选/多选器",
+      "props": [
+        "options",
+        "value",
+        "columns",
+        "multiple",
+        "disabled",
+        "gap",
+        "activeBg",
+        "activeBorder",
+        "activeColor"
+      ],
+      "propMeta": [
+        {
+          "name": "options",
+          "type": "Array",
+          "default": [],
+          "comment": "[{ value, label, sub?, disabled? }] 或 ['U8', 'U10', 'U12']"
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "default": "",
+          "comment": "当前值（单选传 String/Number，multiple=true 时传 Array）"
+        },
+        {
+          "name": "columns",
+          "type": "Number",
+          "default": 2,
+          "comment": "每行列数（1~6）"
+        },
+        {
+          "name": "multiple",
+          "type": "Boolean",
+          "default": false,
+          "comment": "是否多选"
+        },
+        {
+          "name": "disabled",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "gap",
+          "type": "String",
+          "default": "12rpx",
+          "comment": "行列间距（rpx 或带单位字符串）"
+        },
+        {
+          "name": "activeBg",
+          "type": "String",
+          "default": "",
+          "comment": "可选激活态自定义颜色（不传走 var(--color-primary) 语义色）"
+        },
+        {
+          "name": "activeBorder",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "activeColor",
+          "type": "String",
+          "default": ""
         }
       ],
       "events": [
@@ -6868,6 +7503,74 @@
       },
       "usesRootPortal": false,
       "usesNativeButton": false
+    },
+    {
+      "name": "privacy-popup",
+      "path": "components/privacy-popup/index",
+      "category": "overlay",
+      "categoryName": "浮层业务",
+      "description": "微信原生隐私授权按需拦截半屏弹窗",
+      "props": [
+        "show",
+        "title",
+        "descPrefix",
+        "descSuffix",
+        "agreeText",
+        "disagreeText",
+        "usePortal"
+      ],
+      "propMeta": [
+        {
+          "name": "show",
+          "type": "Boolean",
+          "default": false,
+          "comment": "可选受控开关（用于 Demo 预览或主动拉起；实际业务通常由微信 onNeedPrivacyAuthorization 自动触发）"
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "用户隐私保护提示"
+        },
+        {
+          "name": "descPrefix",
+          "type": "String",
+          "default": "感谢你使用本小程序。在使用前，请阅读并同意"
+        },
+        {
+          "name": "descSuffix",
+          "type": "String",
+          "default": "。点击\"同意并继续\"即表示你已理解并接受其中内容；不同意不影响你浏览基础内容。"
+        },
+        {
+          "name": "agreeText",
+          "type": "String",
+          "default": "同意并继续"
+        },
+        {
+          "name": "disagreeText",
+          "type": "String",
+          "default": "暂不同意"
+        },
+        {
+          "name": "usePortal",
+          "type": "Boolean",
+          "default": false
+        }
+      ],
+      "events": [
+        "close"
+      ],
+      "dependencies": {
+        "components": [
+          "icon"
+        ],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": true,
+      "usesNativeButton": true
     },
     {
       "name": "product-card",
@@ -7313,6 +8016,222 @@
       "events": [
         "refresh"
       ],
+      "dependencies": {
+        "components": [],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": false,
+      "usesNativeButton": false
+    },
+    {
+      "name": "qr-code",
+      "path": "components/qr-code/index",
+      "category": "gen",
+      "categoryName": "生成",
+      "description": "零 Canvas 矢量二维码展示器，支持中心徽标",
+      "props": [
+        "text",
+        "size",
+        "correctLevel",
+        "margin",
+        "colorDark",
+        "colorLight",
+        "badgeText",
+        "badgeBgColor",
+        "badgeTextColor"
+      ],
+      "propMeta": [
+        {
+          "name": "text",
+          "type": "String",
+          "default": "",
+          "comment": "要编码的文本 / URL"
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "320rpx",
+          "comment": "渲染尺寸（rpx 或带单位字符串）"
+        },
+        {
+          "name": "correctLevel",
+          "type": "String",
+          "default": "M",
+          "enum": [
+            "L",
+            "M",
+            "Q",
+            "H"
+          ]
+        },
+        {
+          "name": "margin",
+          "type": "Number",
+          "default": 2,
+          "comment": "二维码静区模块数（建议 1~4）"
+        },
+        {
+          "name": "colorDark",
+          "type": "String",
+          "default": "#1d1d1f",
+          "comment": "前景深色与背景浅色（SVG 内字面色值）"
+        },
+        {
+          "name": "colorLight",
+          "type": "String",
+          "default": "#ffffff"
+        },
+        {
+          "name": "badgeText",
+          "type": "String",
+          "default": "",
+          "comment": "中心徽标文字（如编号/首字，带中心徽标时自动提高容错率至 H）"
+        },
+        {
+          "name": "badgeBgColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "badgeTextColor",
+          "type": "String",
+          "default": ""
+        }
+      ],
+      "events": [
+        "tap"
+      ],
+      "dependencies": {
+        "components": [],
+        "utils": [
+          "utils/qrcode.js"
+        ],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": false,
+      "usesNativeButton": false
+    },
+    {
+      "name": "radar-chart",
+      "path": "components/radar-chart/index",
+      "category": "data-kit",
+      "categoryName": "数据可视化",
+      "description": "零 Canvas 矢量多维能力雷达图",
+      "props": [
+        "indicators",
+        "dims",
+        "size",
+        "levels",
+        "max",
+        "floorRatio",
+        "outerDashed",
+        "showDots",
+        "strokeColor",
+        "fillColor",
+        "gridColor",
+        "outlineColor",
+        "axisColor",
+        "labelColor",
+        "showLabels",
+        "showValues",
+        "labelFontSize"
+      ],
+      "propMeta": [
+        {
+          "name": "indicators",
+          "type": "Array",
+          "default": [],
+          "comment": "[{ label: '速度', value: 75, max?: 100 }, ...]（至少 3 项；兼容 { label, score, max }）"
+        },
+        {
+          "name": "dims",
+          "type": "Array",
+          "default": [],
+          "comment": "indicators 的别名（兼容 dims 写法）"
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "default": "360rpx"
+        },
+        {
+          "name": "levels",
+          "type": "Number",
+          "default": 2
+        },
+        {
+          "name": "max",
+          "type": "Number",
+          "default": 100
+        },
+        {
+          "name": "floorRatio",
+          "type": "Number",
+          "default": 0,
+          "comment": "0 分维度保留的最小半径比例（0~0.4，如 0.12 防止单维得分时多边形退化为线段）"
+        },
+        {
+          "name": "outerDashed",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "showDots",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "strokeColor",
+          "type": "String",
+          "default": "#2f5ce0"
+        },
+        {
+          "name": "fillColor",
+          "type": "String",
+          "default": "rgba(47, 92, 224, 0.24)"
+        },
+        {
+          "name": "gridColor",
+          "type": "String",
+          "default": "rgba(47, 92, 224, 0.16)"
+        },
+        {
+          "name": "outlineColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "axisColor",
+          "type": "String",
+          "default": "rgba(47, 92, 224, 0.12)"
+        },
+        {
+          "name": "labelColor",
+          "type": "String",
+          "default": "#6e6e73"
+        },
+        {
+          "name": "showLabels",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "showValues",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "labelFontSize",
+          "type": "Number",
+          "default": 10
+        }
+      ],
+      "events": [],
       "dependencies": {
         "components": [],
         "utils": [],
@@ -8211,6 +9130,133 @@
       "usesNativeButton": false
     },
     {
+      "name": "select-popup",
+      "path": "components/select-popup/index",
+      "category": "form",
+      "categoryName": "表单组合",
+      "description": "可搜索单选/多选/多级级联选择半屏弹窗",
+      "props": [
+        "show",
+        "title",
+        "description",
+        "note",
+        "options",
+        "value",
+        "cascade",
+        "confirmable",
+        "minDepth",
+        "searchable",
+        "searchPlaceholder",
+        "zIndex",
+        "emptyText",
+        "multiple",
+        "themeStyle",
+        "usePortal"
+      ],
+      "propMeta": [
+        {
+          "name": "show",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "请选择"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "note",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "options",
+          "type": "Array",
+          "default": []
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "default": ""
+        },
+        {
+          "name": "cascade",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "confirmable",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "minDepth",
+          "type": "Number",
+          "default": 0
+        },
+        {
+          "name": "searchable",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "String",
+          "default": "搜索选项"
+        },
+        {
+          "name": "zIndex",
+          "type": "Number",
+          "default": 100
+        },
+        {
+          "name": "emptyText",
+          "type": "String",
+          "default": "暂无可选项"
+        },
+        {
+          "name": "multiple",
+          "type": "Boolean",
+          "default": false,
+          "comment": "多选：value 传数组，点选只切换勾选，底部「确认选择」再回传 { values, selectedOptions }"
+        },
+        {
+          "name": "themeStyle",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "usePortal",
+          "type": "Boolean",
+          "default": true
+        }
+      ],
+      "events": [
+        "change",
+        "close",
+        "select"
+      ],
+      "dependencies": {
+        "components": [
+          "base-popup",
+          "cascader",
+          "icon",
+          "list-search"
+        ],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": false,
+      "usesNativeButton": false
+    },
+    {
       "name": "setting-group",
       "path": "components/setting-group/index",
       "category": "base",
@@ -8351,29 +9397,51 @@
       "props": [
         "list",
         "selected",
+        "show",
         "bgColor",
         "borderColor",
         "activeColor",
-        "inactiveColor"
+        "inactiveColor",
+        "badgeBgColor",
+        "badgeTextColor",
+        "height",
+        "iconSize",
+        "gap",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "fontFamily",
+        "showIndicator",
+        "indicatorWidth",
+        "indicatorHeight",
+        "indicatorRadius",
+        "shadow",
+        "autoSwitch"
       ],
       "propMeta": [
         {
           "name": "list",
           "type": "Array",
           "default": [],
-          "comment": "★ Skyline 下 base64 图标不能 currentColor 动态变色 → 每图标出 off/on 两份（非选中/选中色）"
+          "comment": "[{ key?, text, path, iconOff?, iconOn?, off?, on?, icon?, activeIcon?, badge?, dot? }]"
         },
         {
           "name": "selected",
           "type": "Number",
           "default": 0,
-          "comment": "当前选中索引（受控，各 tab 页静态传入自身索引）"
+          "comment": "当前选中索引（受控，各 tab 页静态传入自身索引，从根源杜绝跨页闪烁）"
+        },
+        {
+          "name": "show",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否显示（弹窗打开时可置 false 临时隐藏底栏）"
         },
         {
           "name": "bgColor",
           "type": "String",
           "default": "#FFFFFF",
-          "comment": "★ Skyline 组件读不到 page 的 var(--token)，颜色一律「字面值」经 property 传入（默认微信绿系中性色，页面可覆盖）"
+          "comment": "★ Skyline <root-portal> 读不到 page 的 var(--token)，颜色一律通过字面量 property 传入"
         },
         {
           "name": "borderColor",
@@ -8389,13 +9457,94 @@
           "name": "inactiveColor",
           "type": "String",
           "default": "#7A7E83"
+        },
+        {
+          "name": "badgeBgColor",
+          "type": "String",
+          "default": "#FA5151"
+        },
+        {
+          "name": "badgeTextColor",
+          "type": "String",
+          "default": "#FFFFFF"
+        },
+        {
+          "name": "height",
+          "type": "String",
+          "default": "100rpx",
+          "comment": "尺寸与排版定制（满足不同品牌设计稿 1:1 复刻，无需下游二次 fork）"
+        },
+        {
+          "name": "iconSize",
+          "type": "String",
+          "default": "44rpx"
+        },
+        {
+          "name": "gap",
+          "type": "String",
+          "default": "6rpx"
+        },
+        {
+          "name": "fontSize",
+          "type": "String",
+          "default": "20rpx"
+        },
+        {
+          "name": "fontWeight",
+          "type": "String",
+          "default": "500"
+        },
+        {
+          "name": "letterSpacing",
+          "type": "String",
+          "default": "0"
+        },
+        {
+          "name": "fontFamily",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "showIndicator",
+          "type": "Boolean",
+          "default": true,
+          "comment": "顶部激活指示条定制（showIndicator=false 可关闭）"
+        },
+        {
+          "name": "indicatorWidth",
+          "type": "String",
+          "default": "40rpx"
+        },
+        {
+          "name": "indicatorHeight",
+          "type": "String",
+          "default": "6rpx"
+        },
+        {
+          "name": "indicatorRadius",
+          "type": "String",
+          "default": "3rpx"
+        },
+        {
+          "name": "shadow",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否显示顶边微阴影（扁平纸质设计稿可传 false）"
+        },
+        {
+          "name": "autoSwitch",
+          "type": "Boolean",
+          "default": false,
+          "comment": "是否自动执行 wx.switchTab（开启后当前 tab 重复点击自动防重，无需每页手写 onTab）"
         }
       ],
       "events": [
         "change"
       ],
       "dependencies": {
-        "components": [],
+        "components": [
+          "icon"
+        ],
         "utils": [],
         "api": [],
         "behaviors": [],
@@ -8625,6 +9774,8 @@
       "props": [
         "type",
         "size",
+        "color",
+        "vertical",
         "text",
         "overlay"
       ],
@@ -8637,7 +9788,20 @@
         {
           "name": "size",
           "type": "String",
+          "optionalTypes": [
+            "Number"
+          ],
           "default": "md"
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "vertical",
+          "type": "Boolean",
+          "default": true
         },
         {
           "name": "text",
@@ -8869,33 +10033,50 @@
         "max",
         "step",
         "disabled",
+        "integer",
+        "allowEmpty",
+        "decimalLength",
         "size"
       ],
       "propMeta": [
         {
           "name": "value",
-          "type": "Number",
+          "type": "any",
           "default": 1
         },
         {
           "name": "min",
-          "type": "Number",
+          "type": "any",
           "default": 0
         },
         {
           "name": "max",
-          "type": "Number",
-          "default": 99
+          "type": "any"
         },
         {
           "name": "step",
-          "type": "Number",
+          "type": "any",
           "default": 1
         },
         {
           "name": "disabled",
           "type": "Boolean",
           "default": false
+        },
+        {
+          "name": "integer",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "allowEmpty",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "decimalLength",
+          "type": "any",
+          "default": null
         },
         {
           "name": "size",
@@ -9602,7 +10783,11 @@
         "text",
         "tone",
         "variant",
-        "size"
+        "size",
+        "color",
+        "textColor",
+        "plain",
+        "round"
       ],
       "propMeta": [
         {
@@ -9640,6 +10825,26 @@
             "sm",
             "md"
           ]
+        },
+        {
+          "name": "color",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "textColor",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "plain",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "round",
+          "type": "Boolean",
+          "default": true
         }
       ],
       "events": [],
@@ -9815,6 +11020,10 @@
       "description": "多行文本域，字数统计/自适应高",
       "props": [
         "label",
+        "layout",
+        "labelWidth",
+        "bordered",
+        "minHeight",
         "required",
         "value",
         "placeholder",
@@ -9829,6 +11038,30 @@
           "name": "label",
           "type": "String",
           "default": ""
+        },
+        {
+          "name": "layout",
+          "type": "String",
+          "default": "vertical",
+          "comment": "布局方向：'vertical'（标题在上）| 'horizontal'（标题在左，适合分组表单行）"
+        },
+        {
+          "name": "labelWidth",
+          "type": "String",
+          "default": "136rpx",
+          "comment": "横向布局时的标题列宽"
+        },
+        {
+          "name": "bordered",
+          "type": "Boolean",
+          "default": true,
+          "comment": "是否渲染独立描边与白底（置于分组卡片内时设为 false）"
+        },
+        {
+          "name": "minHeight",
+          "type": "String",
+          "default": "",
+          "comment": "自定义文本域最小高度（如 '280rpx'）"
         },
         {
           "name": "required",
@@ -9984,6 +11217,81 @@
         "components": [
           "swipe-action"
         ],
+        "utils": [],
+        "api": [],
+        "behaviors": [],
+        "store": false
+      },
+      "usesRootPortal": false,
+      "usesNativeButton": false
+    },
+    {
+      "name": "ticket-stub",
+      "path": "components/ticket-stub/index",
+      "category": "data",
+      "categoryName": "数据业务",
+      "description": "竖版撕口电子票券卡，半圆镂空打孔与核销区",
+      "props": [
+        "category",
+        "title",
+        "metaPrimary",
+        "metaSecondary",
+        "code",
+        "note",
+        "notchColor",
+        "headBg"
+      ],
+      "propMeta": [
+        {
+          "name": "category",
+          "type": "String",
+          "default": "",
+          "comment": "顶部眉题 / 票种类别"
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "default": "",
+          "comment": "主标题"
+        },
+        {
+          "name": "metaPrimary",
+          "type": "String",
+          "default": "",
+          "comment": "时间/地点等副信息行"
+        },
+        {
+          "name": "metaSecondary",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "code",
+          "type": "String",
+          "default": "",
+          "comment": "票号与说明文字"
+        },
+        {
+          "name": "note",
+          "type": "String",
+          "default": ""
+        },
+        {
+          "name": "notchColor",
+          "type": "String",
+          "default": "",
+          "comment": "撕口两侧圆缺背景色（需与页面背景色一致以形成真实镂空感，不传走 var(--color-bg)）"
+        },
+        {
+          "name": "headBg",
+          "type": "String",
+          "default": "",
+          "comment": "自定义票头渐变/底色（不传走 var(--bg-titanium)）"
+        }
+      ],
+      "events": [],
+      "dependencies": {
+        "components": [],
         "utils": [],
         "api": [],
         "behaviors": [],
@@ -10945,9 +12253,11 @@
     "chatWebSocket.js",
     "errorHooks.js",
     "fileViewer.js",
+    "fontLoader.js",
     "format.wxs",
     "matchRoute.js",
     "memCache.js",
+    "navMetrics.js",
     "pageScaffold.js",
     "prefetch.js",
     "qrcode.js",
@@ -10957,11 +12267,13 @@
     "safeNav.js",
     "scrollLock.js",
     "serverTime.js",
+    "sheetDrag.js",
     "singleFlight.js",
     "subscribe.js",
     "tracing.js",
     "tracking.js",
     "uploadHelper.js",
+    "url.js",
     "util.js",
     "waitFor.js",
     "wxHelpers.js"

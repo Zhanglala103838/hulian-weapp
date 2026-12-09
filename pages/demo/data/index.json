@@ -17,6 +17,7 @@
     "x-editorial-card": "/components/editorial-card/index",
     "x-guarantee-bar": "/components/guarantee-bar/index",
     "x-submit-bar": "/components/submit-bar/index",
-    "x-goods-action": "/components/goods-action/index"
+    "x-goods-action": "/components/goods-action/index",
+    "x-ticket-stub": "/components/ticket-stub/index"
   }
 }

@@ -8,6 +8,8 @@ Page({
   behaviors: [shareBehavior],
   data: {
     navCompact: false,
+    isLogin: Boolean(store.isLogin),
+    userInfo: store.userInfo || null,
     theme: store.theme,
     colorMode: store.colorMode,
     themePrimary: store.themePrimary,

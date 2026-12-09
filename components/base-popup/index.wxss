@@ -94,6 +94,15 @@
   padding-top: env(safe-area-inset-top);
 }
 
+.x-popup-panel--safe-tab {
+  padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+
+.x-popup-panel.is-dragging {
+  animation: none;
+  transition: none;
+}
+
 .x-popup-close-icon {
   position: absolute;
   z-index: 2;

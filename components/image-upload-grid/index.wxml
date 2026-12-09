@@ -3,16 +3,26 @@
   <view
     class="upload-item"
     style="{{ itemStyle }}"
-    wx:for="{{ list }}"
+    wx:for="{{ normalizedList }}"
     wx:key="index"
   >
     <image
+      wx:if="{{ item.thumb }}"
       class="upload-thumb"
-      src="{{ item }}"
+      src="{{ item.thumb }}"
       mode="aspectFill"
       catch:tap="onPreview"
       data-index="{{ index }}"
     />
+    <view
+      wx:else
+      class="upload-video-placeholder"
+      catch:tap="onPreview"
+      data-index="{{ index }}"
+    >
+      <x-icon name="video" size="48rpx" color="var(--color-text-secondary, #6e6e73)" />
+    </view>
+    <view wx:if="{{ item.type === 'video' }}" class="upload-video-badge">VIDEO</view>
     <view
       wx:if="{{ !disabled }}"
       class="upload-delete"
@@ -23,14 +33,25 @@
     </view>
   </view>
 
-  <!-- 虚线添加位（达上限或禁用时隐藏） -->
+  <!-- 虚线选图添加位（达上限、已有视频或禁用时隐藏） -->
   <view
-    wx:if="{{ !disabled && list.length < maxCount }}"
+    wx:if="{{ !disabled && !hasVideo && normalizedList.length < maxCount }}"
     class="upload-add"
     style="{{ itemStyle }}"
     catch:tap="onChoose"
   >
     <x-icon name="plus" size="48rpx" color="var(--color-text-disabled)" />
     <text wx:if="{{ addText }}" class="upload-add-text">{{ addText }}</text>
+  </view>
+
+  <!-- 可选视频添加位（未选任何图/视频且 allowVideo=true 时展示） -->
+  <view
+    wx:if="{{ !disabled && allowVideo && normalizedList.length === 0 }}"
+    class="upload-add"
+    style="{{ itemStyle }}"
+    catch:tap="onChooseVideo"
+  >
+    <x-icon name="video" size="44rpx" color="var(--color-text-disabled)" />
+    <text wx:if="{{ videoAddText }}" class="upload-add-text">{{ videoAddText }}</text>
   </view>
 </view>

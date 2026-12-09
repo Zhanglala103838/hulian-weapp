@@ -51,6 +51,10 @@
     height: env(safe-area-inset-bottom);
     flex-shrink: 0; 
 }
+.navigation-space {
+    margin-bottom: var(--space-lg, 32rpx);
+    flex-shrink: 0;
+}
 .scroll-sentinel {
     height: 1px;
     width: 100%;

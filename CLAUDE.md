@@ -77,7 +77,7 @@ npm run check && npm run lint && npm test
 
 ## 想深入了解
 
-- `docs/registry.json` — 184 个组件与四层资产单一数据源注册表
+- `docs/registry.json` — 192 个组件与四层资产单一数据源注册表
 - `docs/design-tokens.md` — 三层 10 维度设计 Token 与亮暗主题规范
 - `docs/wechat-pitfalls.md` — 微信小程序工程避坑与架构取舍手册
 - `docs/adoption-and-backport.md` — 新项目启动、老项目渐进迁移与业务反哺指南

@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { createSafeNavigator } = require('../utils/safeNav')
+const { createSafeNavigator, safeNav, createGuard } = require('../utils/safeNav')
 
 function createMockWx(overrides = {}) {
   const calls = []
@@ -85,4 +85,24 @@ test('createGuard 目标拦截页自豁免防死循环', () => {
   currentRoute = 'pages/other/index'
   assert.equal(guard(), true)
   assert.equal(calls.length, 1)
+})
+
+test('默认单例 safeNav.to 与 createGuard 字符串简写开箱可用（兼容 ESM 命名导入与 CJS 导入）', async () => {
+  const { calls, wxApi } = createMockWx()
+  const prevWx = global.wx
+  const prevGetPages = global.getCurrentPages
+  try {
+    global.wx = wxApi
+    global.getCurrentPages = () => [{ route: 'pages/home/index' }]
+    await safeNav.to('/pages/login/index')
+    assert.equal(calls.length, 1)
+    assert.equal(calls[0].url, '/pages/login/index')
+
+    const goLogin = createGuard('/pages/login/index')
+    global.getCurrentPages = () => [{ route: 'pages/login/index' }]
+    assert.equal(goLogin(), false, '已在登录页时自豁免不重复压栈')
+  } finally {
+    global.wx = prevWx
+    global.getCurrentPages = prevGetPages
+  }
 })

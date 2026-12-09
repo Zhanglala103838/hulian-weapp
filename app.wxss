@@ -3,11 +3,26 @@
 @import './styles/main.wxss';
 @import './styles/animation.wxss';
 
+/* 全局 border-box：Skyline 禁通配符 *{box-sizing}，用显式元素列表兜底防 padding 溢出 */
+page,
+view,
+text,
+image,
+scroll-view,
+swiper,
+swiper-item,
+button,
+navigator,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
 page {
   background: var(--color-bg);
   font-size: var(--font-md);
   color: var(--color-text);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
 }

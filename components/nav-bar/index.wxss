@@ -110,6 +110,34 @@
               opacity 0.3s ease;
 }
 
+.nb-title--left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  transform: none;
+  opacity: 1;
+}
+
+.nb-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+  line-height: 1.1;
+  opacity: 0.65;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-title-text {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .nb-title.is-compact {
   transform: translate3d(0, 0, 0) scale(1);
   opacity: 1;

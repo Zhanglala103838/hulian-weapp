@@ -1,0 +1,13 @@
+<view
+  wx:if="{{show && spacer}}"
+  class="x-bottom-bar-spacer spacer-class"
+  style="height: calc({{spacerHeight}} + env(safe-area-inset-bottom));"
+></view>
+<root-portal wx:if="{{show}}" enable="{{usePortal}}">
+  <view
+    class="x-bottom-bar custom-class {{shadow ? 'x-bottom-bar--shadow' : ''}}"
+    style="z-index: {{zIndex}}; gap: {{gap}}; padding: {{paddingTop}} {{paddingX}} calc({{paddingBottom}} + env(safe-area-inset-bottom)); background: {{bgColor}}; {{borderColor && borderColor !== 'none' ? 'border-top: 2rpx solid ' + borderColor + ';' : 'border-top: none;'}}"
+  >
+    <slot></slot>
+  </view>
+</root-portal>

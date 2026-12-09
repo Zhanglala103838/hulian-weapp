@@ -40,6 +40,22 @@
     </view>
   </view>
 
+  <!-- 3. qr-code -->
+  <view wx:if="{{!focusComp || focusComp === 'qr-code'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">qr-code</view>
+      <view class="demo-card-desc">零 Canvas 矢量二维码展示器，支持中心徽标与容错率自动升级</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">实时矢量二维码</view>
+        <view class="v-box" style="display: flex; justify-content: center;">
+          <x-qr-code text="https://hulian-weapp.example.com/verify/0091" size="300rpx" badgeText="HL" />
+        </view>
+      </view>
+    </view>
+  </view>
+
   <x-poster wx:if="{{showPoster}}" palette="{{posterPalette}}" bind:imgOK="onPosterOK" bind:imgErr="onPosterErr" />
 
   <x-share-poster

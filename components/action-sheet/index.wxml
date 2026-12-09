@@ -1,6 +1,6 @@
 <root-portal wx:if="{{rendered}}" enable="{{true}}">
-  <view class="as-root {{visible ? 'is-visible' : ''}}" catchtouchmove="noop">
-    <view class="as-mask" bindtap="onMaskTap"></view>
+  <view class="as-root {{visible ? 'is-visible' : ''}}">
+    <view class="as-mask" bindtap="onMaskTap" catchtouchmove="noop"></view>
     <view class="as-sheet">
       <view class="as-group">
         <view wx:if="{{title || description}}" class="as-head">

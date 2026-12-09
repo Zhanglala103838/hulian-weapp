@@ -1,20 +1,27 @@
 <button
-  class="x-btn x-btn--{{variant}} x-btn--{{tone}} x-btn--{{size}} {{block ? 'is-block' : ''}} {{round ? 'is-round' : ''}} {{loading ? 'is-loading' : ''}} {{disabled ? 'is-disabled' : ''}}"
+  class="x-btn custom-class x-btn--{{effVariant}} x-btn--{{effTone}} x-btn--{{effSize}} {{block ? 'is-block' : ''}} {{round ? 'is-round' : ''}} {{loading ? 'is-loading' : ''}} {{disabled ? 'is-disabled' : ''}}"
+  style="{{color ? (plain ? 'color:' + color + ';border-color:' + color + ';' : 'background:' + color + ';border-color:' + color + ';') : ''}}{{customStyle}}"
   hover-class="{{disabled || loading ? 'none' : 'x-btn--active'}}"
   hover-stay-time="80"
   disabled="{{disabled || loading}}"
-  open-type="{{openType}}"
+  open-type="{{disabled || loading ? '' : openType}}"
   form-type="{{formType}}"
+  lang="{{lang}}"
+  session-from="{{sessionFrom}}"
   bindtap="onTap"
   bindgetuserinfo="onGetUserInfo"
   bindcontact="onContact"
   bindgetphonenumber="onGetPhoneNumber"
+  bindagreeprivacyauthorization="onAgreePrivacyAuthorization"
   bindopensetting="onOpenSetting"
   bindchooseavatar="onChooseAvatar"
   binderror="onError"
 >
-  <view wx:if="{{variant === 'shimmer' && !disabled}}" class="x-btn__shimmer"></view>
+  <view wx:if="{{effVariant === 'shimmer' && !disabled}}" class="x-btn__shimmer"></view>
   <view wx:if="{{loading}}" class="x-btn__spinner"></view>
-  <text wx:if="{{text}}" class="x-btn__text">{{text}}</text>
+  <x-icon wx:elif="{{icon && iconPosition !== 'right'}}" name="{{icon}}" size="32rpx" />
+  <text wx:if="{{loading && loadingText}}" class="x-btn__text">{{loadingText}}</text>
+  <text wx:elif="{{text}}" class="x-btn__text">{{text}}</text>
   <slot wx:else />
+  <x-icon wx:if="{{!loading && icon && iconPosition === 'right'}}" name="{{icon}}" size="32rpx" />
 </button>

@@ -28,13 +28,16 @@
       <view
         wx:for="{{currentList}}"
         wx:key="value"
-        class="x-cas__option {{item.selected ? 'is-selected' : ''}}"
-        hover-class="x-cas__option--active"
+        class="x-cas__option {{item.selected ? 'is-selected' : ''}} {{item.disabled ? 'is-opt-disabled' : ''}}"
+        hover-class="{{item.disabled ? 'none' : 'x-cas__option--active'}}"
         hover-stay-time="60"
         data-index="{{index}}"
         bindtap="onPickItem"
       >
-        <text class="x-cas__opt-label">{{item.label}}</text>
+        <view class="x-cas__opt-body">
+          <text class="x-cas__opt-label">{{item.label}}</text>
+          <text wx:if="{{item.disabled && item.reason}}" class="x-cas__opt-reason">{{item.reason}}</text>
+        </view>
         <text wx:if="{{item.selected}}" class="x-cas__opt-mark">✓</text>
         <text wx:elif="{{item.hasChildren}}" class="x-cas__opt-arrow">›</text>
       </view>

@@ -1,0 +1,65 @@
+/* components/pill-select/index.wxss — Skyline 等宽多列双行胶囊选择器 */
+.x-pill-select {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.x-pill-row {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+.x-pill-placeholder {
+  flex: 1;
+  visibility: hidden;
+}
+
+.x-pill {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18rpx 12rpx;
+  border-radius: var(--radius-md, 16rpx);
+  border: 2rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
+  background: var(--color-bg-card, #ffffff);
+  color: var(--color-text, #1d1d1f);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.x-pill.is-selected {
+  background: var(--color-primary, #2f5ce0);
+  border-color: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+}
+
+.x-pill.is-disabled {
+  opacity: 0.45;
+}
+
+.x-pill__label {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: var(--font-md, 26rpx);
+  font-weight: var(--font-semibold, 600);
+  line-height: 1.25;
+}
+
+.x-pill__sub {
+  margin-top: 4rpx;
+  font-family: var(--font-mono);
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.2;
+  color: var(--color-text-tertiary, #86868b);
+}
+
+.x-pill.is-selected .x-pill__sub {
+  color: var(--color-primary-foreground, #ffffff);
+  opacity: 0.78;
+}

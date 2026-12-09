@@ -1,8 +1,8 @@
 <view class="x-dtp">
   <view wx:if="{{showToolbar}}" class="x-dtp__bar">
-    <text class="x-dtp__btn x-dtp__btn--cancel" bindtap="onCancel">{{cancelText}}</text>
+    <text class="x-dtp__btn x-dtp__btn--cancel" bindtap="onCancel">{{cancelButtonText || cancelText}}</text>
     <text class="x-dtp__title">{{title}}</text>
-    <text class="x-dtp__btn x-dtp__btn--confirm" bindtap="onConfirm">{{confirmText}}</text>
+    <text class="x-dtp__btn x-dtp__btn--confirm" bindtap="onConfirm">{{confirmButtonText || confirmText}}</text>
   </view>
   <picker-view
     class="x-dtp__view"

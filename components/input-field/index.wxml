@@ -1,51 +1,57 @@
-<view class="x-field {{disabled ? 'is-disabled' : ''}}">
-  <view wx:if="{{label}}" class="x-field__label-row">
+<view class="x-field {{layout === 'horizontal' ? 'x-field--horizontal' : ''}} {{!bordered ? 'x-field--plain' : ''}} {{disabled ? 'is-disabled' : ''}}">
+  <view
+    wx:if="{{label}}"
+    class="x-field__label-row"
+    style="{{layout === 'horizontal' && labelWidth ? 'width: ' + labelWidth + ';' : ''}}"
+  >
     <text class="x-field__label">{{label}}</text>
     <text wx:if="{{required}}" class="x-field__required">*</text>
   </view>
 
-  <view class="x-field__control {{focused ? 'is-focused' : ''}} {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
-    <text wx:if="{{prefix}}" class="x-field__affix">{{prefix}}</text>
-    <slot name="prefix" />
+  <view class="x-field__main">
+    <view class="x-field__control {{!bordered ? 'x-field__control--plain' : ''}} {{focused ? 'is-focused' : ''}} {{error ? 'is-error' : ''}} {{disabled ? 'is-disabled' : ''}}">
+      <text wx:if="{{prefix}}" class="x-field__affix">{{prefix}}</text>
+      <slot name="prefix" />
 
-    <input
-      class="x-field__input"
-      type="{{type}}"
-      value="{{value}}"
-      placeholder="{{placeholder}}"
-      placeholder-class="x-field__placeholder"
-      password="{{password && !showPassword}}"
-      disabled="{{disabled}}"
-      maxlength="{{maxLength}}"
-      confirm-type="{{confirmType}}"
-      bindinput="onInput"
-      bindfocus="onFocus"
-      bindblur="onBlur"
-      bindconfirm="onConfirm"
-    />
+      <input
+        class="x-field__input"
+        type="{{type}}"
+        value="{{value}}"
+        placeholder="{{placeholder}}"
+        placeholder-class="x-field__placeholder"
+        password="{{password && !showPassword}}"
+        disabled="{{disabled}}"
+        maxlength="{{maxLength}}"
+        confirm-type="{{confirmType}}"
+        bindinput="onInput"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+        bindconfirm="onConfirm"
+      />
 
-    <view
-      wx:if="{{clearable && value && !disabled}}"
-      class="x-field__action"
-      hover-class="x-field__action--active"
-      catchtap="onClear"
-    >
-      <text class="x-field__clear-icon">×</text>
+      <view
+        wx:if="{{clearable && value && !disabled}}"
+        class="x-field__action"
+        hover-class="x-field__action--active"
+        catchtap="onClear"
+      >
+        <text class="x-field__clear-icon">×</text>
+      </view>
+
+      <view
+        wx:if="{{password && passwordToggle && !disabled}}"
+        class="x-field__action x-field__pwd-btn"
+        hover-class="x-field__action--active"
+        catchtap="onTogglePassword"
+      >
+        <text class="x-field__pwd-text">{{showPassword ? '隐藏' : '显示'}}</text>
+      </view>
+
+      <text wx:if="{{suffix}}" class="x-field__affix">{{suffix}}</text>
+      <slot name="suffix" />
     </view>
 
-    <view
-      wx:if="{{password && passwordToggle && !disabled}}"
-      class="x-field__action x-field__pwd-btn"
-      hover-class="x-field__action--active"
-      catchtap="onTogglePassword"
-    >
-      <text class="x-field__pwd-text">{{showPassword ? '隐藏' : '显示'}}</text>
-    </view>
-
-    <text wx:if="{{suffix}}" class="x-field__affix">{{suffix}}</text>
-    <slot name="suffix" />
+    <view wx:if="{{error}}" class="x-field__msg x-field__msg--error">{{error}}</view>
+    <view wx:elif="{{helper}}" class="x-field__msg x-field__msg--helper">{{helper}}</view>
   </view>
-
-  <view wx:if="{{error}}" class="x-field__msg x-field__msg--error">{{error}}</view>
-  <view wx:elif="{{helper}}" class="x-field__msg x-field__msg--helper">{{helper}}</view>
 </view>

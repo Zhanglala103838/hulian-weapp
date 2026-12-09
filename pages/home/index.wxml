@@ -19,7 +19,7 @@
     </view>
 
     <view class="hero-lead">
-      184 个组件、18 组区块与 14 套整页场景，支持浅色与深色双模式。
+      192 个组件、18 组区块与 14 套整页场景，支持浅色与深色双模式。
     </view>
 
     <view class="hero-actions">
@@ -34,7 +34,7 @@
   <!-- 2. 极细描边资产指标带（纯黑/纯白高对比，彻底摒弃灰砖块） -->
   <view class="metrics-strip">
     <view class="metric-cell" hover-class="is-pressed" bindtap="goComponents">
-      <view class="metric-val u-tabular-nums"><x-number-ticker value="{{184}}" decimals="{{0}}" /></view>
+      <view class="metric-val u-tabular-nums"><x-number-ticker value="{{192}}" decimals="{{0}}" /></view>
       <text class="metric-key">原生组件</text>
     </view>
     <view class="metric-sep"></view>
@@ -64,7 +64,7 @@
           <text class="arch-arrow">↗</text>
         </view>
         <view class="arch-name">组件目录</view>
-        <view class="arch-sub">184 组件，15 大现代类目</view>
+        <view class="arch-sub">192 组件，15 大现代类目</view>
       </view>
 
       <view class="arch-tile" hover-class="is-pressed" bindtap="goBlocks">

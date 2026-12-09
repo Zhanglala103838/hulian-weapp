@@ -1,0 +1,9 @@
+<view class="x-radar custom-class" style="width: {{sizeStr}}; height: {{sizeStr}};">
+  <image
+    wx:if="{{svgUrl}}"
+    class="x-radar__img"
+    src="{{svgUrl}}"
+    mode="aspectFit"
+    style="width: {{sizeStr}}; height: {{sizeStr}};"
+  />
+</view>

@@ -20,10 +20,16 @@ function createSafeNavigator(options = {}) {
     tabPages = [],
     homeTab = '/pages/home/index',
     dedupMs = DEDUP_WINDOW_MS,
-    wxApi = typeof wx !== 'undefined' ? wx : null,
-    getPages = typeof getCurrentPages === 'function' ? getCurrentPages : () => [],
+    wxApi = null,
+    getPages = null,
     now = () => Date.now(),
   } = options
+
+  const resolveWx = () => wxApi || (typeof wx !== 'undefined' ? wx : null)
+  const resolvePages = () => {
+    const fn = getPages || (typeof getCurrentPages === 'function' ? getCurrentPages : null)
+    return typeof fn === 'function' ? fn() || [] : []
+  }
 
   const tabSet = new Set(tabPages.map(normalizePath))
   let _lastUrl = ''
@@ -36,10 +42,11 @@ function createSafeNavigator(options = {}) {
 
   function runWxNav(method, url) {
     return new Promise((resolve, reject) => {
-      if (!wxApi || typeof wxApi[method] !== 'function') {
+      const api = resolveWx()
+      if (!api || typeof api[method] !== 'function') {
         return reject(new Error(`safeNav: 缺少 ${method}`))
       }
-      wxApi[method]({
+      api[method]({
         url,
         success: () => resolve({ method, url }),
         fail: (err) => reject(err),
@@ -73,7 +80,7 @@ function createSafeNavigator(options = {}) {
     }
 
     // 2. 非 tabBar 页：页面栈满或显式 replace 走 redirectTo
-    const pages = getPages() || []
+    const pages = resolvePages()
     const method = replace || pages.length >= MAX_PAGE_STACK ? 'redirectTo' : 'navigateTo'
     return runWxNav(method, url)
       .catch(() => (method === 'navigateTo' ? runWxNav('redirectTo', url) : runWxNav('reLaunch', url)))
@@ -83,10 +90,11 @@ function createSafeNavigator(options = {}) {
   function goBackOrHome(fallbackTab, delta = 1) {
     const target = fallbackTab || homeTab
     const safeDelta = delta > 0 ? delta : 1
-    const pages = getPages() || []
-    if (pages.length > safeDelta && wxApi && typeof wxApi.navigateBack === 'function') {
+    const pages = resolvePages()
+    const api = resolveWx()
+    if (pages.length > safeDelta && api && typeof api.navigateBack === 'function') {
       return new Promise((resolve) => {
-        wxApi.navigateBack({
+        api.navigateBack({
           delta: safeDelta,
           success: () => resolve({ method: 'navigateBack', delta: safeDelta }),
           fail: () => navigate(target, { force: true }).then(resolve),
@@ -96,13 +104,18 @@ function createSafeNavigator(options = {}) {
     return navigate(target, { force: true })
   }
 
-  // 创建同步路由守卫（自动豁免目标拦截页自身，防 reLaunch 自跳自死循环）
-  function createGuard({ shouldBlock, blockUrl, entryRoutes = [] }) {
+  // 创建同步路由守卫（支持直接传目标 URL 字符串或 { shouldBlock, blockUrl, entryRoutes }；自动豁免目标拦截页自身，防死循环）
+  function createGuard(guardOpts) {
+    const normalizedOpts =
+      typeof guardOpts === 'string'
+        ? { shouldBlock: () => true, blockUrl: guardOpts, entryRoutes: [] }
+        : guardOpts || {}
+    const { shouldBlock, blockUrl, entryRoutes = [] } = normalizedOpts
     const blockPath = normalizePath(blockUrl)
     const entrySet = new Set(entryRoutes.map(normalizePath))
     return function checkGuard() {
       if (typeof shouldBlock !== 'function' || !shouldBlock()) return false
-      const pages = getPages() || []
+      const pages = resolvePages()
       const cur = pages.length ? normalizePath(pages[pages.length - 1].route) : ''
       if (cur === blockPath) return false // 自豁免
       // 冷启动单栈启动页优先 redirectTo，避免同步 reLaunch 偶发锁死滚动
@@ -112,7 +125,17 @@ function createSafeNavigator(options = {}) {
     }
   }
 
-  return { normalizePath, isTabPage, navigate, goBackOrHome, createGuard }
+  return { normalizePath, isTabPage, navigate, to: navigate, goBackOrHome, createGuard }
 }
 
-module.exports = { createSafeNavigator, normalizePath }
+const safeNav = createSafeNavigator()
+
+module.exports = {
+  createSafeNavigator,
+  normalizePath,
+  safeNav,
+  navigate: safeNav.navigate,
+  to: safeNav.to,
+  goBackOrHome: safeNav.goBackOrHome,
+  createGuard: safeNav.createGuard,
+}

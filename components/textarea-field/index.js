@@ -1,7 +1,15 @@
-// components/textarea-field/index.js — 多行文本域（支持字数统计、自适应高度与校验态）
+// components/textarea-field/index.js — 多行文本域（支持字数统计、自适应高度、最小高度与无框分组表单行）
 Component({
   properties: {
     label: { type: String, value: '' },
+    // 布局方向：'vertical'（标题在上）| 'horizontal'（标题在左，适合分组表单行）
+    layout: { type: String, value: 'vertical' },
+    // 横向布局时的标题列宽
+    labelWidth: { type: String, value: '136rpx' },
+    // 是否渲染独立描边与白底（置于分组卡片内时设为 false）
+    bordered: { type: Boolean, value: true },
+    // 自定义文本域最小高度（如 '280rpx'）
+    minHeight: { type: String, value: '' },
     required: { type: Boolean, value: false },
     value: {
       type: String,

@@ -70,3 +70,19 @@ test('subscribe 仅在锁定态边界变化时通知订阅者（联动 custom-ta
 
   assert.deepEqual(events, [true, false])
 })
+
+test('bindScrollContext 联动 Skyline ScrollViewContext.scrollEnabled', () => {
+  const lock = loadScrollLock({})
+  const ctx = { scrollEnabled: true }
+  const unbind = lock.bindScrollContext(ctx)
+
+  assert.equal(ctx.scrollEnabled, true)
+  lock.lock()
+  assert.equal(ctx.scrollEnabled, false)
+  lock.unlock()
+  assert.equal(ctx.scrollEnabled, true)
+
+  unbind()
+  lock.lock()
+  assert.equal(ctx.scrollEnabled, true)
+})

@@ -316,6 +316,27 @@
       </view>
     </view>
   </view>
+
+  <!-- 16. ticket-stub -->
+  <view wx:if="{{!focusComp || focusComp === 'ticket-stub'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">ticket-stub</view>
+      <view class="demo-card-desc">竖版撕口电子票券卡，半圆镂空撕口与核销信息区</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">电子入场凭证</view>
+        <x-ticket-stub
+          category="VIP PASS · ADMIT ONE"
+          title="年度开发者体验大会"
+          metaPrimary="12.20 周六 · 14:00"
+          metaSecondary="杭州 · 国际博览中心"
+          code="TK-2026-8801"
+          note="入场请出示此电子凭证扫码核销"
+        />
+      </view>
+    </view>
+  </view>
 </view>
 
 </view>

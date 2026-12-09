@@ -7,7 +7,7 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..')
 
 function cloneValue(val) {
   if (val === undefined || val === null || typeof val !== 'object') return val
-  if (Array.isArray(val)) return val.map(cloneValue)
+  if (Array.isArray(val)) return Array.from(val, cloneValue)
   const out = {}
   for (const k of Object.keys(val)) out[k] = cloneValue(val[k])
   return out
@@ -61,10 +61,28 @@ function transformEsmToCjs(code) {
     /^[ \t]*export[ \t]+function[ \t]+([A-Za-z0-9_$]+)[ \t]*\(/gm,
     (_, name) => `exports.${name} = ${name}; function ${name}(`
   )
+  // export { a, b as c }
+  out = out.replace(/^[ \t]*export[ \t]*\{([^}]+)\}[ \t]*;?/gm, (_, specs) => {
+    return specs
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((s) => {
+        const parts = s.split(/\s+as\s+/)
+        const local = parts[0].trim()
+        const exported = (parts[1] || parts[0]).trim()
+        return `exports.${exported} = ${local};`
+      })
+      .join(' ')
+  })
   return out
 }
 
 function createScrollLockMock() {
+  const listeners = new Set()
+  const notify = (locked) => {
+    listeners.forEach((fn) => fn(locked))
+  }
   return {
     lockCount: 0,
     get locked() {
@@ -72,15 +90,24 @@ function createScrollLockMock() {
     },
     lock() {
       this.lockCount += 1
+      if (this.lockCount === 1) notify(true)
     },
     unlock() {
-      if (this.lockCount > 0) this.lockCount -= 1
+      if (this.lockCount <= 0) return
+      this.lockCount -= 1
+      if (this.lockCount === 0) notify(false)
     },
     reset() {
+      if (this.lockCount === 0) return
       this.lockCount = 0
+      notify(false)
     },
-    subscribe() {
-      return () => {}
+    subscribe(fn) {
+      if (typeof fn !== 'function') return () => {}
+      listeners.add(fn)
+      return () => {
+        listeners.delete(fn)
+      }
     },
   }
 }

@@ -1,22 +1,51 @@
 /* eslint-disable */
 // types/utils.d.ts — 核心网络层、全局状态、Behaviors 与 Utils 模块类型声明
 
+export interface NormalizeConfig {
+  errField?: string;
+  errOkValues?: Array<number | string>;
+  codeField?: string;
+  codeOkValues?: Array<number | string>;
+  needLoginCodes?: Array<number | string>;
+  msgFields?: string[];
+  dataField?: string;
+}
+
 export interface NormalizedResponse<T = any> {
   ok: boolean;
   data: T | null;
   msg: string;
   raw?: any;
+  err?: any;
+  needLogin: boolean;
+}
+
+export interface SafeCallOptions {
+  config?: NormalizeConfig;
+  onToast?: (title: string) => void;
+  silent?: boolean;
+  errorMsg?: string;
+}
+
+export interface HttpRequestConfig {
+  url: string;
+  data?: any;
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+  header?: Record<string, string>;
+  skipAuth?: boolean;
+  timeout?: number;
+  silent?: boolean;
 }
 
 export interface HttpRequestOptions {
   header?: Record<string, string>;
   timeout?: number;
   skipAuth?: boolean;
-  bustCache?: boolean;
+  silent?: boolean;
 }
 
 export interface HttpClient {
-  request<T = any>(method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', url: string, data?: any, opts?: HttpRequestOptions): Promise<T>;
+  request<T = any>(config: HttpRequestConfig): Promise<T>;
   get<T = any>(url: string, params?: Record<string, any>, opts?: HttpRequestOptions): Promise<T>;
   post<T = any>(url: string, data?: any, opts?: HttpRequestOptions): Promise<T>;
   put<T = any>(url: string, data?: any, opts?: HttpRequestOptions): Promise<T>;
@@ -24,17 +53,33 @@ export interface HttpClient {
 }
 
 export interface CreateHttpOptions {
+  tokenHeader?: string;
   getToken?: () => string;
-  onUnauthorized?: (res: any) => void;
+  baseHeader?: Record<string, string>;
+  onUnauthorized?: () => void;
+  isUnauthorizedBody?: (data: any) => boolean;
+  onError?: (msg?: string) => void;
+  onMetrics?: (metric: {
+    url: string;
+    method: string;
+    statusCode: number;
+    durMs: number;
+    ok: boolean;
+    unauthorizedBody?: boolean;
+    networkFail?: boolean;
+    skipAuth?: boolean;
+    errMsg?: string;
+  }) => void;
   timeout?: number;
-  defaultHeaders?: Record<string, string>;
-  onMetric?: (metric: { url: string; method: string; statusCode: number; durationMs: number; ok: boolean }) => void;
+  noCache?: boolean;
+  silentStatuses?: number[];
 }
 
 export declare function createHttp(baseUrl: string, options?: CreateHttpOptions): HttpClient;
 
-export declare function handleRes<T = any>(res: any, cfg?: { mainOkErr?: number; subOkCodes?: number[] }): NormalizedResponse<T>;
-export declare function safeCall<T = any>(promise: Promise<any>, cfg?: { mainOkErr?: number; subOkCodes?: number[] }): Promise<NormalizedResponse<T>>;
+export declare function isNeedLogin(res: any, config?: NormalizeConfig): boolean;
+export declare function handleRes<T = any>(res: any, config?: NormalizeConfig): NormalizedResponse<T>;
+export declare function safeCall<T = any>(promise: Promise<any>, options?: SafeCallOptions): Promise<NormalizedResponse<T>>;
 
 export interface TokenManager {
   getToken(): string;
@@ -81,6 +126,14 @@ export interface TimerBag {
   readonly size: number;
 }
 
+export interface FontDescriptorInput {
+  family: string;
+  file?: string;
+  url?: string;
+  weight?: string;
+  style?: string;
+}
+
 export declare namespace HulianUtils {
   // utils/util.js
   function padZero(n: number | string): string;
@@ -91,6 +144,28 @@ export declare namespace HulianUtils {
   function debounce<T extends (...args: any[]) => any>(fn: T, wait?: number): (...args: Parameters<T>) => void;
   function throttle<T extends (...args: any[]) => any>(fn: T, wait?: number): (...args: Parameters<T>) => void;
   function rpx2px(rpx: number, windowWidth?: number): number;
+
+  // utils/url.js
+  function absUrl(url: string, serverUrl?: string): string;
+
+  // utils/fontLoader.js
+  function normalizeFontBase(baseUrl: string, subPath?: string): string;
+  function buildFontSources(
+    fonts: FontDescriptorInput[],
+    baseUrl: string,
+    subPath?: string
+  ): Array<{ family: string; weight: string; style: string; source: string }>;
+  function loadFontFaces(
+    fonts: FontDescriptorInput[],
+    options?: { baseUrl?: string; subPath?: string; global?: boolean; wxApi?: any }
+  ): Promise<boolean>;
+
+  // utils/qrcode.js
+  function createQrMatrix(text: string, correctLevel?: number): boolean[][];
+  function qrToSvgDataUri(
+    text: string,
+    options?: { correctLevel?: 'L' | 'M' | 'Q' | 'H' | number; margin?: number; colorDark?: string; colorLight?: string }
+  ): string;
 
   // utils/asyncGuards.js
   type UnwrapPromise<T> = T extends PromiseLike<infer U> ? U : T;
@@ -121,6 +196,7 @@ export declare namespace HulianUtils {
     unlock(): void;
     reset(): void;
     subscribe(listener: (locked: boolean) => void): () => void;
+    bindScrollContext(ctx: { scrollEnabled?: boolean; [key: string]: any }): () => void;
   }
 
   // utils/safeNav.js
@@ -129,6 +205,27 @@ export declare namespace HulianUtils {
     goBackOrHome(delta?: number): void;
     createGuard(loginUrl: string, checkFn: () => boolean): (targetUrl: string) => boolean;
   };
+
+  // utils/matchRoute.js
+  interface MatchRouteDynamicRule {
+    re: RegExp;
+    page: (match: RegExpExecArray) => string;
+    query?: (match: RegExpExecArray) => string;
+  }
+  interface MatchRouteConfig {
+    rootTab?: string;
+    tabRouteToPage?: Record<string, string>;
+    registeredPages?: string[] | Set<string>;
+    dynamicRoutes?: MatchRouteDynamicRule[];
+    routeAlias?: Record<string, string>;
+  }
+  interface ResolvedAppRoute {
+    url: string;
+    tab: boolean;
+  }
+  function resolveAppRoute(route: string, config?: MatchRouteConfig): ResolvedAppRoute | null;
+  function navByRoute(route: string, config?: MatchRouteConfig): void;
+  function pageUrl(key: string, query?: string): string;
 
   // utils/serverTime.js
   function createServerTime(options?: { probeUrl?: string; skewThresholdMs?: number; maxRttMs?: number }): {

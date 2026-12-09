@@ -1,0 +1,27 @@
+<root-portal enable="{{usePortal}}">
+  <view class="pp-mask {{visible ? 'pp-mask-visible' : ''}}" wx:if="{{mounted}}" catch:touchmove="noop">
+    <view class="pp" aria-role="dialog" aria-label="{{title}}">
+      <view class="pp-title">{{title}}</view>
+      <view class="pp-desc">
+        <text>{{descPrefix}}</text>
+        <text class="pp-link" catch:tap="openContract">{{contractName}}</text>
+        <text>{{descSuffix}}</text>
+      </view>
+      <view class="pp-actions">
+        <button class="pp-btn pp-btn-ghost" bindtap="onDisagree">
+          <x-icon aria-hidden="true" name="cross" size="32rpx" />
+          <text class="pp-btn-text">{{disagreeText}}</text>
+        </button>
+        <button
+          id="privacy-agree-btn"
+          class="pp-btn pp-btn-primary"
+          open-type="agreePrivacyAuthorization"
+          bindagreeprivacyauthorization="onAgree"
+        >
+          <x-icon aria-hidden="true" name="passed" size="32rpx" />
+          <text class="pp-btn-text">{{agreeText}}</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</root-portal>

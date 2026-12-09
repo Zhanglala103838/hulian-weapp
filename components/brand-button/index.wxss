@@ -1,67 +1,98 @@
-/* components/brand-button/index.wxss — 克制胶囊体系按钮 */
+/* components/brand-button/index.wxss — 品牌按钮（支持令牌定制圆角/主色/禁用态与加载转圈） */
 .brand-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-xs, 8rpx);
   width: max-content !important;
+  max-width: 100%;
+  box-sizing: border-box;
   margin-left: auto;
   margin-right: auto;
-  font-weight: 600;
+  font-weight: var(--brand-btn-weight, 600);
   letter-spacing: 0;
   text-align: center;
-  white-space: nowrap;
-  line-height: 1.2;
+  white-space: normal;
+  line-height: 1.35;
   transition: transform 0.18s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
 }
 
-.brand-btn:active {
+.brand-btn-text {
+  min-width: 0;
+  word-break: break-word;
+}
+
+.brand-btn-pressed {
   transform: scale(0.97);
   opacity: 0.86;
 }
 
 /* 尺寸 */
 .brand-btn-mini {
-  height: 64rpx;
-  padding: 0 32rpx;
-  border-radius: var(--radius-full, 9999rpx);
+  min-height: var(--brand-button-mini-height, 64rpx);
+  padding: var(--brand-button-mini-padding, 12rpx 32rpx);
+  border-radius: var(--brand-btn-radius, var(--radius-full, 9999rpx));
   font-size: var(--font-sm, 24rpx);
 }
 
 .brand-btn-normal {
-  height: 88rpx;
-  padding: 0 72rpx;
-  border-radius: var(--radius-full, 9999rpx);
+  min-height: var(--brand-btn-height, 88rpx);
+  padding: var(--brand-btn-padding, 16rpx 56rpx);
+  border-radius: var(--brand-btn-radius, var(--radius-full, 9999rpx));
   font-size: var(--font-md, 28rpx);
 }
 
 .brand-btn-full {
   width: 100% !important;
-  height: 92rpx;
-  padding: 0;
-  border-radius: var(--radius-full, 9999rpx);
+  min-height: var(--brand-btn-full-height, var(--brand-btn-height, 92rpx));
+  padding: var(--brand-btn-full-padding, 16rpx 32rpx);
+  border-radius: var(--brand-btn-radius, var(--radius-full, 9999rpx));
   font-size: var(--font-md, 28rpx);
 }
 
 /* 类型 */
 .brand-btn-primary {
-  background: var(--color-text, #1d1d1f);
-  color: var(--color-text-inverse, #ffffff);
+  background: var(--brand-btn-primary-bg, var(--color-text, #1d1d1f));
+  color: var(--brand-btn-primary-text, var(--color-text-inverse, #ffffff));
   box-shadow: var(--shadow-sm, 0 2rpx 8rpx rgba(29, 29, 31, 0.04));
 }
 
 .brand-btn-default {
-  background: var(--color-bg-subtle, #f2f1ee);
+  background: var(--brand-btn-default-bg, var(--color-bg-subtle, #f2f1ee));
   color: var(--color-text, #1d1d1f);
   border: 1rpx solid var(--color-border, rgba(29, 29, 31, 0.06));
 }
 
-/* 禁用 */
-.brand-btn.is-disabled {
-  background: var(--color-bg-subtle, #f2f1ee);
-  color: var(--color-text-disabled, #aeaeb2);
+/* 禁用 / 加载中 */
+.brand-btn.brand-btn-primary.is-disabled {
+  background: var(--brand-btn-primary-disabled-bg, var(--color-bg-subtle, #f2f1ee));
+  color: var(--brand-btn-primary-disabled-text, var(--color-text-disabled, #aeaeb2));
   border-color: transparent;
   box-shadow: none;
-  pointer-events: none;
+}
+
+.brand-btn.brand-btn-default.is-disabled {
+  background: var(--brand-btn-default-disabled-bg, var(--color-bg-subtle, #f2f1ee));
+  color: var(--color-text-disabled, #aeaeb2);
+  border-color: var(--color-border, rgba(29, 29, 31, 0.06));
+  box-shadow: none;
+}
+
+.brand-btn-spinner {
+  flex-shrink: 0;
+  width: 30rpx;
+  height: 30rpx;
+  box-sizing: border-box;
+  border: 3rpx solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full, 9999rpx);
+  animation: brand-btn-spin 0.8s linear infinite;
+}
+
+@keyframes brand-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .brand-btn::after {

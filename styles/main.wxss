@@ -8,6 +8,7 @@
 .flex-align { display: flex; align-items: center; }
 .flex-1 { flex: 1; min-width: 0; }
 .flex-wrap { flex-wrap: wrap; }
+.x-grid-cell { width: var(--grid-col-width, 100%); box-sizing: border-box; }
 
 .text-ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .text-ellipsis-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -134,4 +135,10 @@
 .pill-tag--success {
   background: var(--color-success-soft);
   color: var(--color-success);
+}
+
+/* 自定义 tabbar 底部占位（Skyline 下须置于根 scroll-view 末尾，防底栏遮挡末项点击） */
+.tabbar-safe-bottom {
+  height: var(--tabbar-occupy);
+  flex-shrink: 0;
 }

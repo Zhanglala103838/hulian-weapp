@@ -7,12 +7,12 @@
   closeable="{{ true }}"
   close-icon="x"
   z-index="200"
-  custom-style="max-height:85vh;background:var(--color-bg, #fafaf9);"
+  custom-style="max-height:85vh;overflow-y:auto;background:var(--color-bg, #fafaf9);"
   lock-scroll="{{ true }}"
   safe-area-inset-bottom="{{ true }}"
   bind:close="onClose"
 >
-  <view class="reg-popup-wrap" catchtouchmove="noop">
+  <view class="reg-popup-wrap">
     <!-- Logo（去业务化：原 OSS 品牌图 → slot，clone 项目放自己的 logo）+ 标题 -->
     <view class="reg-header">
       <view class="reg-logo-box">

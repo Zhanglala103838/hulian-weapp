@@ -1,8 +1,6 @@
-// components/brand-button/index.js — 品牌按钮
-// 源在嵌套 index/ 子目录，扁平化到 components/brand-button/index.*
-// 品牌蓝硬编码 rgba(0,103,192,1) → var(--color-primary)；size small/large 归一为 mini/normal
-// 保留 open-type=getPhoneNumber 透传：bind:tap 与 bind:getphonenumber 向上抛
+// components/brand-button/index.js — 品牌按钮（支持语义图标、loading 态与 getPhoneNumber 授权透传）
 Component({
+  externalClasses: ['custom-class'],
   properties: {
     // 按钮文案
     text: {
@@ -23,6 +21,23 @@ Component({
       type: Boolean,
       value: false,
     },
+    // 语义图标名（传空且 autoIcon=false 时仅展示纯文字；传 autoIcon=true 时自动补 arrow / phone-o）
+    icon: {
+      type: String,
+      value: '',
+    },
+    autoIcon: {
+      type: Boolean,
+      value: false,
+    },
+    loading: {
+      type: Boolean,
+      value: false,
+    },
+    loadingText: {
+      type: String,
+      value: '正在处理',
+    },
     // 透传原生 button 的 open-type，如 getPhoneNumber
     openType: {
       type: String,
@@ -30,12 +45,41 @@ Component({
     },
   },
 
+  data: {
+    iconName: '',
+    trailing: true,
+  },
+
+  observers: {
+    'icon, autoIcon, openType'(icon, autoIcon, openType) {
+      this._syncIcon(icon, autoIcon, openType)
+    },
+  },
+
+  lifetimes: {
+    attached() {
+      const p = this.properties
+      this._syncIcon(p.icon, p.autoIcon, p.openType)
+    },
+  },
+
   methods: {
+    _syncIcon(icon, autoIcon, openType) {
+      const clean = typeof icon === 'string' ? icon.trim() : ''
+      if (clean === 'none') {
+        this.setData({ iconName: '', trailing: true })
+        return
+      }
+      const iconName = clean || (autoIcon ? (openType === 'getPhoneNumber' ? 'phone-o' : 'arrow') : '')
+      const trailing = iconName === 'arrow' || iconName === 'chevron-right' || iconName === 'arrow-right'
+      this.setData({ iconName, trailing })
+    },
     onTap(e) {
-      if (this.properties.disabled) return
+      if (this.properties.disabled || this.properties.loading) return
       this.triggerEvent('tap', e.detail)
     },
     onGetPhoneNumber(e) {
+      if (this.properties.disabled || this.properties.loading) return
       this.triggerEvent('getphonenumber', e.detail)
     },
   },

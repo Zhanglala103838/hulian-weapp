@@ -16,6 +16,7 @@
     "x-popup-ad": "/components/popup-ad/index",
     "x-draggable-sheet": "/components/draggable-sheet/index",
     "x-action-sheet": "/components/action-sheet/index",
+    "x-privacy-popup": "/components/privacy-popup/index",
     "x-icon": "/components/icon/index"
   }
 }

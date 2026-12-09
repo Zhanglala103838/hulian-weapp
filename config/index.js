@@ -1,6 +1,7 @@
 // config/index.js — 环境配置（新项目 clone 后改这里的域名，refs README checklist）
 const config = {
   isTest: false, // true = 使用 mock 数据，生产必须 false
+  webviewAllowHosts: [], // 可选：web-view 允许加载的 HTTPS 域名白名单（如 ['example.com']，空数组表示放行所有合法 HTTPS 业务域名）
 }
 
 // __wxConfig.envVersion: develop=开发版 trial=体验版 release=正式版

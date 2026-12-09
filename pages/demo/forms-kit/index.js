@@ -141,6 +141,15 @@ Page({
 
     // 18. voice-record
     voiceStatus: '按住下方按钮开始模拟录音，上滑可取消',
+
+    // 20. pill-select
+    pillRoleOptions: [
+      { value: 'parent', label: '家长', sub: 'PARENT' },
+      { value: 'player', label: '成员', sub: 'MEMBER' },
+      { value: 'coach', label: '导师', sub: 'MENTOR' },
+      { value: 'staff', label: '组织方', sub: 'STAFF' },
+    ],
+    pillRoleValue: 'parent',
   },
 
   onUnload() {
@@ -304,5 +313,9 @@ Page({
   onDtpConfirm(e) {
     this.setData({ dtpValue: e.detail.value })
     wx.showToast({ title: `已选：${e.detail.value}`, icon: 'none' })
+  },
+
+  onPillRoleChange(e) {
+    this.setData({ pillRoleValue: e.detail.value })
   },
 })

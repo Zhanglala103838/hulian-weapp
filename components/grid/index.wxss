@@ -8,26 +8,18 @@
   box-sizing: border-box;
 }
 
-.x-grid--cols-2 > view,
-.x-grid--cols-2 > x-metric-card,
-.x-grid--cols-2 > x-card,
-.x-grid--cols-2 > x-spotlight-card {
-  width: 48.5%;
-  box-sizing: border-box;
+.x-grid--cols-1 {
+  --grid-col-width: 100%;
 }
 
-.x-grid--cols-3 > view,
-.x-grid--cols-3 > x-metric-card,
-.x-grid--cols-3 > x-card,
-.x-grid--cols-3 > x-spotlight-card {
-  width: 31.8%;
-  box-sizing: border-box;
+.x-grid--cols-2 {
+  --grid-col-width: 48.5%;
 }
 
-.x-grid--cols-4 > view,
-.x-grid--cols-4 > x-metric-card,
-.x-grid--cols-4 > x-card,
-.x-grid--cols-4 > x-spotlight-card {
-  width: 23.5%;
-  box-sizing: border-box;
+.x-grid--cols-3 {
+  --grid-col-width: 31.8%;
+}
+
+.x-grid--cols-4 {
+  --grid-col-width: 23.5%;
 }

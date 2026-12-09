@@ -13,9 +13,9 @@
   <view
     wx:elif="{{maskUrl}}"
     class="x-icon__svg"
-    style="width: {{sizeStr}}; height: {{sizeStr}}; {{color ? 'background-color: ' + color + ';' : ''}} -webkit-mask-image: {{maskUrl}}; mask-image: {{maskUrl}};"
+    style="width: {{sizeStr}}; height: {{sizeStr}}; {{color && color !== 'currentColor' && color !== 'inherit' ? 'background-color: ' + color + ';' : ''}} -webkit-mask-image: {{maskUrl}}; mask-image: {{maskUrl}};"
   ></view>
   <text wx:elif="{{fallbackText}}" class="x-icon__glyph" style="font-size: {{sizeStr}};">{{fallbackText}}</text>
   <view wx:if="{{dot}}" class="x-icon__dot"></view>
-  <view wx:elif="{{badge}}" class="x-icon__badge u-tabular-nums">{{badge}}</view>
+  <view wx:elif="{{badgeText}}" class="x-icon__badge u-tabular-nums">{{badgeText}}</view>
 </view>

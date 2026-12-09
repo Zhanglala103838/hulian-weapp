@@ -1,0 +1,17 @@
+<view class="x-ticket custom-class">
+  <view class="x-ticket__head head-class" style="{{headBg ? 'background: ' + headBg + ';' : ''}}">
+    <text wx:if="{{category}}" class="x-ticket__cat">{{category}}</text>
+    <text wx:if="{{title}}" class="x-ticket__title">{{title}}</text>
+    <text wx:if="{{metaPrimary}}" class="x-ticket__meta">{{metaPrimary}}</text>
+    <text wx:if="{{metaSecondary}}" class="x-ticket__meta x-ticket__meta--sub">{{metaSecondary}}</text>
+    <slot name="head"></slot>
+  </view>
+  <view class="x-ticket__body body-class">
+    <view class="x-ticket__notch x-ticket__notch--l" style="{{notchColor ? 'background: ' + notchColor + ';' : ''}}"></view>
+    <view class="x-ticket__notch x-ticket__notch--r" style="{{notchColor ? 'background: ' + notchColor + ';' : ''}}"></view>
+    <slot></slot>
+    <text wx:if="{{code}}" class="x-ticket__code">{{code}}</text>
+    <text wx:if="{{note}}" class="x-ticket__note">{{note}}</text>
+    <slot name="footer"></slot>
+  </view>
+</view>

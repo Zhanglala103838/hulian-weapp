@@ -1,6 +1,6 @@
 {
   "name": "hulian-weapp",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "license": "MIT",
   "description": "Hulian Weapp（瑚琏小程序）— 微信小程序原生优先组件库与工程基座（支持整仓起步与按需取用）",
   "keywords": [

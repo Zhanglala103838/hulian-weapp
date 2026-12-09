@@ -25,3 +25,17 @@ test('每条 violation 带 file/line/kind/snippet', () => {
     assert.ok(v.file && typeof v.line === 'number' && v.kind && v.snippet)
   }
 })
+
+// M-1 词界：`van-` 作为更长标识的内部子串（前接字母）不算 vant 引用
+test('M-1 词界：caravan-icon 等含 van- 子串的无关标识不误报', () => {
+  const { violations } = scanSkylineCompat(path.join(FIX, 'wordbound'))
+  assert.strictEqual(violations.length, 0)
+})
+
+// M-2 跨行：选择器与 `{` 分行时，属性选择器 / 通配符仍应命中
+test('M-2 跨行：选择器与 { 分行仍命中属性选择器/通配符', () => {
+  const { violations } = scanSkylineCompat(path.join(FIX, 'crossline'))
+  const kinds = new Set(violations.map((v) => v.kind))
+  assert.ok(kinds.has('attr-selector'), '跨行属性选择器应命中')
+  assert.ok(kinds.has('universal-selector'), '跨行通配符应命中')
+})

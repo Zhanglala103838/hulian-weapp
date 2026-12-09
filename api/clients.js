@@ -2,20 +2,29 @@
 import { createHttp } from './http'
 import { config } from '../config/index'
 import { store } from '../store/index'
+const { tokenManager } = require('./tokenManager')
+const { isNeedLogin } = require('./normalize')
+const safeNav = require('../utils/safeNav')
 
 function onUnauthorized() {
   store.clearAuth()
-  wx.navigateTo({ url: '/pages/login/index' })
+  safeNav.to('/pages/login/index')
+}
+
+function getAuthToken() {
+  return store.token || tokenManager.getToken()
 }
 
 export const mainHttp = createHttp(config.serverUrl, {
   tokenHeader: 'TOKEN',
-  getToken: () => store.token,
+  getToken: getAuthToken,
   onUnauthorized,
+  isUnauthorizedBody: isNeedLogin,
 })
 
 export const subHttp = createHttp(config.subServerUrl, {
   tokenHeader: 'Authorization',
-  getToken: () => store.token,
+  getToken: getAuthToken,
   onUnauthorized,
+  isUnauthorizedBody: isNeedLogin,
 })

@@ -4,7 +4,7 @@
   <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
   <view wx:if="{{!focusComp}}" class="demo-header">
     <view class="demo-header-title">表单</view>
-    <view class="demo-header-sub">6 个组件，品牌按钮 / 图片上传 / 地区选择 / 预约时间 / 协议勾选 / 搜索栏</view>
+    <view class="demo-header-sub">8 个组件，品牌按钮 / 图片上传 / 地区选择 / 预约时间 / 协议勾选 / 搜索栏 / 列表搜索 / 选择弹窗</view>
   </view>
 
   <!-- 1. brand-button -->
@@ -123,9 +123,43 @@
     </view>
   </view>
 
+  <!-- 7. list-search -->
+  <view wx:if="{{!focusComp || focusComp === 'list-search'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">list-search</view>
+      <view class="demo-card-desc">列表页紧凑搜索输入条，支持实时检索与一键清空</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">列表检索栏</view>
+        <view class="v-box">
+          <x-list-search value="{{listSearchVal}}" placeholder="搜索岗位或标签" bind:change="onListSearchInput" bind:reset="onListSearchClear" bind:search="onListSearchSubmit" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. select-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'select-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">select-popup</view>
+      <view class="demo-card-desc">可搜索单选、多选与多级级联选择半屏弹窗</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">可搜索单选弹窗</view>
+        <view class="v-box">
+          <x-button text="选择岗位方向" size="sm" round="{{true}}" bind:click="openSelectPopup" />
+          <view class="demo-note mt-sm">当前选择：{{selectPickedLabel || '未选择'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <!-- 浮层实例区 -->
   <x-area-picker-popup show="{{areaShow}}" bind:confirm="onAreaConfirm" bind:cancel="onAreaCancel" />
   <x-time-slot-picker show="{{tsShow}}" slots="{{tsSlots}}" bind:confirm="onTsConfirm" bind:close="onTsClose" />
+  <x-select-popup show="{{selectShow}}" title="选择岗位方向" value="{{selectVal}}" options="{{selectOptions}}" searchable="{{true}}" bind:select="onSelectConfirm" bind:close="closeSelectPopup" />
 </view>
 
 </view>

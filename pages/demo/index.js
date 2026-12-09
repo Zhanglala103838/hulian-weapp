@@ -50,13 +50,15 @@ const SEARCH_INDEX = [
   { name: 'expandable-text', catId: 'typography', catName: '排版文字', desc: '长文本多行折叠与展开' },
   { name: 'markdown-view', catId: 'typography', catName: '排版文字', desc: '轻量纯原生 Markdown 渲染器' },
 
-  // 表单业务组合（原有 6）
+  // 表单业务组合（原有 8）
   { name: 'brand-button', catId: 'form', catName: '表单组合', desc: '品牌胶囊按钮，支持手机号授权' },
   { name: 'image-upload-grid', catId: 'form', catName: '表单组合', desc: '九宫格选图上传与预览删除' },
   { name: 'area-picker-popup', catId: 'form', catName: '表单组合', desc: '省市区三级联动选择弹窗' },
   { name: 'time-slot-picker', catId: 'form', catName: '表单组合', desc: '预约日期与时段网格选择弹窗' },
   { name: 'protocol-agree-row', catId: 'form', catName: '表单组合', desc: '隐私协议勾选行与链接' },
   { name: 'search-bar', catId: 'form', catName: '表单组合', desc: '独立胶囊搜索栏，输入/只读模式' },
+  { name: 'list-search', catId: 'form', catName: '表单组合', desc: '列表页紧凑搜索输入条，支持清空与回车检索' },
+  { name: 'select-popup', catId: 'form', catName: '表单组合', desc: '可搜索单选/多选/多级级联选择半屏弹窗' },
 
   // 表单核心控件（18）
   { name: 'button', catId: 'forms-kit', catName: '表单控件', desc: '语义按钮，5 变体/微光/原生 openType' },
@@ -78,6 +80,7 @@ const SEARCH_INDEX = [
   { name: 'cascader', catId: 'forms-kit', catName: '表单控件', desc: '多级联动级联选择器' },
   { name: 'voice-record', catId: 'forms-kit', catName: '表单控件', desc: '按住说话语音录制，声波/上滑取消' },
   { name: 'datetime-picker', catId: 'forms-kit', catName: '表单控件', desc: '自定义滚轮日期时间选择器，支持 date/time/datetime' },
+  { name: 'pill-select', catId: 'forms-kit', catName: '表单控件', desc: 'Skyline 等宽多列双行胶囊单选/多选器' },
 
   // 导航业务（原有 8）
   { name: 'grid-nav', catId: 'nav', catName: '导航业务', desc: '金刚区宫格导航，支持角标' },
@@ -122,6 +125,7 @@ const SEARCH_INDEX = [
   { name: 'guarantee-bar', catId: 'data', catName: '数据业务', desc: '权益保障横条' },
   { name: 'submit-bar', catId: 'data', catName: '数据业务', desc: '提交订单结算栏，顶部提示条/合计金额/安全区' },
   { name: 'goods-action', catId: 'data', catName: '数据业务', desc: '商品详情底部导航，图标角标组/双色胶囊按钮' },
+  { name: 'ticket-stub', catId: 'data', catName: '数据业务', desc: '竖版撕口电子票券卡，半圆镂空打孔与核销区' },
 
   // 数据展示与可视化（20）
   { name: 'avatar', catId: 'data-kit', catName: '数据可视化', desc: '头像组件，首字兜底/在线状态点' },
@@ -144,8 +148,9 @@ const SEARCH_INDEX = [
   { name: 'tree-view', catId: 'data-kit', catName: '数据可视化', desc: '多级可折叠树形列表' },
   { name: 'watermark', catId: 'data-kit', catName: '数据可视化', desc: '防截屏平铺水印叠加层' },
   { name: 'credit-card', catId: 'data-kit', catName: '数据可视化', desc: '银行卡/会员卡精致展示卡' },
+  { name: 'radar-chart', catId: 'data-kit', catName: '数据可视化', desc: '零 Canvas 矢量多维能力雷达图' },
 
-  // 反馈浮层业务（原有 12）
+  // 反馈浮层业务（原有 13）
   { name: 'base-popup', catId: 'overlay', catName: '浮层业务', desc: '通用半屏弹窗，把手与锁滚' },
   { name: 'draggable-sheet', catId: 'overlay', catName: '浮层业务', desc: 'WXS 跟手拖拽半屏抽屉' },
   { name: 'action-sheet', catId: 'overlay', catName: '浮层业务', desc: 'Apple 式底部操作菜单' },
@@ -153,6 +158,7 @@ const SEARCH_INDEX = [
   { name: 'page-access-guard', catId: 'overlay', catName: '浮层业务', desc: '页面访问权限与封禁守卫' },
   { name: 'float-menu', catId: 'overlay', catName: '浮层业务', desc: '可拖拽吸边悬浮球，安全留白' },
   { name: 'policy-agreement-popup', catId: 'overlay', catName: '浮层业务', desc: '多协议正文阅读与同意弹窗' },
+  { name: 'privacy-popup', catId: 'overlay', catName: '浮层业务', desc: '微信原生隐私授权按需拦截半屏弹窗' },
   { name: 'success-dialog', catId: 'overlay', catName: '浮层业务', desc: '操作成功反馈弹窗' },
   { name: 'rule-dialog', catId: 'overlay', catName: '浮层业务', desc: '富文本规则弹窗，两阶段动画' },
   { name: 'register-form-popup', catId: 'overlay', catName: '浮层业务', desc: '会员注册表单半屏弹窗' },
@@ -211,9 +217,11 @@ const SEARCH_INDEX = [
   // 页面级与生成（原有）
   { name: 'nav-bar', catId: 'page', catName: '页面级', desc: '吸顶磨砂自定义顶栏，胶囊对齐' },
   { name: 'fixed-bottom-btn', catId: 'page', catName: '页面级', desc: '吸底操作栏，协议/价格/状态变形' },
+  { name: 'bottom-bar', catId: 'page', catName: '页面级', desc: 'Skyline 安全吸底插槽栏，root-portal 字面色与占位' },
   { name: 'role-nav-bar', catId: 'page', catName: '页面级', desc: '角色工作台顶栏' },
   { name: 'poster', catId: 'gen', catName: '生成', desc: 'Canvas 海报绘制引擎' },
   { name: 'share-poster', catId: 'gen', catName: '生成', desc: '分享方式 + 海报预览与保存相册' },
+  { name: 'qr-code', catId: 'gen', catName: '生成', desc: '零 Canvas 矢量二维码展示器，支持中心徽标' },
 ]
 
 const CAT_DEFS = [

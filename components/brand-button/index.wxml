@@ -1,9 +1,19 @@
 <button
-  class="brand-btn brand-btn-{{size}} brand-btn-{{type}} {{disabled ? 'is-disabled' : ''}}"
-  open-type="{{openType}}"
+  class="brand-btn custom-class brand-btn-{{size}} brand-btn-{{type}} {{disabled || loading ? 'is-disabled' : ''}}"
+  open-type="{{disabled || loading ? '' : openType}}"
+  disabled="{{disabled || loading}}"
+  aria-label="{{loading ? (loadingText || text) : text}}"
   bindgetphonenumber="onGetPhoneNumber"
   catchtap="onTap"
-  hover-class="none"
+  hover-class="{{disabled || loading ? 'none' : 'brand-btn-pressed'}}"
 >
-  {{text}}
+  <block wx:if="{{!trailing && (iconName || loading)}}">
+    <view wx:if="{{loading}}" class="brand-btn-spinner" aria-hidden="true"></view>
+    <x-icon wx:elif="{{iconName}}" aria-hidden="true" name="{{iconName}}" size="32rpx" />
+  </block>
+  <text class="brand-btn-text">{{loading ? (loadingText || text) : text}}</text>
+  <block wx:if="{{trailing && (iconName || loading)}}">
+    <view wx:if="{{loading}}" class="brand-btn-spinner" aria-hidden="true"></view>
+    <x-icon wx:elif="{{iconName}}" aria-hidden="true" name="{{iconName}}" size="32rpx" />
+  </block>
 </button>

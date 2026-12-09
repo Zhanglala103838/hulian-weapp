@@ -9,6 +9,8 @@
     "x-area-picker-popup": "/components/area-picker-popup/index",
     "x-time-slot-picker": "/components/time-slot-picker/index",
     "x-protocol-agree-row": "/components/protocol-agree-row/index",
-    "x-search-bar": "/components/search-bar/index"
+    "x-search-bar": "/components/search-bar/index",
+    "x-list-search": "/components/list-search/index",
+    "x-select-popup": "/components/select-popup/index"
   }
 }

@@ -1,4 +1,4 @@
-// components/input-field/index.js — 语义单行输入框
+// components/input-field/index.js — 语义单行输入框（支持独立描边块与分组无框横向表单行）
 Component({
   options: {
     multipleSlots: true,
@@ -6,6 +6,12 @@ Component({
 
   properties: {
     label: { type: String, value: '' },
+    // 布局方向：'vertical'（标题在上）| 'horizontal'（标题在左，适合分组表单行）
+    layout: { type: String, value: 'vertical' },
+    // 横向布局时的标题列宽
+    labelWidth: { type: String, value: '136rpx' },
+    // 是否渲染独立描边与白底（置于分组卡片内时设为 false）
+    bordered: { type: Boolean, value: true },
     required: { type: Boolean, value: false },
     value: { type: String, value: '' },
     placeholder: { type: String, value: '请输入' },

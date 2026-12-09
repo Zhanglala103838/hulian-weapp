@@ -5,6 +5,7 @@
     "x-nav-bar": "/components/nav-bar/index",
     "x-button": "/components/button/index",
     "x-poster": "/components/poster/index",
-    "x-share-poster": "/components/share-poster/index"
+    "x-share-poster": "/components/share-poster/index",
+    "x-qr-code": "/components/qr-code/index"
   }
 }

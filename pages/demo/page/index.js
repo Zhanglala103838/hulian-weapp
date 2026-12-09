@@ -8,6 +8,7 @@ Page({
   data: {
     navCompact: false,
     showBottomBar: false,
+    showPortalBar: false,
     agreed: false,
     roleNavName: '张三',
   },
@@ -18,6 +19,9 @@ Page({
 
   toggleBottomBar() {
     this.setData({ showBottomBar: !this.data.showBottomBar })
+  },
+  togglePortalBar() {
+    this.setData({ showPortalBar: !this.data.showPortalBar })
   },
   onBottomBtnTap() {
     if (!this.data.agreed) {

@@ -1,0 +1,29 @@
+<view class="x-pill-select custom-class" style="gap: {{gap}};">
+  <view
+    class="x-pill-row"
+    style="gap: {{gap}};"
+    wx:for="{{rows}}"
+    wx:for-item="row"
+    wx:for-index="ridx"
+    wx:key="id"
+  >
+    <block wx:for="{{row.items}}" wx:for-item="item" wx:for-index="cidx" wx:key="value">
+      <view wx:if="{{item.placeholder}}" class="x-pill-placeholder"></view>
+      <view
+        wx:else
+        class="x-pill item-class {{item.selected ? 'is-selected active-class' : ''}} {{(disabled || item.disabled) ? 'is-disabled' : ''}}"
+        style="{{item.selected && activeBg ? 'background: ' + activeBg + ';' : ''}}{{item.selected && activeBorder ? 'border-color: ' + activeBorder + ';' : ''}}{{item.selected && activeColor ? 'color: ' + activeColor + ';' : ''}}"
+        data-ridx="{{ridx}}"
+        data-cidx="{{cidx}}"
+        bindtap="onItemTap"
+      >
+        <text class="x-pill__label">{{item.label}}</text>
+        <text
+          wx:if="{{item.sub}}"
+          class="x-pill__sub sub-class"
+          style="{{item.selected && activeColor ? 'color: ' + activeColor + ';' : ''}}"
+        >{{item.sub}}</text>
+      </view>
+    </block>
+  </view>
+</view>

@@ -3,7 +3,8 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
-const { loadRegistry, resolveClosure, executeInit, executeAdd } = require('../scripts/cli')
+const { loadRegistry, resolveClosure, executeInit, executeAdd, executeSync } = require('../scripts/cli')
+const QRCode = require('../utils/qrcode')
 const { mapPropTsType, renderComponentsDts, buildVsCodeHtmlData } = require('../scripts/generate-types')
 const { checkDocSync } = require('../scripts/check-doc-sync')
 
@@ -85,6 +86,93 @@ test('CLI 按需拷贝落盘：init + add 幂等保护已有文件、生成子�
     })
     assert.equal(addAgain.report.created.length, 0)
     assert.ok(addAgain.report.skipped.length > 0)
+
+    // hulian.json 记录已安装组件，且 executeSync 可一键同步更新已安装组件但不覆盖品牌 tokens.wxss
+    const manifest = JSON.parse(fs.readFileSync(path.join(tmpDir, 'hulian.json'), 'utf8'))
+    assert.deepEqual(manifest.components, ['action-sheet', 'icon'])
+    const syncRes = executeSync({ registry, targetRoot: tmpDir })
+    assert.equal(syncRes.ok, true)
+    assert.ok(syncRes.report.overwritten.length > 0)
+    assert.equal(fs.readFileSync(tokenPath, 'utf8'), '/* custom brand tokens */\n')
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
+})
+
+test('QRCode 纯 JS 矩阵与 SVG Data-URI 生成（零 Canvas 依赖）', () => {
+  const matrix = QRCode.createMatrix('FFC-P-2016-0091', QRCode.CorrectLevel.H)
+  assert.ok(Array.isArray(matrix) && matrix.length >= 21)
+  assert.equal(matrix.length, matrix[0].length)
+
+  const uri = QRCode.toSvgDataUri('FFC-P-2016-0091', {
+    correctLevel: 'H',
+    colorDark: '#0E1F18',
+    colorLight: '#FFFCF1',
+  })
+  assert.ok(uri.startsWith('data:image/svg+xml,'))
+  const decoded = decodeURIComponent(uri.slice('data:image/svg+xml,'.length))
+  assert.match(decoded, /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)
+  assert.match(decoded, /fill="#0E1F18"/)
+  assert.match(decoded, /fill="#FFFCF1"/)
+
+  // 恶意引号/尖括号属性注入过滤
+  const safeUri = QRCode.toSvgDataUri('SAFE-CHECK', {
+    colorDark: '#111" onload="alert(1)',
+    colorLight: '<script>#fff',
+  })
+  const safeSvg = decodeURIComponent(safeUri.slice('data:image/svg+xml,'.length))
+  assert.equal(safeSvg.includes('<script>'), false)
+  assert.equal(safeSvg.includes('" onload='), false)
+})
+
+test('CLI hulian.json 自定义目录契约：componentsDir / stylesDir 路径重写、types=false 与路径越界拦截', () => {
+  const registry = loadRegistry()
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hulian-cli-custom-'))
+  try {
+    fs.writeFileSync(
+      path.join(tmpDir, 'hulian.json'),
+      JSON.stringify(
+        {
+          componentsDir: 'src/components',
+          stylesDir: 'design-styles',
+          types: false,
+          components: [],
+        },
+        null,
+        2
+      ),
+      'utf8'
+    )
+
+    const addRes = executeAdd({
+      registry,
+      request: { components: ['share-poster'] },
+      targetRoot: tmpDir,
+    })
+    assert.equal(addRes.ok, true)
+    assert.equal(addRes.componentsDir, 'src/components')
+    assert.ok(fs.existsSync(path.join(tmpDir, 'design-styles', 'tokens.wxss')))
+    assert.ok(fs.existsSync(path.join(tmpDir, 'src', 'components', 'share-poster', 'index.js')))
+    assert.equal(fs.existsSync(path.join(tmpDir, 'types', 'hulian-components.d.ts')), false, 'types=false 时不应生成 .d.ts')
+
+    // 嵌套深度变为 2 层（src/components/<name>）时，组件内相对 utils 引用与子组件路径应自动修正
+    const copiedJson = fs.readFileSync(path.join(tmpDir, 'src', 'components', 'share-poster', 'index.json'), 'utf8')
+    assert.equal(copiedJson.includes('"/components/'), false)
+    const copiedJs = fs.readFileSync(path.join(tmpDir, 'src', 'components', 'share-poster', 'index.js'), 'utf8')
+    assert.match(copiedJs, /\.\.\/\.\.\/\.\.\/utils\/scrollLock/)
+
+    const syncRes = executeSync({ registry, targetRoot: tmpDir })
+    assert.equal(syncRes.ok, true)
+
+    // 路径越界拦截
+    fs.writeFileSync(
+      path.join(tmpDir, 'hulian.json'),
+      JSON.stringify({ componentsDir: '../outside-escape', components: ['button'] }),
+      'utf8'
+    )
+    assert.throws(() => {
+      executeAdd({ registry, request: { components: ['button'] }, targetRoot: tmpDir })
+    }, /越出目标项目根目录/)
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true })
   }
@@ -143,6 +231,54 @@ test('文档同步守卫 checkDocSync：可精准拦截滞后的 README 与官�
     assert.ok(kinds.includes('stale-readme-components'))
     assert.ok(kinds.includes('legacy-readme-count'))
     assert.ok(kinds.includes('stale-site-hero-stat'))
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  }
+})
+
+test('CLI hulian.json exclude 排除保护：不覆盖下游同名业务自研组件且 sync 仅同步显式声明闭包', () => {
+  const registry = loadRegistry()
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hulian-cli-exclude-'))
+  try {
+    // 预置下游自己的定制 radar-chart 和 empty-state（与母版同名但实现不同）
+    fs.mkdirSync(path.join(tmpDir, 'components', 'radar-chart'), { recursive: true })
+    fs.writeFileSync(path.join(tmpDir, 'components', 'radar-chart', 'index.js'), '// custom canvas radar\n', 'utf8')
+    fs.mkdirSync(path.join(tmpDir, 'components', 'empty-state'), { recursive: true })
+    fs.writeFileSync(path.join(tmpDir, 'components', 'empty-state', 'index.js'), '// custom mascot empty\n', 'utf8')
+
+    fs.writeFileSync(
+      path.join(tmpDir, 'hulian.json'),
+      JSON.stringify(
+        {
+          componentsDir: 'components',
+          stylesDir: 'styles',
+          types: true,
+          exclude: ['empty-state', 'radar-chart'],
+          components: [],
+        },
+        null,
+        2
+      ),
+      'utf8'
+    )
+
+    // select-popup 传递依赖 base-popup、empty-state、icon；因 empty-state 在 exclude 中，不应覆盖下游 empty-state
+    const addRes = executeAdd({
+      registry,
+      request: { components: ['select-popup', 'radar-chart'] },
+      targetRoot: tmpDir,
+      overwrite: true,
+    })
+    assert.equal(addRes.ok, true)
+    assert.ok(fs.existsSync(path.join(tmpDir, 'components', 'select-popup', 'index.js')))
+    assert.ok(fs.existsSync(path.join(tmpDir, 'components', 'base-popup', 'index.js')))
+    assert.equal(fs.readFileSync(path.join(tmpDir, 'components', 'empty-state', 'index.js'), 'utf8'), '// custom mascot empty\n')
+    assert.equal(fs.readFileSync(path.join(tmpDir, 'components', 'radar-chart', 'index.js'), 'utf8'), '// custom canvas radar\n')
+
+    const syncRes = executeSync({ registry, targetRoot: tmpDir })
+    assert.equal(syncRes.ok, true)
+    assert.equal(fs.readFileSync(path.join(tmpDir, 'components', 'empty-state', 'index.js'), 'utf8'), '// custom mascot empty\n')
+    assert.equal(fs.readFileSync(path.join(tmpDir, 'components', 'radar-chart', 'index.js'), 'utf8'), '// custom canvas radar\n')
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true })
   }

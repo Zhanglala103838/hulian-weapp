@@ -1,20 +1,24 @@
-<root-portal enable="{{true}}">
+<root-portal enable="{{usePortal}}">
   <view
     wx:if="{{show}}"
-    class="x-popup-root x-popup-root--{{position}}"
-    style="z-index: {{zIndex}};"
-    catchtouchmove="{{lockScroll ? 'noop' : ''}}"
+    class="x-popup-root theme-root x-popup-root--{{position}}"
+    style="{{themeStyle ? themeStyle + ';' : ''}}z-index: {{zIndex}};"
   >
     <view
       wx:if="{{overlay}}"
       class="x-popup-overlay"
       style="{{overlayStyle}}"
       catchtap="onClickOverlay"
+      catchtouchmove="{{lockScroll ? 'noop' : ''}}"
     ></view>
     <view
-      class="x-popup-panel x-popup-panel--{{position}} {{round ? 'x-popup-panel--round' : ''}} {{safeAreaInsetBottom && position === 'bottom' ? 'x-popup-panel--safe-bottom' : ''}} {{safeAreaInsetTop && position === 'top' ? 'x-popup-panel--safe-top' : ''}}"
-      style="{{height ? 'height: ' + height + '%;' : ''}}{{customStyle}}"
+      class="x-popup-panel custom-class x-popup-panel--{{position}} {{round ? 'x-popup-panel--round' : ''}} {{safeAreaInsetBottom && position === 'bottom' ? 'x-popup-panel--safe-bottom' : ''}} {{safeAreaInsetTop && position === 'top' ? 'x-popup-panel--safe-top' : ''}} {{safeAreaTabBar ? 'x-popup-panel--safe-tab' : ''}} {{dragging ? 'is-dragging' : ''}}"
+      style="{{height ? 'height: ' + height + '%;' : ''}}{{customStyle}}{{dragStyle ? '; ' + dragStyle : ''}}"
       catchtap="noop"
+      bindtouchstart="onSheetTouchStart"
+      bindtouchmove="onSheetTouchMove"
+      bindtouchend="onSheetTouchEnd"
+      bindtouchcancel="onSheetTouchCancel"
     >
       <view
         wx:if="{{closeable && !title}}"

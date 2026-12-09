@@ -63,3 +63,23 @@
    - `wx.setClipboardData` 成功后若要弹自定义 Toast，先 `wx.hideToast()` 压掉系统默认提示；
    - `@vant/weapp` 若遇到体验评分报 `auto-focus` 废弃或审核报 `wx.chooseMessageFile`，需在构建 npm 后核查处理（`npm run check:pitfalls` 已内置静态拦截）。
 6. **AR / WebGL / 图表实例内存防泄漏**：页面 `onUnload` / 组件 `detached` 必须取消 `requestAnimationFrame`、释放 `VKSession` / `renderer.dispose()` / `gl.deleteTexture()` 与模块级图表实例引用；禁止在 30fps 渲染循环内每帧 `setData`。
+
+---
+
+## 五、Skyline 渲染引擎真机实战避坑（来自业务项目实机回流）
+
+1. **框架 `custom-tab-bar` 在 Skyline 下三坑不可用**：
+   - Skyline 不自动将框架 `custom-tab-bar` 固定到底部，读不到 `page {}` CSS 变量，且真机偶发点击不触发；
+   - **正确做法**：保留 `custom-tab-bar/` 空壳以兼容 `wx.switchTab`，在各 Tab 页内挂载 `<x-skyline-tab-bar>`（内部 `<root-portal>` + `position: fixed` + 字面色值 + 静态 `selected` 零闪烁）。
+2. **Skyline 无页面级滚动与锁滚替代**：
+   - `wx.pageScrollTo`、`wx.setPageStyle({ overflow })` 与 `selectViewport().scrollOffset` 在 Skyline 下无效；
+   - **正确做法**：页面滚动内容置于根 `<scroll-view scroll-y enhanced>` 内，锁滚通过 `scrollLock.bindScrollContext(scrollViewNode)` 联动 `scrollEnabled`，吸底操作条统一用 `<x-bottom-bar>`（`<root-portal>` + 字面色值）。
+3. **Skyline WXSS 布局与文字截断四大边界**：
+   - **禁止通配符 `*` 与属性选择器 `[attr]`**：全局 `box-sizing: border-box` 用显式标签列表（已内置于 `app.wxss`）；
+   - **`flex-basis` 不支持 `%` 与 `calc()`，且无通用 CSS Grid**：等宽多列宫格改用嵌套行 + `flex: 1`（或直接用 `<x-pill-select>`）；
+   - **`flex-direction: column` 子项横向拉伸不稳定**：竖排卡片列表容器优先块级流或显式 `width: 100%`；
+   - **Flex 行内 `<text>` 单行省略号失效**：直接在 `<text>` 上写 `flex: 1; min-width: 0` 在 Skyline 下不会收缩，必须外包一层 `<view style="flex: 1; width: 0; min-width: 0; overflow: hidden">` 再内嵌 `display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis` 的 `<text>`；
+   - **横向 `<scroll-view scroll-x>`**：不可直接在 `scroll-view` 上写 `display: flex`，须给 `scroll-view` 显式高度，内部包一层 `display: flex; flex-direction: row` 轨道容器。
+4. **Skyline 自定义字体与零 Canvas 矢量图表**：
+   - `@font-face` 仅支持 `.ttf` 且不支持本地相对路径 → 使用 `node scripts/gen-fonts-wxss.js` 生成 base64 内联 `styles/fonts.wxss` 并在 `packOptions.ignore` 排除原始 `.ttf`；
+   - 雷达图、二维码等优先走零 Canvas 的 SVG Data-URI `<image>`（`<x-radar-chart>` / `<x-qr-code>`），彻底规避 `<canvas>` 在 Skyline 开发者工具与同层渲染下的兼容问题。

@@ -5,6 +5,7 @@
     "x-nav-bar": "/components/nav-bar/index",
     "x-button": "/components/button/index",
     "x-fixed-bottom-btn": "/components/fixed-bottom-btn/index",
+    "x-bottom-bar": "/components/bottom-bar/index",
     "x-role-nav-bar": "/components/role-nav-bar/index",
     "x-icon": "/components/icon/index"
   }

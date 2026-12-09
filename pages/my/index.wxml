@@ -46,7 +46,7 @@
   <!-- 3. 极细发丝资产指标带 -->
   <view class="my-asset-strip mt-lg">
     <view class="my-asset-cell" hover-class="is-pressed" bindtap="goTab" data-url="/pages/demo/index">
-      <view class="my-asset-val u-tabular-nums"><x-number-ticker value="{{184}}" decimals="{{0}}" /></view>
+      <view class="my-asset-val u-tabular-nums"><x-number-ticker value="{{192}}" decimals="{{0}}" /></view>
       <text class="my-asset-key">原生组件</text>
     </view>
     <view class="my-asset-sep"></view>

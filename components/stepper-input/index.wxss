@@ -6,7 +6,7 @@
 .x-step {
   display: inline-flex;
   align-items: center;
-  border-radius: var(--radius-control, 20rpx);
+  border-radius: var(--stepper-border-radius, var(--radius-control, 20rpx));
   border: 1rpx solid var(--color-border-strong, rgba(29, 29, 31, 0.14));
   background: var(--color-bg-card, #ffffff);
   overflow: hidden;
@@ -18,12 +18,12 @@
 }
 
 .x-step--md {
-  height: 72rpx;
+  height: var(--stepper-input-height, 72rpx);
 }
 
 .x-step--sm {
   height: 58rpx;
-  border-radius: var(--radius-sm, 12rpx);
+  border-radius: var(--stepper-border-radius, var(--radius-sm, 12rpx));
 }
 
 .x-step__btn {
@@ -31,13 +31,13 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  background: var(--color-bg-subtle, #f2f1ee);
-  color: var(--color-text, #1d1d1f);
+  background: var(--stepper-background-color, var(--color-bg-subtle, #f2f1ee));
+  color: var(--stepper-button-icon-color, var(--color-text, #1d1d1f));
   transition: opacity 150ms ease;
 }
 
 .x-step--md .x-step__btn {
-  width: 72rpx;
+  width: var(--stepper-input-height, 72rpx);
 }
 
 .x-step--sm .x-step__btn {
@@ -60,15 +60,15 @@
 
 .x-step__input {
   text-align: center;
-  font-size: var(--font-md, 28rpx);
+  font-size: var(--stepper-input-font-size, var(--font-md, 28rpx));
   font-weight: var(--font-semibold, 600);
-  color: var(--color-text, #1d1d1f);
+  color: var(--stepper-input-text-color, var(--color-text, #1d1d1f));
   font-variant-numeric: tabular-nums;
 }
 
 .x-step--md .x-step__input {
-  width: 96rpx;
-  height: 72rpx;
+  width: var(--stepper-input-width, 96rpx);
+  height: var(--stepper-input-height, 72rpx);
 }
 
 .x-step--sm .x-step__input {

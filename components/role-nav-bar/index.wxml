@@ -1,7 +1,7 @@
 <!-- 角色工作台顶部导航栏 -->
 <view class="role-nav-bar">
   <view class="status-bar-placeholder" style="height: {{statusBarHeight}}px;"></view>
-  <view class="nav-bar-content">
+  <view class="nav-bar-content" style="{{showRight ? 'padding-right: ' + capsulePadRight + 'px;' : ''}}">
     <view class="nav-bar-left">
       <text class="nav-bar-title">{{title}}</text>
       <text class="nav-bar-name">{{displayName}}</text>

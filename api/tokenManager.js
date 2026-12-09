@@ -99,4 +99,6 @@ function createTokenManager(options = {}) {
   }
 }
 
-module.exports = { createTokenManager }
+const tokenManager = createTokenManager()
+
+module.exports = { createTokenManager, tokenManager }

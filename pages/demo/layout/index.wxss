@@ -1,6 +1,8 @@
 @import "../shared.wxss";
 
 .layout-pill {
+  width: var(--grid-col-width, auto);
+  box-sizing: border-box;
   padding: 14rpx 24rpx;
   border-radius: var(--radius-sm, 12rpx);
   background: var(--color-bg-subtle, #f2f1ee);

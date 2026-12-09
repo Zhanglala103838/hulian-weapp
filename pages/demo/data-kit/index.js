@@ -109,6 +109,16 @@ Page({
 
     // credit-card
     cardTier: 'dark',
+
+    // radar-chart
+    radarIndicators: [
+      { label: '速度', value: 75 },
+      { label: '耐力', value: 68 },
+      { label: '力量', value: 62 },
+      { label: '灵敏', value: 82 },
+      { label: '协调', value: 78 },
+      { label: '弹跳', value: 85 },
+    ],
   },
 
   onPageScroll(e) {

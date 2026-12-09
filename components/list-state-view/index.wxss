@@ -18,6 +18,25 @@
   padding-bottom: 100rpx;
 }
 
+.lsv-compact {
+  padding-top: var(--space-lg, 32rpx);
+  padding-bottom: var(--space-lg, 32rpx);
+}
+
+.lsv-illustration {
+  width: 200rpx;
+  height: 220rpx;
+}
+
+.lsv-retry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs, 8rpx);
+  margin-top: var(--space-sm, 16rpx);
+  font-size: var(--font-sm, 24rpx);
+  color: var(--color-primary, #2f5ce0);
+}
+
 .lsv-tip {
   margin-top: var(--space-md);
   color: var(--color-text-secondary);

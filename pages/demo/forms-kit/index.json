@@ -21,6 +21,7 @@
     "x-select-field": "/components/select-field/index",
     "x-cascader": "/components/cascader/index",
     "x-voice-record": "/components/voice-record/index",
-    "x-datetime-picker": "/components/datetime-picker/index"
+    "x-datetime-picker": "/components/datetime-picker/index",
+    "x-pill-select": "/components/pill-select/index"
   }
 }

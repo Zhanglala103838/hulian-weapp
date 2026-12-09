@@ -1,0 +1,31 @@
+/* components/qr-code/index.wxss — 零 Canvas 矢量二维码容器 */
+.x-qr {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md, 20rpx);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.x-qr__img {
+  display: block;
+}
+
+.x-qr__badge {
+  position: absolute;
+  min-width: 64rpx;
+  height: 64rpx;
+  padding: 0 14rpx;
+  border-radius: var(--radius-sm, 12rpx);
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, #ffffff);
+  border: 4rpx solid var(--color-bg-card, #ffffff);
+  font-size: var(--font-sm, 24rpx);
+  font-weight: var(--font-bold, 700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}

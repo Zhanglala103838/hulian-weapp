@@ -10,16 +10,20 @@
   white-space: nowrap;
 }
 
+.x-tag--square {
+  border-radius: var(--tag-border-radius, var(--radius-xs, 8rpx));
+}
+
 .x-tag--sm {
-  height: 38rpx;
-  padding: 0 14rpx;
-  font-size: 20rpx;
+  min-height: 38rpx;
+  padding: var(--tag-padding, 4rpx 14rpx);
+  font-size: var(--tag-font-size, 20rpx);
 }
 
 .x-tag--md {
-  height: 46rpx;
-  padding: 0 20rpx;
-  font-size: 22rpx;
+  min-height: 46rpx;
+  padding: var(--tag-padding, 6rpx 20rpx);
+  font-size: var(--tag-font-size, 22rpx);
 }
 
 /* soft（默认柔和底） */

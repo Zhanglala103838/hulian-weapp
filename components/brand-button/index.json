@@ -1,3 +1,6 @@
 {
-  "component": true
+  "component": true,
+  "usingComponents": {
+    "x-icon": "/components/icon/index"
+  }
 }

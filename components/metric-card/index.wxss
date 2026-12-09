@@ -1,9 +1,12 @@
 /* components/metric-card/index.wxss — 指标统计卡 */
 :host {
   display: block;
+  width: var(--grid-col-width, auto);
+  box-sizing: border-box;
 }
 
 .mc-root {
+  --grid-col-width: auto;
   padding: var(--space-3, 24rpx) var(--space-4, 32rpx);
   border-radius: var(--radius-control, 20rpx);
   background: var(--color-bg-card, #ffffff);

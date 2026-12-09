@@ -8,6 +8,8 @@ Page({
   data: {
     navCompact: false,
     showPoster: false,
+    posterPalette: {},
+    posterImg: '',
     sharePosterShow: false,
     sharePosterLayout: { title: true, author: true, qrcode: true, decor: false, shareMethods: true },
     sharePosterData: {

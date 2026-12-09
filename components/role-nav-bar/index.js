@@ -36,6 +36,7 @@ Component({
    */
   data: {
     statusBarHeight: 20,
+    capsulePadRight: 96,
     displayName: ''
   },
 
@@ -44,9 +45,19 @@ Component({
    */
   lifetimes: {
     attached() {
-      // 状态栏高度自算，适配刘海屏 / 灵动岛
-      const { statusBarHeight } = wx.getWindowInfo();
-      this.setData({ statusBarHeight });
+      // 状态栏高度与右侧胶囊避让自算，适配刘海屏 / 灵动岛 / navigationStyle: custom
+      try {
+        const win = wx.getWindowInfo()
+        const statusBarHeight = (win && win.statusBarHeight) || 20
+        let capsulePadRight = 96
+        if (wx.getMenuButtonBoundingClientRect) {
+          const menu = wx.getMenuButtonBoundingClientRect()
+          if (win && win.windowWidth && menu && menu.left) {
+            capsulePadRight = Math.max(88, win.windowWidth - menu.left + 8)
+          }
+        }
+        this.setData({ statusBarHeight, capsulePadRight })
+      } catch (e) {}
     }
   },
 

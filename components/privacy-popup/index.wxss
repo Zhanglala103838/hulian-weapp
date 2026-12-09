@@ -1,0 +1,122 @@
+/* components/privacy-popup/index.wxss — 微信隐私授权弹窗（全部令牌自带 fallback 兼容 root-portal） */
+.pp-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg, 32rpx) var(--page-gutter, 40rpx);
+  box-sizing: border-box;
+  background: rgba(29, 29, 31, 0.36);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.pp-mask-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 320ms;
+}
+
+.pp {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--space-xl, 48rpx) var(--space-lg, 32rpx) var(--space-lg, 32rpx);
+  border-radius: var(--radius-panel, var(--radius-xl, 32rpx));
+  background: var(--color-bg-card, #ffffff);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.92);
+  will-change: transform, opacity;
+  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), opacity 200ms ease;
+}
+
+.pp-mask-visible .pp {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease;
+}
+
+.pp-title {
+  text-align: center;
+  font-size: var(--font-xl, 36rpx);
+  font-weight: 600;
+  color: var(--color-text, #1d1d1f);
+}
+
+.pp-desc {
+  margin-top: var(--space-lg, 32rpx);
+  font-size: var(--font-md, 28rpx);
+  line-height: var(--line-body, 1.65);
+  word-break: break-word;
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.pp-link {
+  color: var(--color-primary, #2f5ce0);
+}
+
+.pp-actions {
+  display: flex;
+  gap: var(--space-md, 24rpx);
+  margin-top: var(--space-xl, 48rpx);
+}
+
+.pp-btn {
+  flex: 1;
+  width: auto !important;
+  min-width: 0;
+  min-height: var(--touch-min, 88rpx);
+  line-height: var(--line-heading, 1.35);
+  margin: 0;
+  padding: var(--space-sm, 16rpx) var(--space-xs, 8rpx);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg, 24rpx);
+  font-size: var(--font-md, 28rpx);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs, 8rpx);
+}
+
+.pp-btn::after {
+  border: none;
+}
+
+.pp-btn-ghost {
+  background: var(--color-bg-subtle, var(--color-bg, #f2f1ee));
+  color: var(--color-text-secondary, #6e6e73);
+}
+
+.pp-btn-primary {
+  background: var(--color-primary, #2f5ce0);
+  color: var(--color-primary-foreground, var(--color-bg-card, #ffffff));
+}
+
+.pp-btn-text {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-mask {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: opacity 150ms ease;
+  }
+  .pp-mask-visible {
+    transition-duration: 150ms;
+  }
+  .pp,
+  .pp-mask-visible .pp {
+    transform: none;
+    transition: opacity 150ms ease;
+  }
+}

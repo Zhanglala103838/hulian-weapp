@@ -486,6 +486,24 @@
       </view>
     </view>
   </view>
+
+  <view wx:if="{{!focusComp || focusComp === 'pill-select'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">pill-select</view>
+      <view class="demo-card-desc">Skyline 等宽多列双行胶囊单选/多选器，无需 CSS Grid</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">2×2 双行标题选择</view>
+        <x-pill-select
+          options="{{pillRoleOptions}}"
+          value="{{pillRoleValue}}"
+          columns="{{2}}"
+          bind:change="onPillRoleChange"
+        />
+      </view>
+    </view>
+  </view>
 </view>
 
 </view>

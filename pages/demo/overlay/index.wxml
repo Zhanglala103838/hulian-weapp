@@ -4,7 +4,7 @@
   <view wx:if="{{focusComp}}" class="demo-focus-bar"><view class="demo-focus-meta"><view class="demo-focus-name">{{focusComp}}</view><view wx:if="{{focusDesc}}" class="demo-focus-desc">{{focusDesc}}</view></view></view>
   <view wx:if="{{!focusComp}}" class="demo-header">
     <view class="demo-header-title">反馈浮层</view>
-    <view class="demo-header-sub">12 个组件，弹窗 / 可拖拽半屏 / 操作菜单 / 登录 / 守卫 / 悬浮 / 协议 / 成功 / 规则 / 注册 / 媒体查看 / 广告</view>
+    <view class="demo-header-sub">13 个组件，弹窗 / 可拖拽半屏 / 操作菜单 / 登录 / 守卫 / 悬浮 / 协议 / 隐私拦截 / 成功 / 规则 / 注册 / 媒体查看 / 广告</view>
   </view>
 
   <!-- 1. base-popup -->
@@ -201,7 +201,24 @@
     </view>
   </view>
 
+  <!-- 13. privacy-popup -->
+  <view wx:if="{{!focusComp || focusComp === 'privacy-popup'}}" class="demo-card">
+    <view class="demo-card-head">
+      <view class="demo-card-name">privacy-popup</view>
+      <view class="demo-card-desc">微信原生隐私授权按需拦截，自动监听 wx.onNeedPrivacyAuthorization</view>
+    </view>
+    <view class="demo-card-body">
+      <view class="v-sec">
+        <view class="v-title">挂载说明</view>
+        <view class="v-box">
+          <view class="demo-note">已挂载在当前页底，调用需隐私授权的微信接口时自动唤起并挂起 resolve。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <!-- 浮层实例区 -->
+  <x-privacy-popup />
   <x-float-menu bind:tap="onFloatTap"><text>菜单</text></x-float-menu>
 
   <x-base-popup show="{{showPopup}}" position="bottom" round title="弹窗标题" bind:close="closePopup">

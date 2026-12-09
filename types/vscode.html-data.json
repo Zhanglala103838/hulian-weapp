@@ -1185,6 +1185,14 @@
           "description": "类型: String · 默认值: \"\""
         },
         {
+          "name": "theme-style",
+          "description": "可选动态主题变量串（<root-portal> 脱离 page 时可将运行时主题令牌注入弹窗根容器） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "themeStyle",
+          "description": "可选动态主题变量串（<root-portal> 脱离 page 时可将运行时主题令牌注入弹窗根容器） · 类型: String · 默认值: \"\""
+        },
+        {
           "name": "close-on-click-overlay",
           "description": "类型: Boolean · 默认值: true",
           "values": [
@@ -1353,6 +1361,54 @@
           ]
         },
         {
+          "name": "drag-to-close",
+          "description": "底部弹窗是否开启顶部把手区手势下拉关闭 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "dragToClose",
+          "description": "底部弹窗是否开启顶部把手区手势下拉关闭 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "use-portal",
+          "description": "是否使用 root-portal（默认开启以逃逸父级 transform；若插槽内重度消费 page 作用域 CSS 变量且不在 transform 容器内，可设为 false） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "usePortal",
+          "description": "是否使用 root-portal（默认开启以逃逸父级 transform；若插槽内重度消费 page 作用域 CSS 变量且不在 transform 容器内，可设为 false） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
           "name": "bind:after-enter",
           "description": "自定义事件: after-enter (e.detail)"
         },
@@ -1505,6 +1561,132 @@
       ]
     },
     {
+      "name": "x-bottom-bar",
+      "description": "[页面级] Skyline 安全吸底插槽栏，root-portal 字面色与占位 (components/bottom-bar/index)",
+      "attributes": [
+        {
+          "name": "show",
+          "description": "是否显示（如骨架屏加载中可传 !isLoading） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "use-portal",
+          "description": "是否启用 root-portal 脱离页面 scroll-view 层叠上下文（Skyline 下默认开启） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "usePortal",
+          "description": "是否启用 root-portal 脱离页面 scroll-view 层叠上下文（Skyline 下默认开启） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "bg-color",
+          "description": "★ <root-portal> 内读不到 page 级 CSS 变量，背景色与顶边线色通过字面量属性注入 · 类型: String · 默认值: \"#ffffff\""
+        },
+        {
+          "name": "bgColor",
+          "description": "★ <root-portal> 内读不到 page 级 CSS 变量，背景色与顶边线色通过字面量属性注入 · 类型: String · 默认值: \"#ffffff\""
+        },
+        {
+          "name": "border-color",
+          "description": "类型: String · 默认值: \"#e7e5e0\""
+        },
+        {
+          "name": "borderColor",
+          "description": "类型: String · 默认值: \"#e7e5e0\""
+        },
+        {
+          "name": "padding-x",
+          "description": "内边距（不含底部安全区，底部安全区自动叠加 env(safe-area-inset-bottom)） · 类型: String · 默认值: \"36rpx\""
+        },
+        {
+          "name": "paddingX",
+          "description": "内边距（不含底部安全区，底部安全区自动叠加 env(safe-area-inset-bottom)） · 类型: String · 默认值: \"36rpx\""
+        },
+        {
+          "name": "padding-top",
+          "description": "类型: String · 默认值: \"28rpx\""
+        },
+        {
+          "name": "paddingTop",
+          "description": "类型: String · 默认值: \"28rpx\""
+        },
+        {
+          "name": "padding-bottom",
+          "description": "类型: String · 默认值: \"36rpx\""
+        },
+        {
+          "name": "paddingBottom",
+          "description": "类型: String · 默认值: \"36rpx\""
+        },
+        {
+          "name": "gap",
+          "description": "类型: String · 默认值: \"20rpx\""
+        },
+        {
+          "name": "z-index",
+          "description": "类型: Number · 默认值: 40"
+        },
+        {
+          "name": "zIndex",
+          "description": "类型: Number · 默认值: 40"
+        },
+        {
+          "name": "spacer",
+          "description": "是否在当前位置自动渲染流内底部避让占位块（替代手写 .bottom-safe） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "spacer-height",
+          "description": "类型: String · 默认值: \"180rpx\""
+        },
+        {
+          "name": "spacerHeight",
+          "description": "类型: String · 默认值: \"180rpx\""
+        },
+        {
+          "name": "shadow",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "x-brand-button",
       "description": "[表单组合] 品牌胶囊按钮，支持手机号授权 (components/brand-button/index)",
       "attributes": [
@@ -1531,6 +1713,54 @@
               "name": "{{false}}"
             }
           ]
+        },
+        {
+          "name": "icon",
+          "description": "语义图标名（传空且 autoIcon=false 时仅展示纯文字；传 autoIcon=true 时自动补 arrow / phone-o） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "auto-icon",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "autoIcon",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "loading",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "loading-text",
+          "description": "类型: String · 默认值: \"正在处理\""
+        },
+        {
+          "name": "loadingText",
+          "description": "类型: String · 默认值: \"正在处理\""
         },
         {
           "name": "open-type",
@@ -1643,6 +1873,22 @@
           ]
         },
         {
+          "name": "type",
+          "description": "兼容历史 type=\"default|primary|danger|warning|success\" + plain 组合写法 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "plain",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
           "name": "size",
           "description": "类型: String · 默认值: \"md\"",
           "values": [
@@ -1654,6 +1900,9 @@
             },
             {
               "name": "lg"
+            },
+            {
+              "name": "small"
             }
           ]
         },
@@ -1694,6 +1943,54 @@
           ]
         },
         {
+          "name": "loading-text",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "loadingText",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "icon",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "icon-position",
+          "description": "类型: String · 默认值: \"left\"",
+          "values": [
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ]
+        },
+        {
+          "name": "iconPosition",
+          "description": "类型: String · 默认值: \"left\"",
+          "values": [
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "custom-style",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "customStyle",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
           "name": "disabled",
           "description": "类型: Boolean · 默认值: false",
           "values": [
@@ -1720,6 +2017,26 @@
         {
           "name": "formType",
           "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "lang",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "session-from",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "sessionFrom",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "bind:agreeprivacyauthorization",
+          "description": "自定义事件: agreeprivacyauthorization (e.detail)"
+        },
+        {
+          "name": "catch:agreeprivacyauthorization",
+          "description": "自定义事件: agreeprivacyauthorization (e.detail)"
         },
         {
           "name": "bind:chooseavatar",
@@ -1989,7 +2306,7 @@
         },
         {
           "name": "value",
-          "description": "类型: Array · 默认值: []"
+          "description": "类型: any · 默认值: []"
         },
         {
           "name": "title",
@@ -2000,8 +2317,40 @@
           "description": "类型: String · 默认值: \"请选择\""
         },
         {
+          "name": "active-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "activeColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
           "name": "inline",
           "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "emit-every-level",
+          "description": "为 true 时每点选一层均派发 change（含非叶子节点），叶子节点额外派发 finish（适合允许只选到省/市等非末级的场景） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "emitEveryLevel",
+          "description": "为 true 时每点选一层均派发 change（含非叶子节点），叶子节点额外派发 finish（适合允许只选到省/市等非末级的场景） · 类型: Boolean · 默认值: false",
           "values": [
             {
               "name": "{{true}}"
@@ -2038,6 +2387,14 @@
         {
           "name": "catch:close",
           "description": "自定义事件: close (e.detail)"
+        },
+        {
+          "name": "bind:finish",
+          "description": "自定义事件: finish (e.detail)"
+        },
+        {
+          "name": "catch:finish",
+          "description": "自定义事件: finish (e.detail)"
         }
       ]
     },
@@ -3084,7 +3441,7 @@
         },
         {
           "name": "value",
-          "description": "类型: String · 默认值: \"\""
+          "description": "类型: any · 默认值: \"\""
         },
         {
           "name": "min-year",
@@ -3101,6 +3458,22 @@
         {
           "name": "maxYear",
           "description": "类型: Number · 默认值: 2035"
+        },
+        {
+          "name": "min-date",
+          "description": "可选毫秒级起止日期边界（优先于 minYear / maxYear，支持精确到月/日范围裁剪） · 类型: any · 默认值: null"
+        },
+        {
+          "name": "minDate",
+          "description": "可选毫秒级起止日期边界（优先于 minYear / maxYear，支持精确到月/日范围裁剪） · 类型: any · 默认值: null"
+        },
+        {
+          "name": "max-date",
+          "description": "类型: any · 默认值: null"
+        },
+        {
+          "name": "maxDate",
+          "description": "类型: any · 默认值: null"
         },
         {
           "name": "title",
@@ -3121,6 +3494,22 @@
         {
           "name": "cancelText",
           "description": "类型: String · 默认值: \"取消\""
+        },
+        {
+          "name": "confirm-button-text",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "confirmButtonText",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "cancel-button-text",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "cancelButtonText",
+          "description": "类型: String · 默认值: \"\""
         },
         {
           "name": "show-toolbar",
@@ -3768,6 +4157,22 @@
       "description": "[基础] 富空态占位，标题/副文/操作按钮 (components/empty-state/index)",
       "attributes": [
         {
+          "name": "compact",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "image",
+          "description": "可选自定义空态插画路径（为空时默认渲染纯 CSS 同心圆几何插画） · 类型: String · 默认值: \"\""
+        },
+        {
           "name": "title",
           "description": "主标题 · 类型: String · 默认值: \"这里空空如也\""
         },
@@ -3782,6 +4187,38 @@
         {
           "name": "actionText",
           "description": "操作按钮文案（可选，为空则不渲染按钮） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "action-icon",
+          "description": "可选操作按钮图标名 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "actionIcon",
+          "description": "可选操作按钮图标名 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "action-icon-position",
+          "description": "类型: String · 默认值: \"left\"",
+          "values": [
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ]
+        },
+        {
+          "name": "actionIconPosition",
+          "description": "类型: String · 默认值: \"left\"",
+          "values": [
+            {
+              "name": "left"
+            },
+            {
+              "name": "right"
+            }
+          ]
         },
         {
           "name": "bind:action",
@@ -3891,6 +4328,30 @@
           "description": "图标字符（默认 +） · 类型: String · 默认值: \"+\""
         },
         {
+          "name": "icon-name",
+          "description": "可选矢量图标名（传 HulianUI 图标名如 'plus' 时优先渲染 x-icon，规避文本字符基线偏移） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "iconName",
+          "description": "可选矢量图标名（传 HulianUI 图标名如 'plus' 时优先渲染 x-icon，规避文本字符基线偏移） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "icon-size",
+          "description": "类型: String · 默认值: \"48rpx\""
+        },
+        {
+          "name": "iconSize",
+          "description": "类型: String · 默认值: \"48rpx\""
+        },
+        {
+          "name": "icon-stroke-width",
+          "description": "类型: Number · 默认值: 2"
+        },
+        {
+          "name": "iconStrokeWidth",
+          "description": "类型: Number · 默认值: 2"
+        },
+        {
           "name": "tone",
           "description": "类型: String · 默认值: \"primary\"",
           "values": [
@@ -3921,6 +4382,14 @@
           ]
         },
         {
+          "name": "button-size",
+          "description": "自定义圆形按钮直径（如 '112rpx'，传入时覆盖 sm/md 预设） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "buttonSize",
+          "description": "自定义圆形按钮直径（如 '112rpx'，传入时覆盖 sm/md 预设） · 类型: String · 默认值: \"\""
+        },
+        {
           "name": "actions",
           "description": "子操作列表 [{ key, label, icon }] · 类型: Array · 默认值: []"
         },
@@ -3937,12 +4406,72 @@
           ]
         },
         {
+          "name": "use-portal",
+          "description": "Skyline 下启用 root-portal 脱离页面 scroll-view 层叠裁剪 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "usePortal",
+          "description": "Skyline 下启用 root-portal 脱离页面 scroll-view 层叠裁剪 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "bg-color",
+          "description": "自定义背景色、前景色与阴影（<root-portal> 内推荐传字面量） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "bgColor",
+          "description": "自定义背景色、前景色与阴影（<root-portal> 内推荐传字面量） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "text-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "textColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "shadow",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
           "name": "offset-bottom",
-          "description": "底部偏移（rpx） · 类型: Number · 默认值: 48"
+          "description": "底部与水平侧边距偏移（rpx）及层级 · 类型: Number · 默认值: 48"
         },
         {
           "name": "offsetBottom",
-          "description": "底部偏移（rpx） · 类型: Number · 默认值: 48"
+          "description": "底部与水平侧边距偏移（rpx）及层级 · 类型: Number · 默认值: 48"
+        },
+        {
+          "name": "offset-side",
+          "description": "类型: Number · 默认值: 32"
+        },
+        {
+          "name": "offsetSide",
+          "description": "类型: Number · 默认值: 32"
+        },
+        {
+          "name": "z-index",
+          "description": "类型: Number · 默认值: 91"
+        },
+        {
+          "name": "zIndex",
+          "description": "类型: Number · 默认值: 91"
         },
         {
           "name": "haptic",
@@ -4739,6 +5268,34 @@
           "description": "类型: String · 默认值: \"\""
         },
         {
+          "name": "info",
+          "description": "兼容历史 ui-icon / Vant info 角标字段别名 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "use-mask",
+          "description": "强制使用 CSS mask-image + currentColor 渲染（WebView 下未显式传字面量色值时自动开启以继承父级 color 与运行时动态主题变量） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "useMask",
+          "description": "强制使用 CSS mask-image + currentColor 渲染（WebView 下未显式传字面量色值时自动开启以继承父级 color 与运行时动态主题变量） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
           "name": "custom-style",
           "description": "类型: String · 默认值: \"\""
         },
@@ -4936,15 +5493,15 @@
       "attributes": [
         {
           "name": "list",
-          "description": "已上传图片的 url 数组 · 类型: Array · 默认值: []"
+          "description": "已上传媒体的 url 数组或 { url, type, thumb } 数组 · 类型: Array · 默认值: []"
         },
         {
           "name": "max-count",
-          "description": "最大数量，达到后隐藏添加位 · 类型: Number · 默认值: 9"
+          "description": "最大图片数量，达到后隐藏添加位 · 类型: Number · 默认值: 9"
         },
         {
           "name": "maxCount",
-          "description": "最大数量，达到后隐藏添加位 · 类型: Number · 默认值: 9"
+          "description": "最大图片数量，达到后隐藏添加位 · 类型: Number · 默认值: 9"
         },
         {
           "name": "disabled",
@@ -4973,6 +5530,46 @@
         {
           "name": "addText",
           "description": "添加位提示文案（为空则只显示加号） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "allow-video",
+          "description": "是否开启独立视频添加格（如图文/单视频二选一场景） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "allowVideo",
+          "description": "是否开启独立视频添加格（如图文/单视频二选一场景） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "video-add-text",
+          "description": "类型: String · 默认值: \"视频\""
+        },
+        {
+          "name": "videoAddText",
+          "description": "类型: String · 默认值: \"视频\""
+        },
+        {
+          "name": "max-duration",
+          "description": "类型: Number · 默认值: 60"
+        },
+        {
+          "name": "maxDuration",
+          "description": "类型: Number · 默认值: 60"
         },
         {
           "name": "media-type",
@@ -5077,6 +5674,30 @@
         {
           "name": "label",
           "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "layout",
+          "description": "布局方向：'vertical'（标题在上）| 'horizontal'（标题在左，适合分组表单行） · 类型: String · 默认值: \"vertical\""
+        },
+        {
+          "name": "label-width",
+          "description": "横向布局时的标题列宽 · 类型: String · 默认值: \"136rpx\""
+        },
+        {
+          "name": "labelWidth",
+          "description": "横向布局时的标题列宽 · 类型: String · 默认值: \"136rpx\""
+        },
+        {
+          "name": "bordered",
+          "description": "是否渲染独立描边与白底（置于分组卡片内时设为 false） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
         },
         {
           "name": "required",
@@ -5474,6 +6095,108 @@
       ]
     },
     {
+      "name": "x-list-search",
+      "description": "[表单组合] 列表页紧凑搜索输入条，支持清空与回车检索 (components/list-search/index)",
+      "attributes": [
+        {
+          "name": "value",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "placeholder",
+          "description": "类型: String · 默认值: \"请输入关键词\""
+        },
+        {
+          "name": "label",
+          "description": "类型: String · 默认值: \"搜索内容\""
+        },
+        {
+          "name": "reset-text",
+          "description": "类型: String · 默认值: \"重置\""
+        },
+        {
+          "name": "resetText",
+          "description": "类型: String · 默认值: \"重置\""
+        },
+        {
+          "name": "disabled",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "description": "'default' | 'inline'（inline 用于弹层内实时筛选，保留输入与清除，不显示右侧提交按钮组） · 类型: String · 默认值: \"default\""
+        },
+        {
+          "name": "adjust-position",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "adjustPosition",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "maxlength",
+          "description": "类型: Number · 默认值: 140"
+        },
+        {
+          "name": "bind:change",
+          "description": "自定义事件: change (e.detail)"
+        },
+        {
+          "name": "catch:change",
+          "description": "自定义事件: change (e.detail)"
+        },
+        {
+          "name": "bind:keyboardheightchange",
+          "description": "自定义事件: keyboardheightchange (e.detail)"
+        },
+        {
+          "name": "catch:keyboardheightchange",
+          "description": "自定义事件: keyboardheightchange (e.detail)"
+        },
+        {
+          "name": "bind:reset",
+          "description": "自定义事件: reset (e.detail)"
+        },
+        {
+          "name": "catch:reset",
+          "description": "自定义事件: reset (e.detail)"
+        },
+        {
+          "name": "bind:search",
+          "description": "自定义事件: search (e.detail)"
+        },
+        {
+          "name": "catch:search",
+          "description": "自定义事件: search (e.detail)"
+        }
+      ]
+    },
+    {
       "name": "x-list-state-view",
       "description": "[基础] 列表五态容器，加载/异常重试/空态 (components/list-state-view/index)",
       "attributes": [
@@ -5482,44 +6205,64 @@
           "description": "当前列表状态：loading | error | empty | nomore | more · 类型: String · 默认值: \"loading\""
         },
         {
+          "name": "compact",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "empty-image",
+          "description": "可选自定义空态插画路径 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "emptyImage",
+          "description": "可选自定义空态插画路径 · 类型: String · 默认值: \"\""
+        },
+        {
           "name": "empty-text",
-          "description": "空态提示文字 · 类型: String · 默认值: \"暂无数据\""
+          "description": "类型: String · 默认值: \"暂无数据\""
         },
         {
           "name": "emptyText",
-          "description": "空态提示文字 · 类型: String · 默认值: \"暂无数据\""
+          "description": "类型: String · 默认值: \"暂无数据\""
         },
         {
           "name": "error-text",
-          "description": "错误态提示文字（点击整块重试） · 类型: String · 默认值: \"加载失败，点击重试\""
+          "description": "类型: String · 默认值: \"加载失败，点击重试\""
         },
         {
           "name": "errorText",
-          "description": "错误态提示文字（点击整块重试） · 类型: String · 默认值: \"加载失败，点击重试\""
+          "description": "类型: String · 默认值: \"加载失败，点击重试\""
         },
         {
           "name": "loading-text",
-          "description": "加载中提示文字 · 类型: String · 默认值: \"加载中...\""
+          "description": "类型: String · 默认值: \"加载中...\""
         },
         {
           "name": "loadingText",
-          "description": "加载中提示文字 · 类型: String · 默认值: \"加载中...\""
+          "description": "类型: String · 默认值: \"加载中...\""
         },
         {
           "name": "more-text",
-          "description": "上滑加载更多提示文字 · 类型: String · 默认值: \"上滑加载更多\""
+          "description": "类型: String · 默认值: \"上滑加载更多\""
         },
         {
           "name": "moreText",
-          "description": "上滑加载更多提示文字 · 类型: String · 默认值: \"上滑加载更多\""
+          "description": "类型: String · 默认值: \"上滑加载更多\""
         },
         {
           "name": "nomore-text",
-          "description": "没有更多提示文字 · 类型: String · 默认值: \"没有更多了\""
+          "description": "类型: String · 默认值: \"没有更多了\""
         },
         {
           "name": "nomoreText",
-          "description": "没有更多提示文字 · 类型: String · 默认值: \"没有更多了\""
+          "description": "类型: String · 默认值: \"没有更多了\""
         },
         {
           "name": "bind:retry",
@@ -6198,6 +6941,14 @@
           "description": "类型: String · 默认值: \"\""
         },
         {
+          "name": "eyebrow",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "align",
+          "description": "类型: String · 默认值: \"center\""
+        },
+        {
           "name": "mode",
           "description": "类型: String · 默认值: \"light\""
         },
@@ -6210,8 +6961,64 @@
           "description": "类型: String · 默认值: \"\""
         },
         {
+          "name": "front-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "frontColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "border-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "borderColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "system-bg-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "systemBgColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "back-icon",
+          "description": "类型: String · 默认值: \"arrow-left\""
+        },
+        {
+          "name": "backIcon",
+          "description": "类型: String · 默认值: \"arrow-left\""
+        },
+        {
+          "name": "custom-back",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "customBack",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
           "name": "fixed",
-          "description": "是否 fixed 定位并自动渲染等高占位（默认 true，开箱即用） · 类型: Boolean · 默认值: true",
+          "description": "是否 fixed 定位并自动渲染等高占位（默认 true，开箱即用；Skyline flex-column 页可设 false） · 类型: Boolean · 默认值: true",
           "values": [
             {
               "name": "{{true}}"
@@ -6647,8 +7454,32 @@
     },
     {
       "name": "x-page-container",
-      "description": "[页面级] 主题与暗色模式状态同步页面级包裹容器 (components/page-container/index)",
+      "description": "[页面级] 页面级滚动容器（自带 IntersectionObserver 吸顶哨兵、导航高度预留与滚动锁开关） (components/page-container/index)",
       "attributes": [
+        {
+          "name": "reserve-nav",
+          "description": "是否自动预留顶部自定义导航栏高度 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "reserveNav",
+          "description": "是否自动预留顶部自定义导航栏高度 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
         {
           "name": "bg-mode",
           "description": "类型: String · 默认值: \"color\""
@@ -6674,8 +7505,32 @@
           "description": "类型: String · 默认值: \"\""
         },
         {
+          "name": "scroll-enabled",
+          "description": "是否允许内部 scroll-view 滚动（弹层打开时可动态置 false 锁定背景滚动） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "scrollEnabled",
+          "description": "是否允许内部 scroll-view 滚动（弹层打开时可动态置 false 锁定背景滚动） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
           "name": "refresher-enabled",
-          "description": "下拉刷新相关 · 类型: Boolean · 默认值: false",
+          "description": "类型: Boolean · 默认值: false",
           "values": [
             {
               "name": "{{true}}"
@@ -6687,7 +7542,7 @@
         },
         {
           "name": "refresherEnabled",
-          "description": "下拉刷新相关 · 类型: Boolean · 默认值: false",
+          "description": "类型: Boolean · 默认值: false",
           "values": [
             {
               "name": "{{true}}"
@@ -6824,6 +7679,84 @@
               "name": "{{false}}"
             }
           ]
+        },
+        {
+          "name": "bind:change",
+          "description": "自定义事件: change (e.detail)"
+        },
+        {
+          "name": "catch:change",
+          "description": "自定义事件: change (e.detail)"
+        }
+      ]
+    },
+    {
+      "name": "x-pill-select",
+      "description": "[表单控件] Skyline 等宽多列双行胶囊单选/多选器 (components/pill-select/index)",
+      "attributes": [
+        {
+          "name": "options",
+          "description": "[{ value, label, sub?, disabled? }] 或 ['U8', 'U10', 'U12'] · 类型: Array · 默认值: []"
+        },
+        {
+          "name": "value",
+          "description": "当前值（单选传 String/Number，multiple=true 时传 Array） · 类型: any · 默认值: \"\""
+        },
+        {
+          "name": "columns",
+          "description": "每行列数（1~6） · 类型: Number · 默认值: 2"
+        },
+        {
+          "name": "multiple",
+          "description": "是否多选 · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "disabled",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "gap",
+          "description": "行列间距（rpx 或带单位字符串） · 类型: String · 默认值: \"12rpx\""
+        },
+        {
+          "name": "active-bg",
+          "description": "可选激活态自定义颜色（不传走 var(--color-primary) 语义色） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "activeBg",
+          "description": "可选激活态自定义颜色（不传走 var(--color-primary) 语义色） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "active-border",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "activeBorder",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "active-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "activeColor",
+          "description": "类型: String · 默认值: \"\""
         },
         {
           "name": "bind:change",
@@ -7256,6 +8189,92 @@
         {
           "name": "total",
           "description": "合计行：{ label, value }。传入即渲染分割线 + 高亮合计行；不传则不显示 · 类型: Object · 默认值: null"
+        }
+      ]
+    },
+    {
+      "name": "x-privacy-popup",
+      "description": "[浮层业务] 微信原生隐私授权按需拦截半屏弹窗 (components/privacy-popup/index)",
+      "attributes": [
+        {
+          "name": "show",
+          "description": "可选受控开关（用于 Demo 预览或主动拉起；实际业务通常由微信 onNeedPrivacyAuthorization 自动触发） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "description": "类型: String · 默认值: \"用户隐私保护提示\""
+        },
+        {
+          "name": "desc-prefix",
+          "description": "类型: String · 默认值: \"感谢你使用本小程序。在使用前，请阅读并同意\""
+        },
+        {
+          "name": "descPrefix",
+          "description": "类型: String · 默认值: \"感谢你使用本小程序。在使用前，请阅读并同意\""
+        },
+        {
+          "name": "desc-suffix",
+          "description": "类型: String · 默认值: \"。点击\\\"同意并继续\\\"即表示你已理解并接受其中内容；不同意不影响你浏览基础内容。\""
+        },
+        {
+          "name": "descSuffix",
+          "description": "类型: String · 默认值: \"。点击\\\"同意并继续\\\"即表示你已理解并接受其中内容；不同意不影响你浏览基础内容。\""
+        },
+        {
+          "name": "agree-text",
+          "description": "类型: String · 默认值: \"同意并继续\""
+        },
+        {
+          "name": "agreeText",
+          "description": "类型: String · 默认值: \"同意并继续\""
+        },
+        {
+          "name": "disagree-text",
+          "description": "类型: String · 默认值: \"暂不同意\""
+        },
+        {
+          "name": "disagreeText",
+          "description": "类型: String · 默认值: \"暂不同意\""
+        },
+        {
+          "name": "use-portal",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "usePortal",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "bind:close",
+          "description": "自定义事件: close (e.detail)"
+        },
+        {
+          "name": "catch:close",
+          "description": "自定义事件: close (e.detail)"
         }
       ]
     },
@@ -7696,6 +8715,294 @@
         {
           "name": "catch:refresh",
           "description": "自定义事件: refresh (e.detail)"
+        }
+      ]
+    },
+    {
+      "name": "x-qr-code",
+      "description": "[生成] 零 Canvas 矢量二维码展示器，支持中心徽标 (components/qr-code/index)",
+      "attributes": [
+        {
+          "name": "text",
+          "description": "要编码的文本 / URL · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "size",
+          "description": "渲染尺寸（rpx 或带单位字符串） · 类型: String · 默认值: \"320rpx\""
+        },
+        {
+          "name": "correct-level",
+          "description": "类型: String · 默认值: \"M\"",
+          "values": [
+            {
+              "name": "L"
+            },
+            {
+              "name": "M"
+            },
+            {
+              "name": "Q"
+            },
+            {
+              "name": "H"
+            }
+          ]
+        },
+        {
+          "name": "correctLevel",
+          "description": "类型: String · 默认值: \"M\"",
+          "values": [
+            {
+              "name": "L"
+            },
+            {
+              "name": "M"
+            },
+            {
+              "name": "Q"
+            },
+            {
+              "name": "H"
+            }
+          ]
+        },
+        {
+          "name": "margin",
+          "description": "二维码静区模块数（建议 1~4） · 类型: Number · 默认值: 2"
+        },
+        {
+          "name": "color-dark",
+          "description": "前景深色与背景浅色（SVG 内字面色值） · 类型: String · 默认值: \"#1d1d1f\""
+        },
+        {
+          "name": "colorDark",
+          "description": "前景深色与背景浅色（SVG 内字面色值） · 类型: String · 默认值: \"#1d1d1f\""
+        },
+        {
+          "name": "color-light",
+          "description": "类型: String · 默认值: \"#ffffff\""
+        },
+        {
+          "name": "colorLight",
+          "description": "类型: String · 默认值: \"#ffffff\""
+        },
+        {
+          "name": "badge-text",
+          "description": "中心徽标文字（如编号/首字，带中心徽标时自动提高容错率至 H） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "badgeText",
+          "description": "中心徽标文字（如编号/首字，带中心徽标时自动提高容错率至 H） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "badge-bg-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "badgeBgColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "badge-text-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "badgeTextColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "bind:tap",
+          "description": "自定义事件: tap (e.detail)"
+        },
+        {
+          "name": "catch:tap",
+          "description": "自定义事件: tap (e.detail)"
+        }
+      ]
+    },
+    {
+      "name": "x-radar-chart",
+      "description": "[数据可视化] 零 Canvas 矢量多维能力雷达图 (components/radar-chart/index)",
+      "attributes": [
+        {
+          "name": "indicators",
+          "description": "[{ label: '速度', value: 75, max?: 100 }, ...]（至少 3 项；兼容 { label, score, max }） · 类型: Array · 默认值: []"
+        },
+        {
+          "name": "dims",
+          "description": "indicators 的别名（兼容 dims 写法） · 类型: Array · 默认值: []"
+        },
+        {
+          "name": "size",
+          "description": "类型: String · 默认值: \"360rpx\""
+        },
+        {
+          "name": "levels",
+          "description": "类型: Number · 默认值: 2"
+        },
+        {
+          "name": "max",
+          "description": "类型: Number · 默认值: 100"
+        },
+        {
+          "name": "floor-ratio",
+          "description": "0 分维度保留的最小半径比例（0~0.4，如 0.12 防止单维得分时多边形退化为线段） · 类型: Number · 默认值: 0"
+        },
+        {
+          "name": "floorRatio",
+          "description": "0 分维度保留的最小半径比例（0~0.4，如 0.12 防止单维得分时多边形退化为线段） · 类型: Number · 默认值: 0"
+        },
+        {
+          "name": "outer-dashed",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "outerDashed",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "show-dots",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "showDots",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "stroke-color",
+          "description": "类型: String · 默认值: \"#2f5ce0\""
+        },
+        {
+          "name": "strokeColor",
+          "description": "类型: String · 默认值: \"#2f5ce0\""
+        },
+        {
+          "name": "fill-color",
+          "description": "类型: String · 默认值: \"rgba(47, 92, 224, 0.24)\""
+        },
+        {
+          "name": "fillColor",
+          "description": "类型: String · 默认值: \"rgba(47, 92, 224, 0.24)\""
+        },
+        {
+          "name": "grid-color",
+          "description": "类型: String · 默认值: \"rgba(47, 92, 224, 0.16)\""
+        },
+        {
+          "name": "gridColor",
+          "description": "类型: String · 默认值: \"rgba(47, 92, 224, 0.16)\""
+        },
+        {
+          "name": "outline-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "outlineColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "axis-color",
+          "description": "类型: String · 默认值: \"rgba(47, 92, 224, 0.12)\""
+        },
+        {
+          "name": "axisColor",
+          "description": "类型: String · 默认值: \"rgba(47, 92, 224, 0.12)\""
+        },
+        {
+          "name": "label-color",
+          "description": "类型: String · 默认值: \"#6e6e73\""
+        },
+        {
+          "name": "labelColor",
+          "description": "类型: String · 默认值: \"#6e6e73\""
+        },
+        {
+          "name": "show-labels",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "showLabels",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "show-values",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "showValues",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "label-font-size",
+          "description": "类型: Number · 默认值: 10"
+        },
+        {
+          "name": "labelFontSize",
+          "description": "类型: Number · 默认值: 10"
         }
       ]
     },
@@ -8630,6 +9937,180 @@
       ]
     },
     {
+      "name": "x-select-popup",
+      "description": "[表单组合] 可搜索单选/多选/多级级联选择半屏弹窗 (components/select-popup/index)",
+      "attributes": [
+        {
+          "name": "show",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "description": "类型: String · 默认值: \"请选择\""
+        },
+        {
+          "name": "description",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "note",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "options",
+          "description": "类型: Array · 默认值: []"
+        },
+        {
+          "name": "value",
+          "description": "类型: any · 默认值: \"\""
+        },
+        {
+          "name": "cascade",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "confirmable",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "min-depth",
+          "description": "类型: Number · 默认值: 0"
+        },
+        {
+          "name": "minDepth",
+          "description": "类型: Number · 默认值: 0"
+        },
+        {
+          "name": "searchable",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "search-placeholder",
+          "description": "类型: String · 默认值: \"搜索选项\""
+        },
+        {
+          "name": "searchPlaceholder",
+          "description": "类型: String · 默认值: \"搜索选项\""
+        },
+        {
+          "name": "z-index",
+          "description": "类型: Number · 默认值: 100"
+        },
+        {
+          "name": "zIndex",
+          "description": "类型: Number · 默认值: 100"
+        },
+        {
+          "name": "empty-text",
+          "description": "类型: String · 默认值: \"暂无可选项\""
+        },
+        {
+          "name": "emptyText",
+          "description": "类型: String · 默认值: \"暂无可选项\""
+        },
+        {
+          "name": "multiple",
+          "description": "多选：value 传数组，点选只切换勾选，底部「确认选择」再回传 { values, selectedOptions } · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "theme-style",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "themeStyle",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "use-portal",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "usePortal",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "bind:change",
+          "description": "自定义事件: change (e.detail)"
+        },
+        {
+          "name": "catch:change",
+          "description": "自定义事件: change (e.detail)"
+        },
+        {
+          "name": "bind:close",
+          "description": "自定义事件: close (e.detail)"
+        },
+        {
+          "name": "catch:close",
+          "description": "自定义事件: close (e.detail)"
+        },
+        {
+          "name": "bind:select",
+          "description": "自定义事件: select (e.detail)"
+        },
+        {
+          "name": "catch:select",
+          "description": "自定义事件: select (e.detail)"
+        }
+      ]
+    },
+    {
       "name": "x-setting-group",
       "description": "[基础] iOS 分组设置列表，缩进分割线/徽标/危险项 (components/setting-group/index)",
       "attributes": [
@@ -8745,19 +10226,31 @@
       "attributes": [
         {
           "name": "list",
-          "description": "★ Skyline 下 base64 图标不能 currentColor 动态变色 → 每图标出 off/on 两份（非选中/选中色） · 类型: Array · 默认值: []"
+          "description": "[{ key?, text, path, iconOff?, iconOn?, off?, on?, icon?, activeIcon?, badge?, dot? }] · 类型: Array · 默认值: []"
         },
         {
           "name": "selected",
-          "description": "当前选中索引（受控，各 tab 页静态传入自身索引） · 类型: Number · 默认值: 0"
+          "description": "当前选中索引（受控，各 tab 页静态传入自身索引，从根源杜绝跨页闪烁） · 类型: Number · 默认值: 0"
+        },
+        {
+          "name": "show",
+          "description": "是否显示（弹窗打开时可置 false 临时隐藏底栏） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
         },
         {
           "name": "bg-color",
-          "description": "★ Skyline 组件读不到 page 的 var(--token)，颜色一律「字面值」经 property 传入（默认微信绿系中性色，页面可覆盖） · 类型: String · 默认值: \"#FFFFFF\""
+          "description": "★ Skyline <root-portal> 读不到 page 的 var(--token)，颜色一律通过字面量 property 传入 · 类型: String · 默认值: \"#FFFFFF\""
         },
         {
           "name": "bgColor",
-          "description": "★ Skyline 组件读不到 page 的 var(--token)，颜色一律「字面值」经 property 传入（默认微信绿系中性色，页面可覆盖） · 类型: String · 默认值: \"#FFFFFF\""
+          "description": "★ Skyline <root-portal> 读不到 page 的 var(--token)，颜色一律通过字面量 property 传入 · 类型: String · 默认值: \"#FFFFFF\""
         },
         {
           "name": "border-color",
@@ -8782,6 +10275,154 @@
         {
           "name": "inactiveColor",
           "description": "类型: String · 默认值: \"#7A7E83\""
+        },
+        {
+          "name": "badge-bg-color",
+          "description": "类型: String · 默认值: \"#FA5151\""
+        },
+        {
+          "name": "badgeBgColor",
+          "description": "类型: String · 默认值: \"#FA5151\""
+        },
+        {
+          "name": "badge-text-color",
+          "description": "类型: String · 默认值: \"#FFFFFF\""
+        },
+        {
+          "name": "badgeTextColor",
+          "description": "类型: String · 默认值: \"#FFFFFF\""
+        },
+        {
+          "name": "height",
+          "description": "尺寸与排版定制（满足不同品牌设计稿 1:1 复刻，无需下游二次 fork） · 类型: String · 默认值: \"100rpx\""
+        },
+        {
+          "name": "icon-size",
+          "description": "类型: String · 默认值: \"44rpx\""
+        },
+        {
+          "name": "iconSize",
+          "description": "类型: String · 默认值: \"44rpx\""
+        },
+        {
+          "name": "gap",
+          "description": "类型: String · 默认值: \"6rpx\""
+        },
+        {
+          "name": "font-size",
+          "description": "类型: String · 默认值: \"20rpx\""
+        },
+        {
+          "name": "fontSize",
+          "description": "类型: String · 默认值: \"20rpx\""
+        },
+        {
+          "name": "font-weight",
+          "description": "类型: String · 默认值: \"500\""
+        },
+        {
+          "name": "fontWeight",
+          "description": "类型: String · 默认值: \"500\""
+        },
+        {
+          "name": "letter-spacing",
+          "description": "类型: String · 默认值: \"0\""
+        },
+        {
+          "name": "letterSpacing",
+          "description": "类型: String · 默认值: \"0\""
+        },
+        {
+          "name": "font-family",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "fontFamily",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "show-indicator",
+          "description": "顶部激活指示条定制（showIndicator=false 可关闭） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "showIndicator",
+          "description": "顶部激活指示条定制（showIndicator=false 可关闭） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "indicator-width",
+          "description": "类型: String · 默认值: \"40rpx\""
+        },
+        {
+          "name": "indicatorWidth",
+          "description": "类型: String · 默认值: \"40rpx\""
+        },
+        {
+          "name": "indicator-height",
+          "description": "类型: String · 默认值: \"6rpx\""
+        },
+        {
+          "name": "indicatorHeight",
+          "description": "类型: String · 默认值: \"6rpx\""
+        },
+        {
+          "name": "indicator-radius",
+          "description": "类型: String · 默认值: \"3rpx\""
+        },
+        {
+          "name": "indicatorRadius",
+          "description": "类型: String · 默认值: \"3rpx\""
+        },
+        {
+          "name": "shadow",
+          "description": "是否显示顶边微阴影（扁平纸质设计稿可传 false） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "auto-switch",
+          "description": "是否自动执行 wx.switchTab（开启后当前 tab 重复点击自动防重，无需每页手写 onTab） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "autoSwitch",
+          "description": "是否自动执行 wx.switchTab（开启后当前 tab 重复点击自动防重，无需每页手写 onTab） · 类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
         },
         {
           "name": "bind:change",
@@ -8997,6 +10638,22 @@
           "description": "类型: String · 默认值: \"md\""
         },
         {
+          "name": "color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "vertical",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
           "name": "text",
           "description": "类型: String · 默认值: \"\""
         },
@@ -9196,19 +10853,19 @@
       "attributes": [
         {
           "name": "value",
-          "description": "类型: Number · 默认值: 1"
+          "description": "类型: any · 默认值: 1"
         },
         {
           "name": "min",
-          "description": "类型: Number · 默认值: 0"
+          "description": "类型: any · 默认值: 0"
         },
         {
           "name": "max",
-          "description": "类型: Number · 默认值: 99"
+          "description": "类型: any"
         },
         {
           "name": "step",
-          "description": "类型: Number · 默认值: 1"
+          "description": "类型: any · 默认值: 1"
         },
         {
           "name": "disabled",
@@ -9221,6 +10878,50 @@
               "name": "{{false}}"
             }
           ]
+        },
+        {
+          "name": "integer",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "allow-empty",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "allowEmpty",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "decimal-length",
+          "description": "类型: any · 默认值: null"
+        },
+        {
+          "name": "decimalLength",
+          "description": "类型: any · 默认值: null"
         },
         {
           "name": "size",
@@ -10052,6 +11753,42 @@
               "name": "md"
             }
           ]
+        },
+        {
+          "name": "color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "text-color",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "textColor",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "plain",
+          "description": "类型: Boolean · 默认值: false",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "round",
+          "description": "类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
         }
       ]
     },
@@ -10235,6 +11972,38 @@
         {
           "name": "label",
           "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "layout",
+          "description": "布局方向：'vertical'（标题在上）| 'horizontal'（标题在左，适合分组表单行） · 类型: String · 默认值: \"vertical\""
+        },
+        {
+          "name": "label-width",
+          "description": "横向布局时的标题列宽 · 类型: String · 默认值: \"136rpx\""
+        },
+        {
+          "name": "labelWidth",
+          "description": "横向布局时的标题列宽 · 类型: String · 默认值: \"136rpx\""
+        },
+        {
+          "name": "bordered",
+          "description": "是否渲染独立描边与白底（置于分组卡片内时设为 false） · 类型: Boolean · 默认值: true",
+          "values": [
+            {
+              "name": "{{true}}"
+            },
+            {
+              "name": "{{false}}"
+            }
+          ]
+        },
+        {
+          "name": "min-height",
+          "description": "自定义文本域最小高度（如 '280rpx'） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "minHeight",
+          "description": "自定义文本域最小高度（如 '280rpx'） · 类型: String · 默认值: \"\""
         },
         {
           "name": "required",
@@ -10495,6 +12264,60 @@
         {
           "name": "catch:select",
           "description": "自定义事件: select (e.detail)"
+        }
+      ]
+    },
+    {
+      "name": "x-ticket-stub",
+      "description": "[数据业务] 竖版撕口电子票券卡，半圆镂空打孔与核销区 (components/ticket-stub/index)",
+      "attributes": [
+        {
+          "name": "category",
+          "description": "顶部眉题 / 票种类别 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "title",
+          "description": "主标题 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "meta-primary",
+          "description": "时间/地点等副信息行 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "metaPrimary",
+          "description": "时间/地点等副信息行 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "meta-secondary",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "metaSecondary",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "code",
+          "description": "票号与说明文字 · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "note",
+          "description": "类型: String · 默认值: \"\""
+        },
+        {
+          "name": "notch-color",
+          "description": "撕口两侧圆缺背景色（需与页面背景色一致以形成真实镂空感，不传走 var(--color-bg)） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "notchColor",
+          "description": "撕口两侧圆缺背景色（需与页面背景色一致以形成真实镂空感，不传走 var(--color-bg)） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "head-bg",
+          "description": "自定义票头渐变/底色（不传走 var(--bg-titanium)） · 类型: String · 默认值: \"\""
+        },
+        {
+          "name": "headBg",
+          "description": "自定义票头渐变/底色（不传走 var(--bg-titanium)） · 类型: String · 默认值: \"\""
         }
       ]
     },

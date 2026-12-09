@@ -8,19 +8,20 @@
 import { storeBindingsBehavior } from 'mobx-miniprogram-bindings'
 import { store } from '../../store/index'
 
-function applySystemNavColor(dark) {
+function applySystemNavColor(dark, systemBgColor) {
   try {
     if (wx.setNavigationBarColor) {
+      const bg = systemBgColor || (dark ? '#0c0c0e' : '#fafaf9')
       wx.setNavigationBarColor({
         frontColor: dark ? '#ffffff' : '#000000',
-        backgroundColor: dark ? '#0c0c0e' : '#fafaf9',
+        backgroundColor: bg,
         fail: () => {},
       })
-      if (wx.setBackgroundColor) {
+      if (systemBgColor && wx.setBackgroundColor) {
         wx.setBackgroundColor({
-          backgroundColor: dark ? '#0c0c0e' : '#fafaf9',
-          backgroundColorTop: dark ? '#0c0c0e' : '#fafaf9',
-          backgroundColorBottom: dark ? '#0c0c0e' : '#fafaf9',
+          backgroundColor: bg,
+          backgroundColorTop: bg,
+          backgroundColorBottom: bg,
           fail: () => {},
         })
       }
@@ -35,6 +36,7 @@ Component({
     fields: ['colorMode'],
     actions: [],
   },
+  externalClasses: ['custom-class', 'title-class', 'eyebrow-class'],
   options: {
     multipleSlots: true,
   },
@@ -44,6 +46,14 @@ Component({
       type: String,
       value: '',
     },
+    eyebrow: {
+      type: String,
+      value: '', // 双行眉题（如英文编号/分类副题）
+    },
+    align: {
+      type: String,
+      value: 'center', // 'center' | 'left'
+    },
     mode: {
       type: String,
       value: 'light', // 'light'（浅底深字，默认） | 'dark'（深/透明底白字）
@@ -52,7 +62,27 @@ Component({
       type: String,
       value: '', // 自定义初始背景色（透明可传 'transparent'）
     },
-    // 是否 fixed 定位并自动渲染等高占位（默认 true，开箱即用）
+    frontColor: {
+      type: String,
+      value: '', // 自定义文字/图标颜色（为空则走主题语义色）
+    },
+    borderColor: {
+      type: String,
+      value: '', // 自定义底部分割线颜色
+    },
+    systemBgColor: {
+      type: String,
+      value: '', // 可选同步到窗口背景色（不传则不覆盖 app.json backgroundColor）
+    },
+    backIcon: {
+      type: String,
+      value: 'arrow-left', // 'arrow-left' | 'chevron-left'
+    },
+    customBack: {
+      type: Boolean,
+      value: false, // 为 true 时仅抛 bind:back，由页面自行决定回退逻辑
+    },
+    // 是否 fixed 定位并自动渲染等高占位（默认 true，开箱即用；Skyline flex-column 页可设 false）
     fixed: {
       type: Boolean,
       value: true,
@@ -125,7 +155,7 @@ Component({
       } catch (e) {}
       this._metrics = { headHeight, statusBarHeight, menuTop, menuHeight }
       this.setData({ menuTop, menuHeight, headHeight, capsuleSideWidth })
-      applySystemNavColor(store.colorMode === 'dark' || this.properties.mode === 'dark')
+      applySystemNavColor(store.colorMode === 'dark' || this.properties.mode === 'dark', this.properties.systemBgColor)
       this.triggerEvent('ready', this._metrics)
     },
     ready() {
@@ -137,13 +167,14 @@ Component({
 
   pageLifetimes: {
     show() {
-      applySystemNavColor(store.colorMode === 'dark' || this.properties.mode === 'dark')
+      applySystemNavColor(store.colorMode === 'dark' || this.properties.mode === 'dark', this.properties.systemBgColor)
     },
   },
 
   methods: {
     goBack() {
       this.triggerEvent('back')
+      if (this.properties.customBack) return
       const home = this.properties.homePath || '/pages/home/index'
       const fallback = () => {
         wx.switchTab({
@@ -169,8 +200,12 @@ Component({
 
     onTitleTap() {
       if (!this.properties.tapToTop) return
-      wx.pageScrollTo({ scrollTop: 0, duration: 400 })
       this.triggerEvent('scrolltop')
+      if (this.renderer !== 'skyline' && typeof wx !== 'undefined' && wx.pageScrollTo) {
+        try {
+          wx.pageScrollTo({ scrollTop: 0, duration: 400, fail: () => {} })
+        } catch (e) {}
+      }
     },
   },
 })

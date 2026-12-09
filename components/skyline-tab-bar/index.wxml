@@ -1,16 +1,51 @@
 <!-- root-portal：浮到页面根层，Skyline 下确保 fixed 生效、点击可达、不被根 scroll-view 裁剪 -->
-<root-portal>
-  <view class="stb" style="background: {{bgColor}}; border-top-color: {{borderColor}};">
+<root-portal wx:if="{{show}}">
+  <view
+    class="stb custom-class {{shadow ? 'stb--shadow' : ''}}"
+    style="background: {{bgColor}}; border-top-color: {{borderColor}};"
+  >
     <view
-      class="stb-item {{selected === index ? 'active' : ''}}"
+      class="stb-item item-class {{selected === index ? 'active' : ''}}"
+      style="height: {{height}}; gap: {{gap}}; {{fontFamily ? 'font-family: ' + fontFamily + ';' : ''}}"
       wx:for="{{list}}"
-      wx:key="path"
+      wx:key="index"
       data-index="{{index}}"
       catch:tap="onTabTap"
     >
-      <view class="stb-ind" wx:if="{{selected === index}}" style="background: {{activeColor}};"></view>
-      <image class="stb-ico" src="{{selected === index ? item.iconOn : item.iconOff}}" mode="aspectFit" />
-      <text class="stb-lbl" style="color: {{selected === index ? activeColor : inactiveColor}};">{{item.text}}</text>
+      <view
+        class="stb-ind"
+        wx:if="{{showIndicator && selected === index}}"
+        style="width: {{indicatorWidth}}; height: {{indicatorHeight}}; border-radius: {{indicatorRadius}}; background: {{activeColor}};"
+      ></view>
+      <view class="stb-ico-wrap" style="width: {{iconSize}}; height: {{iconSize}};">
+        <image
+          wx:if="{{item.iconOn || item.iconOff || item.on || item.off}}"
+          class="stb-ico"
+          style="width: {{iconSize}}; height: {{iconSize}};"
+          src="{{selected === index ? (item.iconOn || item.on) : (item.iconOff || item.off)}}"
+          mode="aspectFit"
+        />
+        <x-icon
+          wx:elif="{{item.icon || item.activeIcon}}"
+          name="{{selected === index ? (item.activeIcon || item.icon) : item.icon}}"
+          size="{{iconSize}}"
+          color="{{selected === index ? activeColor : inactiveColor}}"
+        />
+        <view
+          wx:if="{{item.badge}}"
+          class="stb-badge"
+          style="background: {{badgeBgColor}}; color: {{badgeTextColor}};"
+        >{{item.badge}}</view>
+        <view
+          wx:elif="{{item.dot}}"
+          class="stb-dot"
+          style="background: {{badgeBgColor}};"
+        ></view>
+      </view>
+      <text
+        class="stb-lbl label-class"
+        style="color: {{selected === index ? activeColor : inactiveColor}}; font-size: {{fontSize}}; font-weight: {{fontWeight}}; letter-spacing: {{letterSpacing}};"
+      >{{item.text}}</text>
     </view>
   </view>
 </root-portal>

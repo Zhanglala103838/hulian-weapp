@@ -231,7 +231,7 @@
         extra="关注"
       />
 
-      <x-card title="零第三方依赖：构建 184 组件级小程序设计系统">
+      <x-card title="零第三方依赖：构建 192 组件级小程序设计系统">
         <view class="sp-meta-row">
           <x-relative-time timestamp="{{articleTime}}" />
           <x-avatar-group items="{{avatarList}}" max="{{4}}" size="sm" />
@@ -392,7 +392,7 @@
     <view class="sp-fixed-bottom sp-cashier-bar">
       <view>
         <view class="sp-cashier-label">Hulian Weapp v2.4</view>
-        <view class="sp-launch-note">184 组件全量开源可复用</view>
+        <view class="sp-launch-note">192 组件全量开源可复用</view>
       </view>
       <x-button text="预约新品体验" variant="solid" tone="primary" round="{{true}}" bind:tap="onLaunchReserve" />
     </view>

@@ -68,3 +68,21 @@ test('缺省 config（DEFAULT_CONFIG 全空）任何 route 都 null', () => {
   assert.deepStrictEqual(DEFAULT_CONFIG.tabRouteToPage, {})
   assert.deepStrictEqual(DEFAULT_CONFIG.registeredPages, [])
 })
+
+test('增强规则：支持 rootTab 根路径 "/"、子文件页目标（如 "item/detail"）与输入 query 参数保留合并', () => {
+  const h5Cfg = {
+    rootTab: 'home',
+    tabRouteToPage: { shop: 'shop' },
+    registeredPages: ['shop/detail', 'points'],
+    dynamicRoutes: [{ re: /^shop\/([^/]+)$/, page: () => 'shop/detail', query: (m) => 'id=' + m[1] }],
+  }
+  assert.deepStrictEqual(resolveAppRoute('/', h5Cfg), { url: '/pages/home/index', tab: true })
+  assert.deepStrictEqual(resolveAppRoute('/shop/7?from=banner', h5Cfg), {
+    url: '/pages/shop/detail?id=7&from=banner',
+    tab: false,
+  })
+  assert.deepStrictEqual(resolveAppRoute('/points?kind=earn', h5Cfg), {
+    url: '/pages/points/index?kind=earn',
+    tab: false,
+  })
+})

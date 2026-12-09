@@ -26,6 +26,11 @@
   gap: 12rpx;
 }
 
+.sp-inner.sp-horizontal {
+  flex-direction: row;
+  gap: 8rpx;
+}
+
 .sp-text {
   font-size: var(--font-xs, 22rpx);
   color: var(--color-text-secondary, #6e6e73);
@@ -37,9 +42,15 @@
   border-radius: var(--radius-full, 9999rpx);
   border-style: solid;
   border-color: var(--color-track, #ebeae6);
-  border-top-color: var(--color-primary, #2f5ce0);
+  border-top-color: var(--sp-color, var(--color-primary, #2f5ce0));
   box-sizing: border-box;
   animation: sp-spin 0.8s linear infinite;
+}
+
+.sp-ring--tinted {
+  border-color: currentColor;
+  border-right-color: transparent;
+  border-top-color: currentColor;
 }
 
 .sp-size-sm .sp-ring {

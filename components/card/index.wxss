@@ -1,9 +1,12 @@
 /* components/card/index.wxss — 通用语义卡片容器 */
 :host {
   display: block;
+  width: var(--grid-col-width, auto);
+  box-sizing: border-box;
 }
 
 .cd-root {
+  --grid-col-width: auto;
   border-radius: var(--radius-container, 28rpx);
   overflow: hidden;
   box-sizing: border-box;

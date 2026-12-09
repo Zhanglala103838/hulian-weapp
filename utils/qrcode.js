@@ -331,7 +331,7 @@ var QRCode;
   QRCode.prototype._makeImage2D = function () {
     var canvas = this._canvasNode;
     var _htOption = this._htOption;
-    var dpr = wx.getSystemInfoSync().pixelRatio;
+    var dpr = (typeof wx !== 'undefined' && wx.getWindowInfo && wx.getWindowInfo().pixelRatio) || 2;
     canvas.width = _htOption.width * dpr;
     canvas.height = _htOption.height * dpr;
     var ctx = canvas.getContext('2d');
@@ -451,6 +451,70 @@ var QRCode;
   }
 
   QRCode.CorrectLevel = QRErrorCorrectLevel;
+
+  // 纯 JS 二维码矩阵与 SVG Data-URI 生成（零 Canvas / 零 wx 依赖，Skyline + WebView + Node 单测通用）
+  QRCode.createMatrix = function (sText, nCorrectLevel) {
+    var text = String(sText == null ? '' : sText);
+    var level = typeof nCorrectLevel === 'number' ? nCorrectLevel : QRErrorCorrectLevel.M;
+    var model = new QRCodeModel(_getTypeNumber(text, level), level);
+    model.addData(text);
+    model.make();
+    var count = model.getModuleCount();
+    var matrix = new Array(count);
+    for (var r = 0; r < count; r++) {
+      var row = new Array(count);
+      for (var c = 0; c < count; c++) {
+        row[c] = Boolean(model.isDark(r, c));
+      }
+      matrix[r] = row;
+    }
+    return matrix;
+  };
+
+  function _escapeSvgAttr(val) {
+    return String(val == null ? '' : val).replace(/[&"'<>\r\n]/g, '');
+  }
+
+  QRCode.toSvgDataUri = function (sText, options) {
+    var opts = options || {};
+    var text = String(sText == null ? '' : sText);
+    if (!text) return '';
+    var levelMap = {
+      L: QRErrorCorrectLevel.L,
+      M: QRErrorCorrectLevel.M,
+      Q: QRErrorCorrectLevel.Q,
+      H: QRErrorCorrectLevel.H,
+    };
+    var level = typeof opts.correctLevel === 'string'
+      ? (levelMap[opts.correctLevel.toUpperCase()] !== undefined ? levelMap[opts.correctLevel.toUpperCase()] : QRErrorCorrectLevel.M)
+      : (typeof opts.correctLevel === 'number' ? opts.correctLevel : QRErrorCorrectLevel.M);
+    var margin = typeof opts.margin === 'number' && opts.margin >= 0 ? opts.margin : 2;
+    var colorDark = _escapeSvgAttr(opts.colorDark || '#1d1d1f') || '#1d1d1f';
+    var colorLight = _escapeSvgAttr(opts.colorLight || '#ffffff') || '#ffffff';
+    var matrix = QRCode.createMatrix(text, level);
+    var count = matrix.length;
+    var total = count + margin * 2;
+    var dParts = [];
+    for (var r = 0; r < count; r++) {
+      var c = 0;
+      while (c < count) {
+        if (matrix[r][c]) {
+          var start = c;
+          while (c < count && matrix[r][c]) c++;
+          var run = c - start;
+          dParts.push('M' + (start + margin) + ' ' + (r + margin) + 'h' + run + 'v1h-' + run + 'z');
+        } else {
+          c++;
+        }
+      }
+    }
+    var bgRect = colorLight === 'transparent' ? '' : '<rect width="' + total + '" height="' + total + '" fill="' + colorLight + '"/>';
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges">'
+      + bgRect
+      + '<path fill="' + colorDark + '" d="' + dParts.join('') + '"/>'
+      + '</svg>';
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  };
 })();
 
 module.exports = QRCode

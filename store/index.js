@@ -1,5 +1,6 @@
 // store/index.js — 全局状态（mobx）。业务字段禁止加在这里，clone 出去的项目自行扩展
 import { observable, action } from 'mobx-miniprogram'
+const { tokenManager } = require('../api/tokenManager')
 
 const THEME_PRIMARY_MAP = {
   default: '#2f5ce0',
@@ -151,7 +152,10 @@ export const store = observable({
       this.isLogin = !!openid
     }
     if (unionid !== undefined) this.unionid = unionid
-    if (token !== undefined) this.token = token
+    if (token !== undefined) {
+      this.token = token
+      tokenManager.setToken(token)
+    }
     if (userInfo !== undefined) this.userInfo = userInfo
     if (isBindMobile !== undefined) this.isBindMobile = isBindMobile
     if (isPerfectInfo !== undefined) this.isPerfectInfo = isPerfectInfo
@@ -161,6 +165,7 @@ export const store = observable({
     this.openid = ''
     this.unionid = ''
     this.token = ''
+    tokenManager.clearToken()
     this.userInfo = {}
     this.isLogin = false
     this.isBindMobile = false

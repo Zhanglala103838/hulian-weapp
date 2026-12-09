@@ -21,6 +21,18 @@ Page({
     agreeProtocols: [{ name: '用户服务协议' }, { name: '隐私政策' }],
     // search-bar
     searchVal: '',
+    // list-search
+    listSearchVal: '',
+    // select-popup
+    selectShow: false,
+    selectVal: 'pm',
+    selectPickedLabel: '产品经理',
+    selectOptions: [
+      { label: '产品经理', value: 'pm', desc: '负责产品规划与需求演进' },
+      { label: '前端工程师', value: 'fe', desc: '负责多端交互与体验研发' },
+      { label: '后端工程师', value: 'be', desc: '负责服务架构与数据治理' },
+      { label: '体验设计师', value: 'ux', desc: '负责设计系统与交互规范' },
+    ],
   },
 
   onPageScroll(e) {
@@ -84,5 +96,28 @@ Page({
   },
   onSearchConfirm(e) {
     wx.showToast({ title: `搜索：${(e.detail && e.detail.value) || '空'}`, icon: 'none' })
+  },
+  onListSearchInput(e) {
+    this.setData({ listSearchVal: e.detail.value })
+  },
+  onListSearchClear() {
+    this.setData({ listSearchVal: '' })
+  },
+  onListSearchSubmit() {
+    wx.showToast({ title: `搜索：${this.data.listSearchVal || '空'}`, icon: 'none' })
+  },
+  openSelectPopup() {
+    this.setData({ selectShow: true })
+  },
+  closeSelectPopup() {
+    this.setData({ selectShow: false })
+  },
+  onSelectConfirm(e) {
+    const { value, option } = e.detail || {}
+    this.setData({
+      selectShow: false,
+      selectVal: value,
+      selectPickedLabel: (option && option.label) || String(value || ''),
+    })
   },
 })

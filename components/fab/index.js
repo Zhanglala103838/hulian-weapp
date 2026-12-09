@@ -2,6 +2,7 @@
 import scrollLock from '../../utils/scrollLock'
 
 Component({
+  externalClasses: ['custom-class', 'btn-class'],
   options: {
     styleIsolation: 'apply-shared',
   },
@@ -12,16 +13,30 @@ Component({
     label: { type: String, value: '' },
     // 图标字符（默认 +）
     icon: { type: String, value: '+' },
+    // 可选矢量图标名（传 HulianUI 图标名如 'plus' 时优先渲染 x-icon，规避文本字符基线偏移）
+    iconName: { type: String, value: '' },
+    iconSize: { type: String, value: '48rpx' },
+    iconStrokeWidth: { type: Number, value: 2 },
     // 'primary' | 'neutral' | 'success' | 'danger'
     tone: { type: String, value: 'primary' },
     // 'sm' | 'md'
     size: { type: String, value: 'md' },
+    // 自定义圆形按钮直径（如 '112rpx'，传入时覆盖 sm/md 预设）
+    buttonSize: { type: String, value: '' },
     // 子操作列表 [{ key, label, icon }]
     actions: { type: Array, value: [] },
     // 是否 fixed 贴视口（demo 卡片内可设 false 使用 absolute）
     fixed: { type: Boolean, value: true },
-    // 底部偏移（rpx）
+    // Skyline 下启用 root-portal 脱离页面 scroll-view 层叠裁剪
+    usePortal: { type: Boolean, value: false },
+    // 自定义背景色、前景色与阴影（<root-portal> 内推荐传字面量）
+    bgColor: { type: String, value: '' },
+    textColor: { type: String, value: '' },
+    shadow: { type: String, value: '' },
+    // 底部与水平侧边距偏移（rpx）及层级
     offsetBottom: { type: Number, value: 48 },
+    offsetSide: { type: Number, value: 32 },
+    zIndex: { type: Number, value: 91 },
     haptic: { type: Boolean, value: true },
   },
   data: {
@@ -57,8 +72,9 @@ Component({
         wx.vibrateShort({ type: 'light' })
       }
       if (this.data.actions && this.data.actions.length > 0) {
-        this.setData({ expanded: !this.data.expanded })
-        this.triggerEvent('toggle', { expanded: !this.data.expanded })
+        const next = !this.data.expanded
+        this.setData({ expanded: next })
+        this.triggerEvent('toggle', { expanded: next })
       } else {
         this.triggerEvent('tap')
       }

@@ -12,7 +12,7 @@
 
 .x-icon__svg {
   display: inline-flex;
-  background-color: var(--color-text, #1d1d1f);
+  background-color: currentColor;
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;

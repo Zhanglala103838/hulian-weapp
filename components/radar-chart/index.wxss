@@ -1,0 +1,11 @@
+/* components/radar-chart/index.wxss — 零 Canvas 矢量雷达图 */
+.x-radar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.x-radar__img {
+  display: block;
+}

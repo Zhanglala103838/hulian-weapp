@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "x-list-search": "/components/list-search/index",
+    "x-cascader": "/components/cascader/index",
+    "x-base-popup": "/components/base-popup/index",
+    "x-icon": "/components/icon/index"
+  }
+}

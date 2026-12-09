@@ -11,7 +11,7 @@
   gap: var(--space-1, 8rpx);
   width: auto !important;
   min-width: 0;
-  margin: 0;
+  margin: 0 !important;
   padding: 0 32rpx;
   border-radius: var(--radius-control, 20rpx);
   font-family: var(--font-sans);
@@ -45,22 +45,24 @@
 
 /* 尺寸 */
 .x-btn--sm {
-  height: 64rpx;
+  min-height: 64rpx;
   padding: 0 24rpx;
   font-size: var(--font-sm, 24rpx);
-  border-radius: var(--radius-sm, 12rpx);
+  border-radius: var(--button-border-radius, var(--radius-sm, 12rpx));
 }
 
 .x-btn--md {
-  height: 80rpx;
+  min-height: var(--button-default-height, 80rpx);
   padding: 0 32rpx;
-  font-size: var(--font-md, 28rpx);
+  font-size: var(--button-normal-font-size, var(--font-md, 28rpx));
+  border-radius: var(--button-border-radius, var(--radius-control, 20rpx));
 }
 
 .x-btn--lg {
-  height: 92rpx;
+  min-height: 92rpx;
   padding: 0 40rpx;
   font-size: var(--font-lg, 32rpx);
+  border-radius: var(--button-border-radius, var(--radius-control, 20rpx));
 }
 
 .x-btn--sm.is-round,
@@ -128,61 +130,61 @@
   color: var(--color-danger, #dc2626);
 }
 
-/* ===== Outline 语义色 ===== */
-button.x-btn.x-btn--outline {
+/* ===== Outline 语义色（双类名提权覆盖 style:v2，避免组件 WXSS 禁用标签选择器告警） ===== */
+.x-btn.x-btn.x-btn--outline {
   background: var(--color-bg-card, #ffffff);
   border-style: solid;
   border-width: 1rpx;
 }
 
-button.x-btn.x-btn--outline.x-btn--primary {
+.x-btn.x-btn.x-btn--outline.x-btn--primary {
   color: var(--color-primary, #2f5ce0);
   border-color: var(--color-primary-border, #c7d7fa);
 }
 
-button.x-btn.x-btn--outline.x-btn--neutral {
-  color: var(--color-text, #1d1d1f);
-  border-color: var(--color-border-strong, rgba(29, 29, 31, 0.14));
+.x-btn.x-btn.x-btn--outline.x-btn--neutral {
+  color: var(--button-default-color, var(--color-text, #1d1d1f));
+  border-color: var(--button-default-border-color, var(--color-border-strong, rgba(29, 29, 31, 0.14)));
 }
 
-button.x-btn.x-btn--outline.x-btn--success {
+.x-btn.x-btn.x-btn--outline.x-btn--success {
   color: var(--color-success, #16a34a);
   border-color: var(--color-success-border, #bbf7d0);
 }
 
-button.x-btn.x-btn--outline.x-btn--warning {
+.x-btn.x-btn.x-btn--outline.x-btn--warning {
   color: var(--color-warning, #d97706);
   border-color: var(--color-warning-border, #fde68a);
 }
 
-button.x-btn.x-btn--outline.x-btn--danger {
+.x-btn.x-btn.x-btn--outline.x-btn--danger {
   color: var(--color-danger, #dc2626);
   border-color: var(--color-danger-border, #fecaca);
 }
 
 /* ===== Ghost 语义色 ===== */
-button.x-btn.x-btn--ghost {
+.x-btn.x-btn.x-btn--ghost {
   background: transparent;
   border-color: transparent;
 }
 
-button.x-btn.x-btn--ghost.x-btn--primary {
+.x-btn.x-btn.x-btn--ghost.x-btn--primary {
   color: var(--color-primary, #2f5ce0);
 }
 
-button.x-btn.x-btn--ghost.x-btn--neutral {
+.x-btn.x-btn.x-btn--ghost.x-btn--neutral {
   color: var(--color-text-secondary, #6e6e73);
 }
 
-button.x-btn.x-btn--ghost.x-btn--success {
+.x-btn.x-btn.x-btn--ghost.x-btn--success {
   color: var(--color-success, #16a34a);
 }
 
-button.x-btn.x-btn--ghost.x-btn--warning {
+.x-btn.x-btn.x-btn--ghost.x-btn--warning {
   color: var(--color-warning, #d97706);
 }
 
-button.x-btn.x-btn--ghost.x-btn--danger {
+.x-btn.x-btn.x-btn--ghost.x-btn--danger {
   color: var(--color-danger, #dc2626);
 }
 
@@ -218,7 +220,7 @@ button.x-btn.x-btn--ghost.x-btn--danger {
   width: 28rpx;
   height: 28rpx;
   border-radius: var(--radius-full, 9999rpx);
-  border: 3rpx solid var(--color-primary-foreground, #ffffff);
+  border: 3rpx solid currentColor;
   border-top-color: transparent;
   box-sizing: border-box;
   animation: xBtnSpin 0.75s linear infinite;

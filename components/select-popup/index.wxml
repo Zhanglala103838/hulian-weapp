@@ -1,0 +1,94 @@
+<x-base-popup
+  show="{{show}}"
+  position="bottom"
+  round="{{true}}"
+  bare="{{true}}"
+  drag-to-close="{{true}}"
+  use-portal="{{usePortal}}"
+  theme-style="{{themeStyle}}"
+  z-index="{{zIndex}}"
+  safe-area-inset-bottom="{{true}}"
+  bind:close="close"
+  bind:after-leave="onAfterLeave"
+  custom-style="bottom: {{keyboardHeight}}px; background: var(--color-bg-card, #ffffff);"
+>
+  <view class="sheet {{searchable && !cascade ? 'searchable' : ''}}" style="max-height: calc(90vh - {{keyboardHeight}}px);">
+    <view class="header">
+      <view class="heading">
+        <view class="title">{{title}}</view>
+        <view wx:if="{{description}}" class="description">{{description}}</view>
+      </view>
+      <view class="close" aria-role="button" aria-label="{{'关闭' + title}}" bindtap="close" hover-class="pressed">
+        <x-icon name="cross" size="36rpx" aria-hidden="true" />
+      </view>
+    </view>
+    <block wx:if="{{searchable && !cascade}}">
+      <x-list-search
+        class="search"
+        mode="inline"
+        value="{{query}}"
+        placeholder="{{searchPlaceholder}}"
+        label="{{searchPlaceholder}}"
+        adjust-position="{{false}}"
+        bind:change="search"
+        bind:reset="resetSearch"
+        bind:keyboardheightchange="keyboardChange"
+      />
+      <view class="count" aria-role="status">{{query ? '找到 ' + visibleOptions.length + ' 个匹配选项' : '共 ' + options.length + ' 个选项'}}</view>
+    </block>
+    <view wx:if="{{!options.length}}" class="empty" aria-role="status">{{emptyText}}</view>
+    <x-cascader
+      wx:elif="{{cascade && contentMounted}}"
+      inline="{{true}}"
+      emit-every-level="{{true}}"
+      value="{{value}}"
+      options="{{options}}"
+      placeholder="请选择"
+      bind:change="onCascadeChange"
+      bind:finish="onCascadeFinish"
+    />
+    <scroll-view type="list" wx:elif="{{!cascade && contentMounted}}" scroll-y="{{true}}" enhanced="{{true}}" bounces="{{false}}" scroll-into-view="{{anchor}}" class="options">
+      <view
+        wx:for="{{visibleOptions}}"
+        wx:key="value"
+        id="select-option-{{item.index}}"
+        class="option {{item.checked ? 'selected' : ''}} {{item.disabled ? 'disabled' : ''}} {{animateItems && index < 10 ? 'option-stagger' : ''}}"
+        style="{{animateItems && index < 10 ? 'animation-delay: ' + (140 + index * 25) + 'ms;' : ''}}"
+        aria-role="{{multiple ? 'checkbox' : 'button'}}"
+        aria-checked="{{multiple ? item.checked : ''}}"
+        aria-disabled="{{!!item.disabled}}"
+        aria-label="{{item.displayText + (item.checked ? '，已选择' : '') + (item.disabled ? '，暂不可选' : '')}}"
+        data-index="{{item.index}}"
+        bindtap="select"
+        hover-class="{{item.disabled ? '' : 'pressed'}}"
+      >
+        <view class="option-body">
+          <text>{{item.displayText}}</text>
+          <view wx:if="{{item.disabled && item.reason}}" class="description">{{item.reason}}</view>
+        </view>
+        <x-icon wx:if="{{item.checked || item.disabled}}" name="{{item.disabled ? 'info-o' : 'success'}}" size="36rpx" aria-hidden="true" />
+        <view wx:elif="{{multiple}}" class="check-box" aria-hidden="true"></view>
+      </view>
+      <view wx:if="{{options.length && !visibleOptions.length}}" class="empty" aria-role="status">
+        没有找到匹配选项
+        <view class="reset" aria-role="button" bindtap="resetSearch">
+          <x-icon name="replay" size="32rpx" aria-hidden="true" />
+          <text>查看全部选项</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view wx:if="{{cascade && confirmable}}" class="footer">
+      <view class="confirm {{confirmDisabled ? 'confirm-disabled' : ''}}" aria-role="button" aria-disabled="{{confirmDisabled}}" bindtap="confirmSelection">
+        <x-icon name="success" size="32rpx" aria-hidden="true" />
+        <text>确认选择</text>
+      </view>
+    </view>
+    <view wx:if="{{multiple && options.length}}" class="footer">
+      <view class="confirm" aria-role="button" aria-label="{{picked.length ? '确认选择，已选 ' + picked.length + ' 项' : '确认，不选择'}}" bindtap="confirmMultiple">
+        <x-icon name="success" size="32rpx" aria-hidden="true" />
+        <text>{{picked.length ? '确认选择（' + picked.length + '）' : '确认（不选择）'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{note}}" class="note">{{note}}</view>
+  </view>
+</x-base-popup>

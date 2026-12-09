@@ -1,0 +1,15 @@
+<view class="x-qr custom-class" style="width: {{sizeStr}}; height: {{sizeStr}};" bindtap="onTap">
+  <image
+    wx:if="{{svgUrl}}"
+    class="x-qr__img"
+    src="{{svgUrl}}"
+    mode="aspectFit"
+    style="width: {{sizeStr}}; height: {{sizeStr}};"
+  />
+  <view
+    wx:if="{{badgeText}}"
+    class="x-qr__badge badge-class"
+    style="{{badgeBgColor ? 'background: ' + badgeBgColor + ';' : ''}}{{badgeTextColor ? 'color: ' + badgeTextColor + ';' : ''}}"
+  >{{badgeText}}</view>
+  <slot name="badge"></slot>
+</view>
